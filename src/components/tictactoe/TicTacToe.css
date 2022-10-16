@@ -1,0 +1,10 @@
+.TicTacToe-text {
+    color: white;
+}
+
+.TicTacToe-div-cell {
+    border: solid;
+    margin: 1px;
+    width: 30px;
+    height: 30px;
+}
