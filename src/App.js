@@ -1,14 +1,17 @@
-import logo from './logo.svg';
+import photo from './photo_5393411904032062753_y.jpg';
+
 import './App.css';
+import { Board } from './components/tictactoe/Board.tsx';
 
 function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
+        <img src={photo} className="App-logo" alt="logo" />
         <p>
-          Edit <code>src/App.js</code> and save to reload.
+          Kate Site!
         </p>
+        <Board></Board>
         <a
           className="App-link"
           href="https://reactjs.org"
