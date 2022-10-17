@@ -1,7 +1,7 @@
 import photo from './photo_5393411904032062753_y.jpg';
 
 import './App.css';
-import { Board } from './components/tictactoe/Board.tsx';
+import { Game } from './components/tictactoe/Game';
 
 function App() {
   return (
@@ -11,7 +11,7 @@ function App() {
         <p>
           Kate Site!
         </p>
-        <Board></Board>
+        <Game/>
         <a
           className="App-link"
           href="https://reactjs.org"
