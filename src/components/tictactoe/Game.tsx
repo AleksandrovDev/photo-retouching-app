@@ -1,7 +1,7 @@
 import React from 'react';
 import { Board } from './Board';
 
-export class Game extends React.Component<any, {history, currentSymbol}> {
+export class Game extends React.Component<any, {history, currentSymbol, stepNumber}> {
   constructor(props) {
     super(props);
     this.state = {
@@ -11,11 +11,12 @@ export class Game extends React.Component<any, {history, currentSymbol}> {
         }
       ],
       currentSymbol: 'X',
+      stepNumber: 0,
     }
   }
 
   handleClick(i: number) {
-    const history = this.state.history;
+    const history = this.state.history.slice(0, this.state.stepNumber + 1);
     const current = history[history.length - 1];
     const squares = current.squares.slice();
 
@@ -29,15 +30,35 @@ export class Game extends React.Component<any, {history, currentSymbol}> {
       history: history.concat([{
         squares: squares
       }]),
+      stepNumber: history.length,
       currentSymbol: this.state.currentSymbol === 'X' ? 'O' : 'X',
     });
   }
 
+  jumpTo(step) {
+    this.setState({
+      stepNumber: step,
+      currentSymbol: (step % 2) === 0 ? 'X' : 'O',
+    })
+  }
+
   render() {
     const history = this.state.history;
-    const current = history[history.length - 1];
+    const current = history[this.state.stepNumber];
     const winner = calculateWinner(current.squares);
     let status: string;
+
+    const moves = history.map((step, move) => {
+      const desc = move ?
+        'Go to move #' + move :
+        'Go to game start';
+      
+      return (
+        <li key={move}>
+          <button onClick={() => this.jumpTo(move)}>{desc}</button>
+        </li>
+      )
+    })
 
     if (winner) {
       status = `Winner: ${winner}`;
@@ -56,6 +77,7 @@ export class Game extends React.Component<any, {history, currentSymbol}> {
             onClick={(i) => this.handleClick(i)}
           />
         </div>
+        <ol>{moves}</ol>
       </div>
     )
   }
