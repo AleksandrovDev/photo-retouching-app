@@ -1,7 +1,14 @@
 import React from 'react';
 import { Board } from './Board';
 
-export class Game extends React.Component<any, {history, currentSymbol, stepNumber}> {
+export interface GameProps {
+  history: any,
+  currentSymbol: 'X' | 'O' | null,
+  stepNumber: number,
+  squareIndex: number,
+}
+
+export class Game extends React.Component<any, GameProps> {
   constructor(props) {
     super(props);
     this.state = {
@@ -12,6 +19,7 @@ export class Game extends React.Component<any, {history, currentSymbol, stepNumb
       ],
       currentSymbol: 'X',
       stepNumber: 0,
+      squareIndex: null,
     }
   }
 
@@ -28,7 +36,8 @@ export class Game extends React.Component<any, {history, currentSymbol, stepNumb
 
     this.setState({
       history: history.concat([{
-        squares: squares
+        squares: squares,
+        squareIndex: i,
       }]),
       stepNumber: history.length,
       currentSymbol: this.state.currentSymbol === 'X' ? 'O' : 'X',
@@ -49,8 +58,9 @@ export class Game extends React.Component<any, {history, currentSymbol, stepNumb
     let status: string;
 
     const moves = history.map((step, move) => {
+      const [row, column] = getCoordinatesByIndex(step.squareIndex);
       const desc = move ?
-        'Go to move #' + move :
+        `Go to move #${move} ${move % 2 === 0 ? 'O' : 'X'} at ${row}, ${column}` :
         'Go to game start';
       
       return (
@@ -74,7 +84,7 @@ export class Game extends React.Component<any, {history, currentSymbol, stepNumb
         <div className='game-board' style={{margin: 'auto', display: 'flex'}}>
           <Board
             squares={current.squares}
-            onClick={(i) => this.handleClick(i)}
+            onClick={(i: number) => this.handleClick(i)}
           />
         </div>
         <ol>{moves}</ol>
@@ -102,4 +112,10 @@ function calculateWinner(squares) {
     }
   }
   return null;
+}
+
+function getCoordinatesByIndex(index: number) {
+  const row = Math.floor(index / 3) + 1;
+  const column = index % 3 + 1;
+  return [row, column];
 }
