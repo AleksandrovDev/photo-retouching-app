@@ -48,13 +48,14 @@ export class Game extends React.Component<any, {history, currentSymbol}> {
 
     return (
       <div className="game">
-        <div className='game-board'>
+        <div>{status}</div>
+        <hr/>
+        <div className='game-board' style={{margin: 'auto', display: 'flex'}}>
           <Board
             squares={current.squares}
             onClick={(i) => this.handleClick(i)}
           />
         </div>
-        <div>{status}</div>
       </div>
     )
   }

@@ -12,8 +12,8 @@ export class Board extends React.Component<any, { squares, currentSymbol }> {
 
   render() {
     return (
-      <div>
-        <div style={{ display: "flex" }}>
+      <div style={{margin: 'auto', display: "block"}}>
+        <div style={{ display: "flex"}}>
           <div className="TicTacToe-div-cell">{this.renderSquare(0)}</div>
           <div className="TicTacToe-div-cell">{this.renderSquare(1)}</div>
           <div className="TicTacToe-div-cell">{this.renderSquare(2)}</div>
