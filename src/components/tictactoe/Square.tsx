@@ -1,14 +1,17 @@
 import React from 'react';
 
-export class Square extends React.Component<any, {value: string}> {
-  render() {
+interface SquareProps {
+  value: string,
+  onClick(): void,
+}
+
+export function Square(props: SquareProps) {
     return (
       <div
       className='square'
-      onClick={() => this.props.onClick()}
+      onClick={() => props.onClick()}
       style={{color: 'red', width: '100%', height: '100%'}}>
-        {this.props.value}
+        {props.value}
       </div>
     )
   }
-}
