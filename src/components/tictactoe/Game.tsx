@@ -1,11 +1,13 @@
 import React from 'react';
 import { Board } from './Board';
-
+import { ToggleButton, ToggleButtonGroup } from '@mui/material';
+import SouthIcon from '@mui/icons-material/South';
+import NorthIcon from '@mui/icons-material/North';
 export interface GameProps {
   history: any,
   currentSymbol: 'X' | 'O' | null,
-  stepNumber: number,
-  squareIndex: number,
+  currentStep: number,
+  sortingAsc: boolean,
 }
 
 export class Game extends React.Component<any, GameProps> {
@@ -15,17 +17,27 @@ export class Game extends React.Component<any, GameProps> {
       history: [
         {
           squares: Array(9).fill(null),
+          squareIndex: null,
+          stepNumber: 0,
         }
       ],
       currentSymbol: 'X',
-      stepNumber: 0,
-      squareIndex: null,
+      currentStep: 0,
+      sortingAsc: false,
     }
   }
 
   handleClick(i: number) {
-    const history = this.state.history.slice(0, this.state.stepNumber + 1);
-    const current = history[history.length - 1];
+    let history;
+    let current;
+    if (this.state.sortingAsc) {
+      history = this.state.history.slice(this.state.history.length - this.state.currentStep - 1);
+      current = history.find((el) => el.stepNumber === this.state.currentStep);
+    } else {
+      history = this.state.history.slice(0, this.state.currentStep + 1);
+      current = history[history.length - 1];
+    }
+
     const squares = current.squares.slice();
 
     if (calculateWinner(squares) || squares[i]) {
@@ -35,37 +47,49 @@ export class Game extends React.Component<any, GameProps> {
     squares[i] = this.state.currentSymbol;
 
     this.setState({
-      history: history.concat([{
+      history: this.state.sortingAsc ? [{
         squares: squares,
         squareIndex: i,
+        stepNumber: history.length,
+      }].concat(history) : history.concat([{
+        squares: squares,
+        squareIndex: i,
+        stepNumber: history.length,
       }]),
-      stepNumber: history.length,
+      currentStep: history.length,
       currentSymbol: this.state.currentSymbol === 'X' ? 'O' : 'X',
     });
   }
 
+  handleToggleButtonClick() {
+   const resortedArray = changeArraySorting(this.state.history, !this.state.sortingAsc);
+   this.setState({sortingAsc: !this.state.sortingAsc,
+    history: resortedArray,
+  })
+  }
+
   jumpTo(step: number) {
     this.setState({
-      stepNumber: step,
+      currentStep: step,
       currentSymbol: (step % 2) === 0 ? 'X' : 'O',
     })
   }
 
   render() {
     const history = this.state.history;
-    const current = history[this.state.stepNumber];
+    const current = history.find((step) => step.stepNumber === this.state.currentStep);
     const winner = calculateWinner(current.squares);
     let status: string;
 
     const moves = history.map((step, move) => {
       const [row, column] = getCoordinatesByIndex(step.squareIndex);
-      const desc = move ?
-        `Go to move #${move} ${move % 2 === 0 ? 'O' : 'X'} at ${row}, ${column}` :
+      const desc = step.stepNumber ?
+        `Go to move #${step.stepNumber} ${step.stepNumber % 2 === 0 ? 'O' : 'X'} at ${row}, ${column}` :
         'Go to game start';
       
       return (
-        <li key={move}>
-          <button onClick={() => this.jumpTo(move)} style={{fontWeight: this.state.stepNumber === move ? 'bold' : 'normal'}}>{desc}</button>
+        <li key={step.stepNumber}>
+          <button onClick={() => this.jumpTo(step.stepNumber)} style={{fontWeight: this.state.currentStep === step.stepNumber ? 'bold' : 'normal'}}>{desc}</button>
         </li>
       )
     })
@@ -87,6 +111,15 @@ export class Game extends React.Component<any, GameProps> {
             onClick={(i: number) => this.handleClick(i)}
           />
         </div>
+        <hr></hr>
+        <ToggleButtonGroup size='small'>
+        <ToggleButton value={'Sorting'}
+          selected={true}
+          onClick={() => this.handleToggleButtonClick()}
+          style={{color: "white", backgroundColor: this.state.sortingAsc ? 'orange' : 'grey'}}>
+            {this.state.sortingAsc ? <NorthIcon/> : <SouthIcon/>}
+            {this.state.sortingAsc ? 'ASC' : 'DESC'}</ToggleButton>
+        </ToggleButtonGroup>
         <ol>{moves}</ol>
       </div>
     )
@@ -118,4 +151,13 @@ function getCoordinatesByIndex(index: number) {
   const row = Math.floor(index / 3) + 1;
   const column = index % 3 + 1;
   return [row, column];
+}
+
+function changeArraySorting(array, sortAsc) {
+  return array.sort((a, b) => {
+    if (sortAsc) {
+      return a.stepNumber > b.stepNumber ? -1 : 1;
+    }
+    return a.stepNumber < b.stepNumber ? -1 : 1;
+  })
 }
