@@ -44,7 +44,7 @@ export class Game extends React.Component<any, GameProps> {
     });
   }
 
-  jumpTo(step) {
+  jumpTo(step: number) {
     this.setState({
       stepNumber: step,
       currentSymbol: (step % 2) === 0 ? 'X' : 'O',
@@ -65,7 +65,7 @@ export class Game extends React.Component<any, GameProps> {
       
       return (
         <li key={move}>
-          <button onClick={() => this.jumpTo(move)}>{desc}</button>
+          <button onClick={() => this.jumpTo(move)} style={{fontWeight: this.state.stepNumber === move ? 'bold' : 'normal'}}>{desc}</button>
         </li>
       )
     })

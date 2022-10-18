@@ -10,24 +10,22 @@ export class Board extends React.Component<any, { squares, currentSymbol }> {
     />;
   }
 
+  drawBoard() {
+    const board = [];
+    for (let row = 0; row < 3; row++) {
+      const rowList = [];
+      for (let square = row * 3; square < 3 * row + 3; square++) {
+        rowList.push(<div className="TicTacToe-div-cell">{this.renderSquare(square)}</div>)
+      }
+      board.push(<div style={{ display: "flex" }}>{rowList}</div>);
+      }
+    return board;
+  }
+
   render() {
     return (
       <div style={{margin: 'auto', display: "block"}}>
-        <div style={{ display: "flex"}}>
-          <div className="TicTacToe-div-cell">{this.renderSquare(0)}</div>
-          <div className="TicTacToe-div-cell">{this.renderSquare(1)}</div>
-          <div className="TicTacToe-div-cell">{this.renderSquare(2)}</div>
-        </div>
-        <div style={{ display: "flex" }}>
-          <div className="TicTacToe-div-cell">{this.renderSquare(3)}</div>
-          <div className="TicTacToe-div-cell">{this.renderSquare(4)}</div>
-          <div className="TicTacToe-div-cell">{this.renderSquare(5)}</div>
-        </div>
-        <div style={{ display: "flex" }}>
-          <div className="TicTacToe-div-cell">{this.renderSquare(6)}</div>
-          <div className="TicTacToe-div-cell">{this.renderSquare(7)}</div>
-          <div className="TicTacToe-div-cell">{this.renderSquare(8)}</div>
-        </div>
+        {this.drawBoard()}
       </div>
     );
   }
