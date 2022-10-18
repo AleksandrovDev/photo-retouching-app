@@ -85,10 +85,14 @@ export class Game extends React.Component<any, GameProps> {
 		});
 	}
 
+  highlightSquares(winnerSquares: number[]) {
+
+  }
+
 	render() {
 		const history = this.state.history;
 		const current = history.find((step) => step.stepNumber === this.state.currentStep);
-		const winner = calculateWinner(current.squares);
+		const winnerSquares = calculateWinner(current.squares);
 		let status: string;
 
 		const moves = history.map(({ stepNumber, squareIndex }, move) => {
@@ -109,8 +113,10 @@ export class Game extends React.Component<any, GameProps> {
 			);
 		});
 
-		if (winner) {
+		if (winnerSquares) {
+      const winner = current.squares[winnerSquares[0]];
 			status = `Winner: ${winner}`;
+      this.highlightSquares(winnerSquares);
 		} else if (isDraw(current.squares)) {
       status = `Draw!`;
     }
@@ -128,6 +134,7 @@ export class Game extends React.Component<any, GameProps> {
 				>
 					<Board
 						squares={current.squares}
+            winnerSquares={winnerSquares}
 						onClick={(i: number) => this.handleClick(i)}
 					/>
 				</div>
@@ -164,7 +171,7 @@ function calculateWinner(squares: string[]) {
 	for (let i = 0; i < lines.length; i++) {
 		const [a, b, c] = lines[i];
 		if (squares[a] && squares[a] === squares[b] && squares[b] === squares[c]) {
-			return squares[a];
+			return [a, b, c];
 		}
 	}
 	return null;

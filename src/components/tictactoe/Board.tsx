@@ -5,6 +5,7 @@ import './TicTacToe.css';
 export interface BoardProps {
 	onClick(i: number): void;
 	squares: string[];
+  winnerSquares: number[];
 }
 
 export function Board(props: BoardProps) {
@@ -13,6 +14,7 @@ export function Board(props: BoardProps) {
 			<Square
 				value={props.squares[i]}
 				onClick={() => props.onClick(i)}
+        isWinnerSquare={props.winnerSquares ? props.winnerSquares.includes(i) : null}
 			/>
 		);
 	}
