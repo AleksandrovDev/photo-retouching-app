@@ -111,7 +111,10 @@ export class Game extends React.Component<any, GameProps> {
 
 		if (winner) {
 			status = `Winner: ${winner}`;
-		} else {
+		} else if (isDraw(current.squares)) {
+      status = `Draw!`;
+    }
+    else {
 			status = `Next player: ${this.state.currentSymbol}`;
 		}
 
@@ -165,6 +168,10 @@ function calculateWinner(squares: string[]) {
 		}
 	}
 	return null;
+}
+
+function isDraw(squares: string[]) {
+  return squares.every((s) => s !== null);
 }
 
 function getCoordinatesByIndex(index: number) {
