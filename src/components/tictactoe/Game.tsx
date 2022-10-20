@@ -182,8 +182,8 @@ function getCoordinatesByIndex(index: number) {
 	return [row, column];
 }
 
-function changeArraySorting(array, sortAsc) {
-	return array.sort((a, b) => {
+function changeArraySorting(array: Move[], sortAsc: boolean) {
+	return array.sort((a: Move, b: Move) => {
 		if (sortAsc) {
 			return a.stepNumber > b.stepNumber ? -1 : 1;
 		}
