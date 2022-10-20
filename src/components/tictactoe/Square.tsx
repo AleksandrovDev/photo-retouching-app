@@ -10,7 +10,7 @@ export function Square(props: SquareProps) {
 	return (
 		<div
 			className='square'
-			onClick={() => props.onClick()}
+			onClick={props.onClick}
 			style={{ color: props.isWinnerSquare ? 'white' : 'red', width: '100%', height: '100%' }}
 		>
 			{props.value}

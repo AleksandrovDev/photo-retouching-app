@@ -33,7 +33,7 @@ export class Game extends React.Component<any, GameProps> {
 		};
 	}
 
-	handleClick(i: number) {
+	handleClick = (i: number) => {
 		let history: Move[];
 		let current: Move;
 		if (this.state.isSortingAsc) {
@@ -52,8 +52,8 @@ export class Game extends React.Component<any, GameProps> {
 
 		squares[i] = this.state.currentSymbol;
 
-		this.setState({
-			history: this.state.isSortingAsc
+		this.setState((prevState) => ({
+			history: prevState.isSortingAsc
 				? [
 						{
 							squares: squares,
@@ -69,13 +69,13 @@ export class Game extends React.Component<any, GameProps> {
 						},
 				  ]),
 			currentStep: history.length,
-			currentSymbol: this.state.currentSymbol === 'X' ? 'O' : 'X',
-		});
+			currentSymbol: prevState.currentSymbol === 'X' ? 'O' : 'X',
+		}));
 	}
 
-	handleToggleButtonClick() {
+	handleToggleButtonClick = () => {
 		const resortedArray = changeArraySorting(this.state.history, !this.state.isSortingAsc);
-		this.setState({ isSortingAsc: !this.state.isSortingAsc, history: resortedArray });
+		this.setState((prevState) => ({ isSortingAsc: !prevState.isSortingAsc, history: resortedArray }));
 	}
 
 	jumpTo(step: number) {
@@ -84,10 +84,6 @@ export class Game extends React.Component<any, GameProps> {
 			currentSymbol: step % 2 === 0 ? 'X' : 'O',
 		});
 	}
-
-  highlightSquares(winnerSquares: number[]) {
-
-  }
 
 	render() {
 		const history = this.state.history;
@@ -116,7 +112,6 @@ export class Game extends React.Component<any, GameProps> {
 		if (winnerSquares) {
       const winner = current.squares[winnerSquares[0]];
 			status = `Winner: ${winner}`;
-      this.highlightSquares(winnerSquares);
 		} else if (isDraw(current.squares)) {
       status = `Draw!`;
     }
@@ -135,7 +130,7 @@ export class Game extends React.Component<any, GameProps> {
 					<Board
 						squares={current.squares}
             winnerSquares={winnerSquares}
-						onClick={(i: number) => this.handleClick(i)}
+						onClick={this.handleClick}
 					/>
 				</div>
 				<hr></hr>
@@ -143,7 +138,7 @@ export class Game extends React.Component<any, GameProps> {
 					<ToggleButton
 						value={'Sorting'}
 						selected={true}
-						onClick={() => this.handleToggleButtonClick()}
+						onClick={this.handleToggleButtonClick}
 						style={{ color: 'white', backgroundColor: this.state.isSortingAsc ? 'orange' : 'grey' }}
 					>
 						{this.state.isSortingAsc ? <NorthIcon /> : <SouthIcon />}

@@ -13,7 +13,7 @@ export function Board(props: BoardProps) {
 		return (
 			<Square
 				value={props.squares[i]}
-				onClick={() => props.onClick(i)}
+				onClick={props.onClick.bind(this, i)}
         isWinnerSquare={props.winnerSquares ? props.winnerSquares.includes(i) : null}
 			/>
 		);
