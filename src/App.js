@@ -2,10 +2,12 @@ import photo from './photo_5393411904032062753_y.jpg';
 
 import './App.css';
 import { Game } from './components/tictactoe/Game';
+import { HomePageTopPart } from './components/HomePageTopPart';
 
 function App() {
   return (
     <div className="App">
+      <HomePageTopPart/>
       <header className="App-header">
         <img src={photo} className="App-logo" alt="logo" />
         <p>
