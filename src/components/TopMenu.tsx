@@ -7,16 +7,16 @@ import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
 import MenuIcon from '@mui/icons-material/Menu';
 import Container from '@mui/material/Container';
-import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
-import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import CameraAltIcon from '@mui/icons-material/CameraAlt';
 
-const pages = ['Products', 'Pricing', 'Blog'];
+const pages = ['About Me', 'Contacts', 'Blog', 'Portfolio',];
 const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
 
 export function TopMenu() {
+  const logoName = 'ALEKSANDROVA RETOUCH';
+
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
 
@@ -36,10 +36,10 @@ export function TopMenu() {
   };
 
   return (
-    <AppBar position="absolute" sx={{backgroundColor: '#ffffff00', boxShadow: 'none', filter: 'brightness(300%)'}}>
-      <Container maxWidth="xl" sx={{backgroundColor: '#00000000' }}>
-        <Toolbar disableGutters >
-          <CameraAltIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+    <AppBar color='transparent' position="absolute" sx={{boxShadow: 'none', filter: 'brightness(300%)'}}>
+      <Container maxWidth="xl">
+        <Toolbar color='primary' disableGutters >
+          <CameraAltIcon color='primary' sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
           <Typography
             variant="h6"
             noWrap
@@ -48,14 +48,9 @@ export function TopMenu() {
             sx={{
               mr: 2,
               display: { xs: 'none', md: 'flex' },
-              fontFamily: 'monospace',
-              fontWeight: 700,
-              letterSpacing: '.3rem',
-              color: 'white',
-              textDecoration: 'none',
             }}
           >
-            ALEKSANDROVA RETOUCH
+            {logoName}
           </Typography>
 
           <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' }, flexDirection: 'row-reverse' }}>
@@ -65,7 +60,7 @@ export function TopMenu() {
               aria-controls="menu-appbar"
               aria-haspopup="true"
               onClick={handleOpenNavMenu}
-              color="inherit"
+              color="primary"
             >
               <MenuIcon />
             </IconButton>
@@ -95,7 +90,7 @@ export function TopMenu() {
               ))}
             </Menu>
           </Box>
-          <CameraAltIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
+          <CameraAltIcon color='primary' sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
           <Typography
             variant="h5"
             noWrap
@@ -104,22 +99,16 @@ export function TopMenu() {
             sx={{
               mr: 2,
               display: { xs: 'flex', md: 'none' },
-              flexGrow: 1,
-              fontFamily: 'monospace',
-              fontWeight: 700,
-              letterSpacing: '.3rem',
-              color: 'inherit',
-              textDecoration: 'none',
             }}
           >
-            ALEKSANDROVA RETOUCH
+            {logoName}
           </Typography>
           <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, flexDirection: 'row-reverse', mr: 1 }}>
             {pages.map((page) => (
               <Button
                 key={page}
                 onClick={handleCloseNavMenu}
-                sx={{ my: 2, color: 'white', display: 'block' }}
+                sx={{ my: 2, display: 'block' }}
               >
                 {page}
               </Button>
@@ -127,11 +116,6 @@ export function TopMenu() {
           </Box>
 
           <Box sx={{ flexGrow: 0 }}>
-            {/* <Tooltip title="Open settings">
-              <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
-              </IconButton>
-            </Tooltip> */}
             <Menu
               sx={{ mt: '45px' }}
               id="menu-appbar"
@@ -150,7 +134,7 @@ export function TopMenu() {
             >
               {settings.map((setting) => (
                 <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                  <Typography textAlign="center">{setting}</Typography>
+                  <Typography textAlign="center" fontFamily='LibreBaskerville-Regular'>{setting}</Typography>
                 </MenuItem>
               ))}
             </Menu>
@@ -160,4 +144,5 @@ export function TopMenu() {
     </AppBar>
   );
 }
+
 export default TopMenu;
