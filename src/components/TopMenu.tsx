@@ -36,12 +36,12 @@ export function TopMenu() {
   };
 
   return (
-    <AppBar color='transparent' position="absolute" sx={{boxShadow: 'none', filter: 'brightness(300%)'}}>
+    <AppBar color='transparent' position="absolute" sx={{boxShadow: 'none', paddingTop: '5%'}}>
       <Container maxWidth="xl">
-        <Toolbar color='primary' disableGutters >
-          <CameraAltIcon color='primary' sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+        <Toolbar color='primary' disableGutters sx={{flexDirection: 'column'}}>
+          {/* <CameraAltIcon color='primary' sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} /> */}
           <Typography
-            variant="h6"
+            variant="h5"
             noWrap
             component="a"
             href="/"
@@ -53,7 +53,7 @@ export function TopMenu() {
             {logoName}
           </Typography>
 
-          <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' }, flexDirection: 'row-reverse' }}>
+          <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' }, flexDirection: 'column' }}>
             <IconButton
               size="large"
               aria-label="account of current user"
@@ -90,7 +90,7 @@ export function TopMenu() {
               ))}
             </Menu>
           </Box>
-          <CameraAltIcon color='primary' sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
+          {/* <CameraAltIcon color='primary' sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} /> */}
           <Typography
             variant="h5"
             noWrap
@@ -110,34 +110,9 @@ export function TopMenu() {
                 onClick={handleCloseNavMenu}
                 sx={{ my: 2, display: 'block' }}
               >
-                {page}
+                <Typography variant='h6'>{page}</Typography>
               </Button>
             ))}
-          </Box>
-
-          <Box sx={{ flexGrow: 0 }}>
-            <Menu
-              sx={{ mt: '45px' }}
-              id="menu-appbar"
-              anchorEl={anchorElUser}
-              anchorOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-              }}
-              open={Boolean(anchorElUser)}
-              onClose={handleCloseUserMenu}
-            >
-              {settings.map((setting) => (
-                <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                  <Typography textAlign="center" fontFamily='LibreBaskerville-Regular'>{setting}</Typography>
-                </MenuItem>
-              ))}
-            </Menu>
           </Box>
         </Toolbar>
       </Container>

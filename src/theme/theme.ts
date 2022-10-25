@@ -26,12 +26,14 @@ let theme = createTheme({
       fontWeight: 700,
       letterSpacing: '.3rem',
       textDecoration: 'none',
+      fontSize: '1.3em'
     },
     h6: {
       color: mainTextColor,
-      fontWeight: 700,
-      letterSpacing: '.3rem',
+      fontWeight: 400,
+      letterSpacing: '.4rem',
       textDecoration: 'none',
+      fontSize: '0.8em'
     },
   }
 })

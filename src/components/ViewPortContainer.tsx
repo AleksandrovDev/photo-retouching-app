@@ -1,9 +1,9 @@
 import React from 'react';
 
 interface ViewPortContainerProps {
-	picture: any;
+	picture?: any;
 	children: any;
-	backGroundColor: any;
+	backGroundColor?: any;
 }
 
 export function ViewPortContainer({ picture, children, backGroundColor }: ViewPortContainerProps) {
