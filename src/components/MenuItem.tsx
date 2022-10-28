@@ -5,7 +5,7 @@ export function PortfolioMenuItem({ itemName }) {
   const [hrColor, setHrColor] = useState('grey')
 
 	return (
-		<Box width={'15%'} marginBottom={'1%'}>
+		<Box width={'40%'} marginBottom={'1%'} display={'flex'} flexDirection={'column'}>
 			<Button
 				key={itemName}
         style={{ backgroundColor: 'transparent' }}
@@ -19,7 +19,7 @@ export function PortfolioMenuItem({ itemName }) {
 					{itemName}
 				</Typography>
 			</Button>
-			<hr color={hrColor} style={{marginTop: '-1%'}}/>
+			<hr color={hrColor} style={{marginTop: '-1%', width: 'inherit'}}/>
 		</Box>
 	);
 }

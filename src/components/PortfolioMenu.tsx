@@ -11,9 +11,12 @@ export function PortfolioMenu({menuItems}) {
 				display='flex'
 				width={'100%'}
         alignItems={'center'}
+				sx={{
+					marginTop: {xs: '45%', sm: '35%', md: '25%', lg: '20%'}
+				}}
 			>
 				{menuItems.map((item) => (
-          <PortfolioMenuItem itemName={item}/>
+          <PortfolioMenuItem itemName={item} />
 				))}
 			</Box>
   )

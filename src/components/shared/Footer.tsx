@@ -1,6 +1,6 @@
 import { Typography } from "@mui/material";
 import React from "react";
-import { ViewPortContainer } from "./ViewPortContainer";
+import { ViewPortContainer } from "../ViewPortContainer";
 
 export function Footer() {
   return (

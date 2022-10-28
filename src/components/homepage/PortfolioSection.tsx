@@ -1,14 +1,12 @@
-import { Box, Button, Menu, MenuItem, Typography } from '@mui/material';
-import React, { useState } from 'react';
+import { Typography } from '@mui/material';
+import React from 'react';
 import { ViewPortContainer } from '../ViewPortContainer';
 import portfolioPicture from '../../IMG_9091.JPG';
 import { PortfolioMenu } from '../PortfolioMenu';
-import { ImageSlider } from '../portfolio-page/ImageSlider';
 
-export function HomePagePortfolio() {
+export function PortfolioSection() {
 	const portfolioMenuItems = ['Overview', 'Retouch', 'Blog'];
 
-	
 	return (<>
 		<ViewPortContainer picture={portfolioPicture}>
 			<div
@@ -30,9 +28,6 @@ export function HomePagePortfolio() {
 				</Typography>
 			</div>
 			<PortfolioMenu menuItems={portfolioMenuItems}/>
-		</ViewPortContainer>
-		<ViewPortContainer>
-			<ImageSlider />
 		</ViewPortContainer>
 		</>
 	);

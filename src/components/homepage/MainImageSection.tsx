@@ -6,7 +6,7 @@ import { Box, Button, Typography } from '@mui/material';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 
-export function HomePageTop() {
+export function MainImageSection() {
 	const homePagePictures = [backgroundInitialPicture, backgroundPicture2];
 	const [backgroundPictureIndex, setBackgroundPicture] = useState(0);
 
@@ -56,7 +56,7 @@ export function HomePageTop() {
 					justifyContent={'center'}
 					sx={{ bottom: '2%' }}
 				>
-					<Typography variant='h6'>Retouch Type</Typography>
+					<Typography variant='h6' align='center'>Retouch Type</Typography>
 				</Box>
 			</ViewPortContainer>
   )

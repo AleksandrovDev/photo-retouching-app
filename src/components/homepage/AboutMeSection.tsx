@@ -3,7 +3,7 @@ import React from "react";
 import { ViewPortContainer } from "../ViewPortContainer";
 import photo from '../../IMG_9042.JPG';
 
-export function HomePageAboutMe() {
+export function AboutMeSection() {
   return (
     <ViewPortContainer>
 				<div
@@ -39,6 +39,7 @@ export function HomePageAboutMe() {
 						style={{ width: '100%' }}
 					>
 						<img
+							alt="aboutMe"
 							src={photo}
 							style={{
 								width: '60%',
