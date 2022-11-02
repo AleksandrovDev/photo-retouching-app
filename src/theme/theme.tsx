@@ -2,6 +2,7 @@ import { createTheme, responsiveFontSizes } from '@mui/material/styles';
 import React from 'react';
 import { Link as RouterLink, LinkProps as RouterLinkProps } from 'react-router-dom';
 import { LinkProps } from '@mui/material/Link';
+import { ButtonProps, ImageListItemBarProps } from '@mui/material';
 
 const mainTextColor = '#ffffff';
 const secondaryColor = '#C69660';
@@ -22,6 +23,7 @@ const LinkBehavior = React.forwardRef<
 );
 
 let theme = createTheme({
+	spacing: 8,
 	palette: {
 		primary: {
 			main: mainTextColor,
@@ -42,19 +44,24 @@ let theme = createTheme({
 		},
 		h5: {
 			color: mainTextColor,
-			flexGrow: 1,
 			fontWeight: 700,
 			letterSpacing: '.3rem',
 			textDecoration: 'none',
 			fontSize: '1.3em',
+			textAlign: 'center',
 		},
 		h6: {
-			color: mainTextColor,
 			fontWeight: 400,
 			letterSpacing: '.4rem',
 			textDecoration: 'none',
 			fontSize: '0.8em',
 		},
+		body1: {
+			fontWeight: 400,
+			letterSpacing: '.1rem',
+			textDecoration: 'none',
+			fontSize: '0.8em',
+		}
 	},
   components: {
     MuiLink: {
@@ -65,8 +72,15 @@ let theme = createTheme({
     MuiButtonBase: {
       defaultProps: {
         LinkComponent: LinkBehavior,
-      },
+      } as ButtonProps
     },
+		MuiImageListItemBar: {
+			defaultProps: {
+				sx: {
+					fontSize: '0.1em'
+				}
+			} as ImageListItemBarProps
+		},
   }
 });
 

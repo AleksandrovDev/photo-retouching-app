@@ -7,10 +7,9 @@ import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
 import MenuIcon from '@mui/icons-material/Menu';
 import Container from '@mui/material/Container';
-import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
-import { Link as RouterLink } from 'react-router-dom';
-import { Link } from '@mui/material';
+import { HorizontalMenu } from './HorizontalMenu';
+import { Logo } from '../shared/Logo';
 
 const pages = [
 	{ name: 'About Me', href: '/about' },
@@ -19,7 +18,7 @@ const pages = [
 	{ name: 'Portfolio', href: '/portfolio' },
 ];
 
-export function TopMenuSection() {
+export function TopMenuSection({position}) {
 	const logoName = 'ALEKSANDROVA RETOUCH';
 
 	const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
@@ -35,30 +34,17 @@ export function TopMenuSection() {
 	return (
 		<AppBar
 			color='transparent'
-			position='absolute'
+			position={position}
 			sx={{ boxShadow: 'none', paddingTop: '5%' }}
 		>
 			<Container maxWidth='xl'>
 				<Toolbar
-					color='primary'
 					disableGutters
-					sx={{ flexDirection: 'column' }}
+					sx={{ flexDirection: 'column', color: 'primary.main' }}
 				>
-					{/* <CameraAltIcon color='primary' sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} /> */}
-					<Typography
-						variant='h5'
-						noWrap
-						component='a'
-						href='/'
-						sx={{
-							mr: 2,
-							display: { xs: 'none', md: 'flex' },
-						}}
-					>
-						{logoName}
-					</Typography>
+					<Logo />
 
-					<Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' }, flexDirection: 'column' }}>
+					<Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
 						<IconButton
 							size='large'
 							aria-label='account of current user'
@@ -99,41 +85,10 @@ export function TopMenuSection() {
 							))}
 						</Menu>
 					</Box>
-					{/* <CameraAltIcon color='primary' sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} /> */}
-					<Typography
-						variant='h5'
-						noWrap
-						component='a'
-						href=''
-						sx={{
-							mr: 2,
-							display: { xs: 'flex', md: 'none' },
-						}}
-					>
-						{logoName}
-					</Typography>
-					<Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, flexDirection: 'row-reverse', mr: 1 }}>
-						{pages.map((page) => (
-							<Link
-								underline='hover'
-								component={RouterLink}
-								to={page.href}
-								key={page.name}
-								style={{}}
-							>
-								<Button
-									onClick={handleCloseNavMenu}
-									sx={{ my: 2, display: 'block' }}
-								>
-									<Typography variant='h6'>{page.name}</Typography>
-								</Button>
-							</Link>
-						))}
-					</Box>
+					<HorizontalMenu pages={pages} justifyContent={'center'} buttonColor={'primary'}/>
 				</Toolbar>
 			</Container>
 		</AppBar>
 	);
 }
 
-export default TopMenuSection;

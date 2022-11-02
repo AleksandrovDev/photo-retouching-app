@@ -1,7 +1,7 @@
 import React from 'react';
 import { createBrowserRouter } from 'react-router-dom';
-import { Homepage } from '../Pages/Homepage';
-import { PortfolioPage } from '../Pages/PortfolioPage';
+import { Homepage } from '../pages/Homepage';
+import { PortfolioPage } from '../pages/PortfolioPage';
 
 export const router = createBrowserRouter([
   {

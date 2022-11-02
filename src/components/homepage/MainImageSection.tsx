@@ -54,6 +54,7 @@ export function MainImageSection() {
 					position='absolute'
 					width={'100%'}
 					justifyContent={'center'}
+					color={'white'}
 					sx={{ bottom: '2%' }}
 				>
 					<Typography variant='h6' align='center'>Retouch Type</Typography>

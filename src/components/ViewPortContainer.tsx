@@ -14,7 +14,7 @@ export function ViewPortContainer({ picture, children, backGroundColor }: ViewPo
 				filter: 'brightness(50%)',
 				width: '100%',
 				backgroundImage: `url(${picture}`,
-				backgroundPosition: 'center',
+				backgroundRepeat: 'no-repeat'
 			}}
 		>
 		</div>
@@ -24,6 +24,7 @@ export function ViewPortContainer({ picture, children, backGroundColor }: ViewPo
 		<div
 			className='ViewPortContainer'
 			style={{
+				flexWrap: 'wrap',
 				display: 'flex',
 				height: '100vh',
 				overflow: 'hidden',
