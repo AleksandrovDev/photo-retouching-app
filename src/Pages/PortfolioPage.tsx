@@ -1,10 +1,9 @@
 import React from 'react';
-import { ThemeProvider } from '@emotion/react';
 import { Grid, Box } from '@mui/material';
 import HorizontalMenu from '../components/homepage/HorizontalMenu';
 import Gallery from '../components/shared/Gallery';
 import Logo from '../components/shared/Logo';
-import theme from '../theme/theme';
+
 import { Photo } from '../photos/zippedPhotos/parsedPhotos';
 import { categories, pages } from '../components/constants';
 import GalleryBackdrop from '../components/portfolio-page/GalleryBackdrop';
@@ -36,11 +35,10 @@ export function PortfolioPage() {
 	);
 
 	return (
-		<ThemeProvider theme={theme}>
+		<>
 			<Grid
 				container
 				sx={{
-					height: '8vh',
 					backgroundColor: '#fafafa',
 					borderBottom: '1px solid #aaaaaa',
 				}}
@@ -96,6 +94,6 @@ export function PortfolioPage() {
 					backdropHandler={backdropHandler}
 				/>
 			</Grid>
-		</ThemeProvider>
+			</>
 	);
 }
