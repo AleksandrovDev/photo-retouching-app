@@ -8,6 +8,7 @@ import { Photo } from '../photos/zippedPhotos/parsedPhotos';
 import { categories, pages } from '../components/constants';
 import GalleryBackdrop from '../components/portfolio-page/GalleryBackdrop';
 import Autocomplete from '../components/shared/Autocomplete';
+import { CollapsedMenu } from '../components/shared/CollapsedMenu';
 
 export function PortfolioPage() {
 	console.log('Portfolio page rendering');
@@ -51,8 +52,8 @@ export function PortfolioPage() {
 					<Logo />
 				</Box>
 				<Box>
-					{/* add menu for small screen */}
 					{/* fix menu and categories on scroll */}
+					<CollapsedMenu />
 					<HorizontalMenu
 						pages={pages}
 						justifyContent={'flex-start'}

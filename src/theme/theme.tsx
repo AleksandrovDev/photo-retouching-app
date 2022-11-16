@@ -7,10 +7,8 @@ import { ButtonProps, ImageListItemBarProps } from '@mui/material';
 const mainTextColor = '#ffffff';
 const secondaryColor = '#4e4e52';
 
-const LinkBehavior = React.forwardRef<
-  HTMLAnchorElement,
-  Omit<RouterLinkProps, 'to'> & { href: RouterLinkProps['to'] }
-  >((props, ref) => {
+const LinkBehavior = React.forwardRef<HTMLAnchorElement, Omit<RouterLinkProps, 'to'> & { href: RouterLinkProps['to'] }>(
+	(props, ref) => {
 		const { href, ...other } = props;
 		return (
 			<RouterLink
@@ -22,14 +20,33 @@ const LinkBehavior = React.forwardRef<
 	}
 );
 
+declare module '@mui/material/styles' {
+	interface Palette {
+		black: Palette['primary'];
+	}
+	interface PaletteOptions {
+		black: PaletteOptions['primary'];
+	}
+}
+
+declare module "@mui/material/IconButton" {
+  interface IconButtonPropsColorOverrides {
+    black: true;
+  }
+}
+
 let theme = createTheme({
 	spacing: 8,
 	palette: {
 		primary: {
 			main: mainTextColor,
+			contrastText: '#000000',
 		},
 		secondary: {
 			main: secondaryColor,
+		},
+		black: {
+			main: '#000000',
 		},
 	},
 	typography: {
@@ -61,32 +78,29 @@ let theme = createTheme({
 			letterSpacing: '.1rem',
 			textDecoration: 'none',
 			fontSize: '0.8em',
-		}
+		},
 	},
-  components: {
-    MuiLink: {
-      defaultProps: {
-        component: LinkBehavior,
-      } as LinkProps,
-    },
-    MuiButtonBase: {
+	components: {
+		MuiLink: {
+			defaultProps: {
+				component: LinkBehavior,
+			} as LinkProps,
+		},
+		MuiButtonBase: {
 			styleOverrides: {
 				root: {
-					color: 'white'
-				}
+					color: 'white',
+				},
 			},
-      defaultProps: {
-        LinkComponent: LinkBehavior,
-      } as ButtonProps
-    },
+		},
 		MuiImageListItemBar: {
 			defaultProps: {
 				sx: {
-					fontSize: '0.1em'
-				}
-			} as ImageListItemBarProps
+					fontSize: '0.1em',
+				},
+			} as ImageListItemBarProps,
 		},
-  }
+	},
 });
 
 export default theme = responsiveFontSizes(theme);

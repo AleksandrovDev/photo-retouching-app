@@ -32,7 +32,7 @@ export function MainImageSection() {
     <ViewPortContainer picture={homePagePictures[backgroundPictureIndex]}>
 				<Box
 					position={'absolute'}
-					paddingTop='25%'
+					paddingTop={{xs:'65%', md: '35%'}}
 					width={'100%'}
 					justifyContent='space-between'
 					display={'flex'}
