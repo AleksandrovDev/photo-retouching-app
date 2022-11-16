@@ -1,8 +1,9 @@
-import { Box, Button, Link, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 
-export function HorizontalMenu({ pages, justifyContent, buttonColor }) {
+function HorizontalMenu({ pages, justifyContent, buttonColor, currentPage }) {
+	console.log('Horizontal menu rendering')
 	return (
 		<Box
 			sx={{
@@ -14,21 +15,24 @@ export function HorizontalMenu({ pages, justifyContent, buttonColor }) {
 			}}
 		>
 			{pages.map((page) => (
-					<Button
+				<Button
 					component={RouterLink}
 					to={page.href}
 					key={page.name}
-						color={buttonColor}
-						sx={{ my: 2, display: 'block' }}
+					color={buttonColor}
+					sx={{ my: 1, display: 'block' }}
+				>
+					<Typography
+						color={page.name === currentPage ? '#1e81b0' : ''}
+						variant='h6'
+						letterSpacing={'0.3rem'}
 					>
-						<Typography
-							variant='h6'
-							letterSpacing={'0.3rem'}
-						>
-							{page.name}
-						</Typography>
-					</Button>
+						{page.name}
+					</Typography>
+				</Button>
 			))}
 		</Box>
 	);
 }
+
+export default React.memo(HorizontalMenu);

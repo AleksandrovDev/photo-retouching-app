@@ -8,19 +8,11 @@ import Menu from '@mui/material/Menu';
 import MenuIcon from '@mui/icons-material/Menu';
 import Container from '@mui/material/Container';
 import MenuItem from '@mui/material/MenuItem';
-import { HorizontalMenu } from './HorizontalMenu';
-import { Logo } from '../shared/Logo';
+import HorizontalMenu from './HorizontalMenu';
+import Logo from '../shared/Logo';
+import { pages } from '../constants';
 
-const pages = [
-	{ name: 'About Me', href: '/about' },
-	{ name: 'Contacts', href: '/contacts' },
-	{ name: 'Blog', href: '/blog' },
-	{ name: 'Portfolio', href: '/portfolio' },
-];
-
-export function TopMenuSection({position}) {
-	const logoName = 'ALEKSANDROVA RETOUCH';
-
+export function TopMenuSection({ position }) {
 	const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
 
 	const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
@@ -85,10 +77,14 @@ export function TopMenuSection({position}) {
 							))}
 						</Menu>
 					</Box>
-					<HorizontalMenu pages={pages} justifyContent={'center'} buttonColor={'primary'}/>
+					<HorizontalMenu
+						pages={pages}
+						justifyContent={'center'}
+						buttonColor={'primary'}
+						currentPage={''}
+					/>
 				</Toolbar>
 			</Container>
 		</AppBar>
 	);
 }
-

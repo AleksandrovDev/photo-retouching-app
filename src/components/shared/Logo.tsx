@@ -1,9 +1,11 @@
 import { Button, Link, Typography } from "@mui/material";
 import React from "react";
 import { Link as RouterLink } from 'react-router-dom'
+import { logoName } from "../constants";
 
-export function Logo() {
-  const logoName = 'ALEKSANDROVA RETOUCH'
+function Logo() {
+  console.log('Logo rendering')
+
   return (
           <Button
           component={RouterLink}
@@ -18,3 +20,5 @@ export function Logo() {
         </Button>
   )
 }
+
+export default React.memo(Logo)

@@ -5,7 +5,7 @@ import { LinkProps } from '@mui/material/Link';
 import { ButtonProps, ImageListItemBarProps } from '@mui/material';
 
 const mainTextColor = '#ffffff';
-const secondaryColor = '#C69660';
+const secondaryColor = '#4e4e52';
 
 const LinkBehavior = React.forwardRef<
   HTMLAnchorElement,
@@ -70,6 +70,11 @@ let theme = createTheme({
       } as LinkProps,
     },
     MuiButtonBase: {
+			styleOverrides: {
+				root: {
+					color: 'white'
+				}
+			},
       defaultProps: {
         LinkComponent: LinkBehavior,
       } as ButtonProps

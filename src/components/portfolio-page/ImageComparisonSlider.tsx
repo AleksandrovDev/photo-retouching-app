@@ -1,62 +1,110 @@
 import React, { useEffect, useState } from 'react';
 import { ImgComparisonSlider } from '@img-comparison-slider/react';
-import { display } from '@mui/system';
-import { Backdrop, CircularProgress } from '@mui/material';
-
-const sxStyles = {
-	'& .divider': {
-   width: '3px'
-  }
-}
+import { Box, CircularProgress, Typography } from '@mui/material';
 
 export function ImageComparisonSlider({ photo }) {
 	const [isLoadingBefore, setLoadingStateBefore] = useState(false);
 	const [isLoadingAfter, setLoadingStateAfter] = useState(false);
 
+	const sxStyles: React.CSSProperties = {
+		background: '#fff',
+		border: '1px solid #c0c0c0',
+		borderRadius: '12px',
+		color: '#2e3452',
+		opacity: '0.7',
+		padding: '12px',
+		position: 'absolute',
+		top: '50%',
+		transform: 'translateY(-50%)',
+		lineHeight: '100%',
+	};
+
+	function isLoaded() {
+		return !isLoadingBefore && !isLoadingAfter;
+	}
+
 	useEffect(() => {
 		setLoadingStateBefore(true);
 		setLoadingStateAfter(true);
 	}, [photo]);
-	// make photos load one by one 
-	// load all photos in advance
 
 	return (
-		<div style={{ height: '100%', width: '100%', display: 'flex', justifyContent: 'center', position: 'relative' }}>
+		<div style={{ height: '70%', width: '100%', display: 'flex', justifyContent: 'center', position: 'relative' }}>
 			<div style={{ height: '100%', position: 'absolute' }}>
-			<CircularProgress sx={isLoadingBefore || isLoadingAfter ? {} : {display: 'none'}}></CircularProgress>
-				<ImgComparisonSlider className='slider-example-split-line' 
-				style={isLoadingBefore || isLoadingAfter ? {display: 'none'} :
-					{ display: 'flex', height: '100%' }}>
-					
-					<img
-						alt='before'
+				<Box
+					display={'flex'}
+					height={'80%'}
+					alignItems={'center'}
+					sx={
+						isLoaded()
+							? { display: 'none', transition: 'opacity 2s', opacity: 0 }
+							: { display: 'flex', justifyContent: 'center', opacity: 1 }
+					}
+				>
+					<CircularProgress
+						sx={
+							isLoaded()
+								? { display: 'none', transition: 'opacity 10s', opacity: 0 }
+								: { display: 'flex', justifyContent: 'center', opacity: 1 }
+						}
+					></CircularProgress>
+				</Box>
+				<ImgComparisonSlider
+					onClick={(e) => {
+						e.stopPropagation();
+					}}
+					className={'slider-example-split-line'}
+					style={
+						isLoaded() ? { display: 'flex', opacity: 1, height: '100%', transition: 'opacity 1s' } : { opacity: 0 }
+					}
+				>
+					<figure
 						slot='first'
-						height={'100%'}
-						onLoad={() => setLoadingStateBefore(false)}
-						src={photo.before}
-						loading={'lazy'}
-						style={(isLoadingBefore || isLoadingAfter) ? { display: 'none' } : {}}
-					/>
-					<div
-						slot='second'
+						className='before'
 						style={
-							(isLoadingBefore || isLoadingAfter)
-								? {}
-								: { display: 'none' }
+							isLoaded()
+								? { height: '100%', margin: 0, display: 'flex', opacity: 1, transition: 'opacity 4s' }
+								: { opacity: 0 }
 						}
 					>
-						<CircularProgress></CircularProgress>
-					</div>
-					<img
-						alt='after'
+						<img
+							alt='before'
+							height={'100%'}
+							width={'100%'}
+							onLoad={() => setLoadingStateBefore(false)}
+							src={photo.before}
+							loading={'lazy'}
+							style={{ objectFit: 'contain' }}
+						/>
+						<figcaption style={{ ...sxStyles, left: '12px' }}>Before</figcaption>
+					</figure>
+					<figure
 						slot='second'
-						height={'100%'}
-						loading={'lazy'}
-						onLoad={() => setLoadingStateAfter(false)}
-						src={photo.after}
-						style={(isLoadingBefore || isLoadingAfter) ? { display: 'none' } : {}}
-					/>
+						className='before'
+						style={
+							isLoaded()
+								? { height: '100%', margin: 0, display: 'flex', opacity: 1, transition: 'opacity 4s' }
+								: { opacity: 0 }
+						}
+					>
+						<img
+							alt='after'
+							height={'100%'}
+							width={'100%'}
+							loading={'lazy'}
+							onLoad={() => setLoadingStateAfter(false)}
+							src={photo.after}
+							style={{ objectFit: 'contain' }}
+						/>
+						<figcaption style={{ ...sxStyles, right: '12px' }}>After</figcaption>
+					</figure>
 				</ImgComparisonSlider>
+				<Typography
+					variant='body1'
+					sx={{ textAlign: 'center', color: 'primary.main', marginTop: '1%' }}
+				>
+					Model: model. Photography: photograph
+				</Typography>
 			</div>
 		</div>
 	);
