@@ -14,7 +14,8 @@ export function ViewPortContainer({ picture, children, backGroundColor }: ViewPo
 				filter: 'brightness(50%)',
 				width: '100%',
 				backgroundImage: `url(${picture}`,
-				backgroundSize: 'cover'
+				backgroundSize: 'cover',
+				backgroundPosition: 'top'
 			}}
 		>
 		</div>

@@ -1,4 +1,4 @@
-import { Button, Link, Typography } from "@mui/material";
+import { Button } from "@mui/material";
 import React from "react";
 import { Link as RouterLink } from 'react-router-dom'
 import { logoName } from "../constants";

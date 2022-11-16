@@ -1,5 +1,5 @@
 import React from 'react';
-import { Grid, Box } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import HorizontalMenu from '../components/homepage/HorizontalMenu';
 import Gallery from '../components/shared/Gallery';
 import Logo from '../components/shared/Logo';
@@ -18,7 +18,7 @@ export function PortfolioPage() {
 	const categoryNames = React.useMemo(() => categories.map((category) => category.name), [categories]);
 	const categoryPhotos = React.useMemo(() => categories.find((c) => c.name === category), [category]);
 	// remove backdrop render on category changing
-	
+
 	const backdropHandler = React.useCallback((photo: Photo) => {
 		setSelectedPhoto(photo);
 		setBackdrop(!backdrop);
@@ -36,64 +36,59 @@ export function PortfolioPage() {
 
 	return (
 		<>
-			<Grid
-				container
+			<Stack
+				direction={'row'}
+				justifyContent={'space-between'}
 				sx={{
 					backgroundColor: '#fafafa',
 					borderBottom: '1px solid #aaaaaa',
 				}}
 			>
-				<Grid
-					md={4}
-					xs={12}
+				<Box
+					display={'flex'}
+					justifyContent={'center'}
 				>
-					<Box
-						display={'flex'}
-						justifyContent={'center'}
-						height={'100%'}
-					>
-						<Logo />
-					</Box>
-				</Grid>
-				<Grid
-					md={8}
-					xs={12}
-					sx={{ textAlign: 'center' }}
-				>
+					<Logo />
+				</Box>
+				<Box>
+					{/* add menu for small screen */}
+					{/* fix menu and categories on scroll */}
 					<HorizontalMenu
 						pages={pages}
 						justifyContent={'flex-start'}
 						buttonColor={'secondary'}
 						currentPage={'Portfolio'}
 					/>
-				</Grid>
-			</Grid>
+				</Box>
+			</Stack>
 			<GalleryBackdrop
 				open={backdrop}
 				clickedPhoto={selectedPhoto}
 				categoryPhotos={categoryPhotos.photos}
 				onClickHandler={GalleryBackdropClickHandler}
 			/>
-			<Grid
+			<Stack
 				sx={{
-					marginTop: '1%',
-					width: '100%',
 					alignItems: 'center',
-					display: 'flex',
-					justifyContent: 'center',
-					flexDirection: 'column',
 				}}
 			>
-				<Autocomplete
-					categoryNames={categoryNames}
-					selectedCategory={category}
-					onChangeHandler={AutocompleteOnchangeHandler}
-				/>
-				<Gallery
-					pictures={categoryPhotos.photos}
-					backdropHandler={backdropHandler}
-				/>
-			</Grid>
-			</>
+				<Box
+					width={'30%'}
+					margin={2}
+				>
+					<Autocomplete
+						categoryNames={categoryNames}
+						selectedCategory={category}
+						onChangeHandler={AutocompleteOnchangeHandler}
+					/>
+				</Box>
+				<Box width={'90%'}>
+					<Gallery
+						pictures={categoryPhotos.photos}
+						backdropHandler={backdropHandler}
+					/>
+				</Box>
+			</Stack>
+		</>
 	);
 }

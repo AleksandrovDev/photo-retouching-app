@@ -5,7 +5,6 @@ function Autocomplete({ onChangeHandler, categoryNames, selectedCategory }) {
 	console.log('Autocomplete rendering');
 	return (
 		<AutocompleteMui
-			sx={{ width: '30%' }}
 			onChange={onChangeHandler}
       defaultValue={selectedCategory}
       inputValue={selectedCategory}
