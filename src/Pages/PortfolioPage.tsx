@@ -8,7 +8,7 @@ import { Photo } from '../photos/zippedPhotos/parsedPhotos';
 import { categories, pages } from '../components/constants';
 import GalleryBackdrop from '../components/portfolio-page/GalleryBackdrop';
 import Autocomplete from '../components/shared/Autocomplete';
-import { CollapsedMenu } from '../components/shared/CollapsedMenu';
+import CollapsedMenu from '../components/shared/CollapsedMenu';
 
 export function PortfolioPage() {
 	console.log('Portfolio page rendering');
@@ -40,6 +40,9 @@ export function PortfolioPage() {
 			<Stack
 				direction={'row'}
 				justifyContent={'space-between'}
+				position='sticky'
+				top='0'
+				zIndex={'2'}
 				sx={{
 					backgroundColor: '#fafafa',
 					borderBottom: '1px solid #aaaaaa',
@@ -52,7 +55,6 @@ export function PortfolioPage() {
 					<Logo />
 				</Box>
 				<Box>
-					{/* fix menu and categories on scroll */}
 					<CollapsedMenu />
 					<HorizontalMenu
 						pages={pages}

@@ -4,7 +4,8 @@ import { pages } from '../constants';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Link as RouterLink } from 'react-router-dom';
 
-export const CollapsedMenu = () => {
+const CollapsedMenu = () => {
+	console.log('render collapsed menu')
 	const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
 
 	const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
@@ -22,7 +23,7 @@ export const CollapsedMenu = () => {
 				aria-controls='menu-appbar'
 				aria-haspopup='true'
 				onClick={handleOpenNavMenu}
-				color={'black'}
+				color={'inherit'}
 			>
 				<MenuIcon />
 			</IconButton>
@@ -64,3 +65,5 @@ export const CollapsedMenu = () => {
 		</Box>
 	);
 };
+
+export default React.memo(CollapsedMenu);
