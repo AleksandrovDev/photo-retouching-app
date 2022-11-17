@@ -14,8 +14,8 @@ function Gallery({ pictures, backdropHandler }) {
 			gap={8}
 			sx={{m: 0}}
 		>
-			{pictures.map((item: Photo) => (
-				<GalleryImage image={item} backdropHandler={backdropHandler}/>
+			{pictures.map((item: Photo, index) => (
+				<GalleryImage key={item.after + item.before + index} image={item} backdropHandler={backdropHandler}/> // Fix key
 			))}
 		</ImageList>
 	);

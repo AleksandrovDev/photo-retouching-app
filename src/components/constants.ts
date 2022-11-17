@@ -12,6 +12,11 @@ export const pages: MenuItem[] = [
   { name: 'Portfolio', href: '/portfolio' },
 ];
 
+export const portfolioMenuItems: MenuItem[] = [
+  { name: 'Overview', href: '/portfolio' },
+  { name: 'Retouch', href: '' },
+  { name: 'Blog', href: '' }];
+
 export const logoName: string = 'ALEKSANDROVA RETOUCH';
 
 export const categories = getCategories(5);

@@ -3,10 +3,9 @@ import React from 'react';
 import { ViewPortContainer } from '../ViewPortContainer';
 import portfolioPicture from '../../IMG_9091.JPG';
 import { PortfolioMenu } from '../PortfolioMenu';
+import { portfolioMenuItems } from '../constants';
 
 export function PortfolioSection() {
-	const portfolioMenuItems = ['Overview', 'Retouch', 'Blog'];
-
 	return (<>
 		<ViewPortContainer picture={portfolioPicture}>
 			<div

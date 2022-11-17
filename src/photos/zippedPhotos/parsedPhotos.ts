@@ -105,6 +105,5 @@ export function getCategories(quantity: number) {
     name: 'All photos',
     photos: AllGeneratedPhotos
   }
-  console.log([...categories, categoryWithAllPhotos])
   return [...categories, categoryWithAllPhotos]
 }

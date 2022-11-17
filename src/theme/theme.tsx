@@ -53,14 +53,12 @@ let theme = createTheme({
 		fontFamily: 'LibreBaskerville-Regular',
 		fontSize: 20,
 		h1: {
-			color: mainTextColor,
 			fontSize: '3.3rem',
 			letterSpacing: '.3rem',
 			fontWeight: 'normal',
 			textAlign: 'center',
 		},
 		h5: {
-			color: mainTextColor,
 			fontWeight: 700,
 			letterSpacing: '.3rem',
 			textDecoration: 'none',

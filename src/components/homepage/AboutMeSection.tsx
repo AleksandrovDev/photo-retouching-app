@@ -28,11 +28,11 @@ export function AboutMeSection() {
 							marginTop: '10%',
 						}}
 					>
-						<Typography color='secondary'>
-							<h1>About me</h1>
-							leftsdfsdfsdfsdfleftsdfsdfsdfsdfleftsdfsdfsdfsdfleftsdsdfsFFFFFFFFF
-							<p>fsdfsdfsdfleftsdfsdfsdfsdfleftsdfsdfsdfsdfleftsdfsdfsdfsdfleftsdfsdfsdfsdf</p>
-						</Typography>
+						
+							<Typography variant="h1">About me</Typography>
+							<Typography variant='body1'>
+								leftsdfsdfsdfsdfleftsdfsdfsdfsdfleftsdfsdfsdfsdfleftsdsdfsFFFFFFFFF
+							fsdfsdfsdfleftsdfsdfsdfsdfleftsdfsdfsdfsdfleftsdfsdfsdfsdfleftsdfsdfsdfsdf</Typography>
 					</div>
 					<div
 						className='RightSide'

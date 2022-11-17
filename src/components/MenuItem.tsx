@@ -1,13 +1,16 @@
 import { Box, Button, Typography } from '@mui/material';
 import React, { useState } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 
-export function PortfolioMenuItem({ itemName }) {
+export function PortfolioMenuItem({ item }) {
   const [hrColor, setHrColor] = useState('grey')
 
 	return (
 		<Box width={'40%'} marginBottom={'1%'} display={'flex'} flexDirection={'column'}>
 			<Button
-				key={itemName}
+				key={item.name}
+				component={RouterLink}
+				to={item.href}
         style={{ backgroundColor: 'transparent' }}
 				onMouseEnter={() => setHrColor('white')}
 				onMouseLeave={() => setHrColor('grey')}
@@ -16,7 +19,7 @@ export function PortfolioMenuItem({ itemName }) {
 					variant='h5'
           fontWeight={'300'}
 				>
-					{itemName}
+					{item.name}
 				</Typography>
 			</Button>
 			<hr color={hrColor} style={{marginTop: '-1%', width: 'inherit'}}/>
