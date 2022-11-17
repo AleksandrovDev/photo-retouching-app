@@ -14,10 +14,12 @@ export function Footer() {
 					}}
 				>
 					<Typography
+					variant="h1"
 						color={'white'}
 						fontSize={'40px'}
 						fontFamily={'futura-pt'}
 						letterSpacing={'0.4em'}
+						textAlign={'center'}
 					>
 						Follow
 					</Typography>

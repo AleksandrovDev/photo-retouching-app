@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import React from 'react';
 
 interface ViewPortContainerProps {
@@ -8,7 +9,7 @@ interface ViewPortContainerProps {
 
 export function ViewPortContainer({ picture, children, backGroundColor }: ViewPortContainerProps) {
 	const pictureDiv = (
-		<div
+		<Box
 			className='ViewPortContainerPicture'
 			style={{
 				filter: 'brightness(50%)',
@@ -18,23 +19,22 @@ export function ViewPortContainer({ picture, children, backGroundColor }: ViewPo
 				backgroundPosition: 'top'
 			}}
 		>
-		</div>
+		</Box>
 	);
 
 	return (
-		<div
-			className='ViewPortContainer'
+		<Box
 			style={{
 				flexWrap: 'wrap',
 				display: 'flex',
 				height: '100vh',
 				overflow: 'hidden',
 				boxShadow: '0px 5px 20px #000000',
-				backgroundColor: backGroundColor || 'white',
+				backgroundColor: backGroundColor || 'primary.main',
 			}}
 		>
 			{picture ? pictureDiv : ''}
 			{children}
-		</div>
+		</Box>
 	);
 }

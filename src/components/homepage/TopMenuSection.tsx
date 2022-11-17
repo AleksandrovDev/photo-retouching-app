@@ -7,11 +7,11 @@ import Logo from '../shared/Logo';
 import { pages } from '../constants';
 import CollapsedMenu from '../shared/CollapsedMenu';
 
-export function TopMenuSection({ position }) {
+export function TopMenuSection() {
 	return (
 		<AppBar
 			color='transparent'
-			position={position}
+			position={'absolute'}
 			sx={{ boxShadow: 'none', paddingTop: '5%' }}
 		>
 			<Container maxWidth='xl'>

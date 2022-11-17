@@ -57,6 +57,7 @@ let theme = createTheme({
 			letterSpacing: '.3rem',
 			fontWeight: 'normal',
 			textAlign: 'center',
+			marginBottom: '1rem'
 		},
 		h5: {
 			fontWeight: 700,

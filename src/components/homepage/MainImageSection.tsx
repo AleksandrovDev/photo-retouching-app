@@ -5,6 +5,7 @@ import backgroundPicture2 from '../../IMG_9091.JPG';
 import { Box, Button, Typography } from '@mui/material';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
+import { Height } from '@mui/icons-material';
 
 export function MainImageSection() {
 	const homePagePictures = [backgroundInitialPicture, backgroundPicture2];
@@ -30,20 +31,22 @@ export function MainImageSection() {
 
   return (
     <ViewPortContainer picture={homePagePictures[backgroundPictureIndex]}>
-				<Box
+				<Box // align arrows always in center
 					position={'absolute'}
-					paddingTop={{xs:'65%', md: '35%'}}
+					padding={{xs:'auto', md: 'auto'}}
 					width={'100%'}
 					justifyContent='space-between'
 					display={'flex'}
+					height={'100vh'}
+					alignItems={'center'}
 				>
-					<Button onClick={() => onLeftArrowClick('left')}>
+					<Button onClick={() => onLeftArrowClick('left')} sx={{height: 'fit-content'}}>
 						<KeyboardArrowLeftIcon
 							color='primary'
 							sx={{ fontSize: '3em' }}
 						></KeyboardArrowLeftIcon>
 					</Button>
-					<Button onClick={onRightArrowClick}>
+					<Button onClick={onRightArrowClick} sx={{height: 'fit-content'}}>
 						<KeyboardArrowRightIcon
 							color='primary'
 							sx={{ direction: 'rtl', fontSize: '3em' }}
