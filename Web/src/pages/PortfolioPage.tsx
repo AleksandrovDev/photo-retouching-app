@@ -12,13 +12,28 @@ import CollapsedMenu from '../components/shared/CollapsedMenu';
 
 export function PortfolioPage() {
 	console.log('Portfolio page rendering');
+	const [loading, setLoading] = React.useState(true);
+
 	const [backdrop, setBackdrop] = React.useState(false);
-	const [category, setCategory] = React.useState('All photos');
+
+	const [category, setCategory] = React.useState('Category 1');
 	const [selectedPhoto, setSelectedPhoto] = React.useState(null);
 
-	const categoryNames = React.useMemo(() => categories.map((category) => category.name), [categories]);
-	const categoryPhotos = React.useMemo(() => categories.find((c) => c.name === category), [category]);
+	const [apiCategories, setApiCategories] = React.useState(null);
+
+	React.useEffect(() => {
+		fetch('http://localhost:9000/categories')
+			.then((data) => data.json())
+			.then((categories) => {
+				setApiCategories(categories);
+				setLoading(false);
+			});
+	}, []);
+
+	const categoryNames = loading ? '' : apiCategories.map((category) => category.name);
+	const categoryPhotos = loading ? '' : apiCategories.find((c) => c.name === category);
 	// remove backdrop render on category changing
+	// fix warnings
 
 	const backdropHandler = React.useCallback((photo: Photo) => {
 		setSelectedPhoto(photo);
@@ -31,8 +46,10 @@ export function PortfolioPage() {
 	};
 
 	const AutocompleteOnchangeHandler = React.useCallback(
-		(_, value: string) => setCategory(value),
-		[category, categoryNames]
+		(_, value: string) => {
+			setCategory(value);
+		},
+		[category]
 	);
 
 	return (
@@ -67,7 +84,7 @@ export function PortfolioPage() {
 			<GalleryBackdrop
 				open={backdrop}
 				clickedPhoto={selectedPhoto}
-				categoryPhotos={categoryPhotos.photos}
+				categoryPhotos={loading ? '' : categoryPhotos.photos}
 				onClickHandler={GalleryBackdropClickHandler}
 			/>
 			<Stack
@@ -80,14 +97,14 @@ export function PortfolioPage() {
 					margin={2}
 				>
 					<Autocomplete
-						categoryNames={categoryNames}
-						selectedCategory={category}
+						options={loading ? '' : categoryNames}
+						selectedOption={category}
 						onChangeHandler={AutocompleteOnchangeHandler}
 					/>
 				</Box>
 				<Box width={'90%'}>
 					<Gallery
-						pictures={categoryPhotos.photos}
+						pictures={loading ? '' : categoryPhotos.photos}
 						backdropHandler={backdropHandler}
 					/>
 				</Box>

@@ -1,13 +1,13 @@
 import { Autocomplete as AutocompleteMui, TextField } from '@mui/material';
 import React from 'react';
 
-function Autocomplete({ onChangeHandler, categoryNames, selectedCategory }) {
+function Autocomplete({ onChangeHandler, options, selectedOption }) {
 	console.log('Autocomplete rendering');
 	return (
 		<AutocompleteMui
 			onChange={onChangeHandler}
-      defaultValue={selectedCategory}
-      inputValue={selectedCategory}
+      defaultValue={selectedOption}
+      inputValue={selectedOption}
       disableClearable
 			renderInput={(params) => (
 				<TextField
@@ -42,7 +42,7 @@ function Autocomplete({ onChangeHandler, categoryNames, selectedCategory }) {
 					}}
 				/>
 			)}
-			options={categoryNames}
+			options={options}
 		></AutocompleteMui>
 	);
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Square } from '../tictactoe/Square';
+import { Square } from './Square';
 import './TicTacToe.css';
 
 export interface BoardProps {

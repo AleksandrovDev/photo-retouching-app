@@ -5,7 +5,6 @@ import backgroundPicture2 from '../../IMG_9091.JPG';
 import { Box, Button, Typography } from '@mui/material';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
-import { Height } from '@mui/icons-material';
 
 export function MainImageSection() {
 	const homePagePictures = [backgroundInitialPicture, backgroundPicture2];

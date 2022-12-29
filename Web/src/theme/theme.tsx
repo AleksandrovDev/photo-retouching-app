@@ -2,7 +2,7 @@ import { createTheme, responsiveFontSizes } from '@mui/material/styles';
 import React from 'react';
 import { Link as RouterLink, LinkProps as RouterLinkProps } from 'react-router-dom';
 import { LinkProps } from '@mui/material/Link';
-import { ButtonProps, ImageListItemBarProps } from '@mui/material';
+import { ImageListItemBarProps } from '@mui/material';
 
 const mainTextColor = '#ffffff';
 const secondaryColor = '#4e4e52';
