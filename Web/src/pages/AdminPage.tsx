@@ -12,6 +12,8 @@ export function AdminPage(props) {
   const [loading, setLoading] = React.useState(true);
   const [entity, setEntity] = React.useState(null);
 
+  // 1. Display table with photos
+
 	// ability to create new category
   // add autocomplete to choose current entity
 
@@ -49,7 +51,7 @@ export function AdminPage(props) {
 			</Button>
       <Box sx={{ height: 400, width: '100%' }}>
       <DataGrid sx={{
-        color: 'red',
+        color: 'Black',
         backgroundColor: 'black'
       }}
       columns={[{
