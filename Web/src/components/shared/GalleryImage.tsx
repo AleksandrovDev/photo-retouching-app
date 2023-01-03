@@ -21,11 +21,11 @@ export function GalleryImage({ image, backdropHandler }) {
 
 	return (
 		<SmoothImageListItem
-			key={image.after}
+			key={image.linkAfter}
 			isLoading={isLoading}
 		>
 			<img
-				src={image.after}
+				src={image.linkAfter}
 				onClick={() => backdropHandler(image)}
 				onLoad={() => setLoading(false)}
 			/>

@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import React from 'react';
 import { ViewPortContainer } from '../ViewPortContainer';
-import portfolioPicture from '../../IMG_9091.JPG';
+import portfolioPicture from '../../media/pictures/IMG_9091.JPG';
 import { PortfolioMenu } from '../PortfolioMenu';
 import { portfolioMenuItems } from '../constants';
 

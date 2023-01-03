@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ViewPortContainer } from '../ViewPortContainer';
-import backgroundInitialPicture from '../../IMG_0337.jpg';
-import backgroundPicture2 from '../../IMG_9091.JPG';
+import backgroundInitialPicture from '../../media/pictures/IMG_0337.jpg';
+import backgroundPicture2 from '../../media/pictures/IMG_9091.JPG';
 import { Box, Button, Typography } from '@mui/material';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';

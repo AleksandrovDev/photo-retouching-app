@@ -72,7 +72,7 @@ export function ImageComparisonSlider({ photo }) {
 							height={'100%'}
 							width={'100%'}
 							onLoad={() => setLoadingStateBefore(false)}
-							src={photo.before}
+							src={photo.linkBefore}
 							loading={'lazy'}
 							style={{ objectFit: 'contain' }}
 						/>
@@ -93,7 +93,7 @@ export function ImageComparisonSlider({ photo }) {
 							width={'100%'}
 							loading={'lazy'}
 							onLoad={() => setLoadingStateAfter(false)}
-							src={photo.after}
+							src={photo.linkAfter}
 							style={{ objectFit: 'contain' }}
 						/>
 						<figcaption style={{ ...sxStyles, right: '12px' }}>After</figcaption>
@@ -103,7 +103,8 @@ export function ImageComparisonSlider({ photo }) {
 					variant='body1'
 					sx={{ textAlign: 'center', color: 'primary.main', marginTop: '1%' }}
 				>
-					Model: model. Photography: photograph
+					Model: model. Photography: {photo.name}
+					<p>{photo.description}</p>
 				</Typography>
 			</div>
 		</div>

@@ -4,41 +4,42 @@ import HorizontalMenu from '../components/homepage/HorizontalMenu';
 import Gallery from '../components/shared/Gallery';
 import Logo from '../components/shared/Logo';
 
-import { Photo } from '../photos/zippedPhotos/parsedPhotos';
-import { categories, pages } from '../components/constants';
+import { pages } from '../components/constants';
 import GalleryBackdrop from '../components/portfolio-page/GalleryBackdrop';
 import Autocomplete from '../components/shared/Autocomplete';
 import CollapsedMenu from '../components/shared/CollapsedMenu';
 
+export interface Photo {
+	linkBefore: string;
+	linkAfter: string;
+}
+
 export function PortfolioPage() {
 	console.log('Portfolio page rendering');
 	const [loading, setLoading] = React.useState(true);
-
 	const [backdrop, setBackdrop] = React.useState(false);
-
-	const [category, setCategory] = React.useState('Category 1');
+	const [category, setCategory] = React.useState('wefwefwe');
 	const [selectedPhoto, setSelectedPhoto] = React.useState(null);
-
-	const [apiCategories, setApiCategories] = React.useState(null);
+	const [allPhotos, setAllPhotos] = React.useState(null);
 
 	React.useEffect(() => {
-		fetch('http://localhost:9000/categories')
+		fetch('http://localhost:9000/photos')
 			.then((data) => data.json())
-			.then((categories) => {
-				setApiCategories(categories);
+			.then((allPhotos) => {
+				setAllPhotos(allPhotos);
 				setLoading(false);
 			});
 	}, []);
 
-	const categoryNames = loading ? '' : apiCategories.map((category) => category.name);
-	const categoryPhotos = loading ? '' : apiCategories.find((c) => c.name === category);
+	const categoryNames = loading ? '' : allPhotos.map((category) => category.categoryId);
+	const categoryPhotos = loading ? null : allPhotos.find((c) => c.categoryId === category) as Photo;
+	console.log(categoryNames, categoryPhotos);
 	// remove backdrop render on category changing
-	// fix warnings
 
 	const backdropHandler = React.useCallback((photo: Photo) => {
 		setSelectedPhoto(photo);
 		setBackdrop(!backdrop);
-	}, []);
+	}, [backdrop]);
 
 	const GalleryBackdropClickHandler = () => {
 		setBackdrop(false);
@@ -49,7 +50,7 @@ export function PortfolioPage() {
 		(_, value: string) => {
 			setCategory(value);
 		},
-		[category]
+		[]
 	);
 
 	return (
@@ -84,7 +85,7 @@ export function PortfolioPage() {
 			<GalleryBackdrop
 				open={backdrop}
 				clickedPhoto={selectedPhoto}
-				categoryPhotos={loading ? '' : categoryPhotos.photos}
+				categoryPhotos={loading ? '' : [categoryPhotos]}
 				onClickHandler={GalleryBackdropClickHandler}
 			/>
 			<Stack
@@ -104,7 +105,7 @@ export function PortfolioPage() {
 				</Box>
 				<Box width={'90%'}>
 					<Gallery
-						pictures={loading ? '' : categoryPhotos.photos}
+						pictures={loading ? '' : [categoryPhotos]}
 						backdropHandler={backdropHandler}
 					/>
 				</Box>

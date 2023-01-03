@@ -2,7 +2,7 @@ import { Autocomplete as AutocompleteMui, TextField } from '@mui/material';
 import React from 'react';
 
 function Autocomplete({ onChangeHandler, options, selectedOption }) {
-	console.log('Autocomplete rendering');
+	console.log('Autocomplete rendering', options, selectedOption);
 	return (
 		<AutocompleteMui
 			onChange={onChangeHandler}

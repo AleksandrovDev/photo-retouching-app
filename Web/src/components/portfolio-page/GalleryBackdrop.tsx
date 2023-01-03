@@ -1,12 +1,12 @@
 import { Backdrop, BackdropProps, Box } from "@mui/material";
 import React from "react";
-import { Photo } from "../../photos/zippedPhotos/parsedPhotos";
+import { Photo } from "../../pages/PortfolioPage";
 import BottomGallerySlider from "./BottomGallerySlider";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 
 export interface GalleryBackdropProps extends BackdropProps {
   clickedPhoto: Photo;
-  categoryPhotos: Photo[];
+  categoryPhotos?: Photo[] | string;
   onClickHandler: () => void;
 }
 

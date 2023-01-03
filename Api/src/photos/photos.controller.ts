@@ -1,15 +1,24 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UploadedFile, UseInterceptors, UploadedFiles } from '@nestjs/common';
 import { PhotosService } from './photos.service';
 import { CreatePhotoDto } from './dto/create-photo.dto';
 import { UpdatePhotoDto } from './dto/update-photo.dto';
+import { FileFieldsInterceptor, FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';
 
 @Controller('photos')
 export class PhotosController {
   constructor(private readonly photosService: PhotosService) {}
 
   @Post()
-  create(@Body() createPhotoDto: CreatePhotoDto) {
-    return this.photosService.create(createPhotoDto);
+  @UseInterceptors(FileFieldsInterceptor([
+    {
+      name: 'photoBefore',
+    },
+    {
+      name: 'photoAfter',
+    }
+  ]))
+  create(@UploadedFiles() files: any, @Body() createPhotoDto: CreatePhotoDto) {
+    return this.photosService.create(createPhotoDto, files.photoBefore[0], files.photoAfter[0]);
   }
 
   @Get()

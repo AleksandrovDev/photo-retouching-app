@@ -1,46 +1,51 @@
 import { Box, Button, Typography } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React from 'react';
+import { CreateBackdrop } from '../components/admin-page/CreateBackdrop';
 
 enum ACTIONS {
-  CREATE = 'create',
-  UPDATE = 'update',
-  DELETE = 'delete',
+	CREATE = 'create',
+	UPDATE = 'update',
+	DELETE = 'delete',
 }
 
-export function AdminPage(props) {
-  const [loading, setLoading] = React.useState(true);
-  const [entity, setEntity] = React.useState(null);
+export function AdminPage() {
+	const [loading, setLoading] = React.useState(true);
+	const [backdrop, setBackdrop] = React.useState(false);
+	const [photos, setPhotos] = React.useState([]);
 
-  // 1. Display table with photos
+	React.useEffect(() => {
+		fetch('http://localhost:9000/photos')
+			.then((res) => res.json())
+			.then((data) => {
+				setPhotos(data);
+				setLoading(false);
+			});
+	}, [loading]);
+	// TODO: add autocomplete to choose current entity
 
-	// ability to create new category
-  // add autocomplete to choose current entity
-
-  // add storage for entityTypes
-
-  // add table for displaying entities and columns with data
-  function onClickHandler(e, type) {
-    console.log(e.target.value, type);
-    fetch('http://localhost:9000/categories', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        name: 'New category!',
-      })
-    }).then((res) => res.json()).then((data) => console.log(data));
-  }
-
+	const photoRows = photos.map((photo) => ({
+		id: photo.id,
+		name: photo.name,
+		category: photo.categoryId,
+		description: photo.description,
+		linkBefore: photo.linkBefore,
+		linkAfter: photo.linkAfter,
+	}));
 
 	return (
 		<>
+			{backdrop ? (
+				<CreateBackdrop
+					open={backdrop}
+					onClickHandler={() => setBackdrop(false)}
+					initiateLoading={() => setLoading(true)}
+				/>
+			) : null}
 			<Button
 				variant='outlined'
 				color='secondary'
-        onClick={(e) => onClickHandler(e, 'category')}
-        sx={{backgroundColor: 'yellow'}}
+				onClick={() => setBackdrop(true)}
 			>
 				<Typography
 					variant='body1'
@@ -49,31 +54,72 @@ export function AdminPage(props) {
 					{ACTIONS.CREATE}
 				</Typography>
 			</Button>
-      <Box sx={{ height: 400, width: '100%' }}>
-      <DataGrid sx={{
-        color: 'Black',
-        backgroundColor: 'black'
-      }}
-      columns={[{
-        field: 'id',
-        headerName: 'ID',
-        width: 100,
-      },
-        {
-        field: 'test',
-        headerName: 'TEST',
-        width: 150,
-      }]}
-      rows={[{
-        id: 1,
-        test: 'aqweqweqeqweq',
-      },
-      {
-        id: 2,
-        test: 'aqweqweqeqweq',
-      }]}/>
-      </Box>
-      
+			{loading ? (
+				'Loading'
+			) : (
+				<Box sx={{ height: 400, width: '100%' }}>
+					<DataGrid
+						sx={{
+							color: 'black',
+							backgroundColor: 'black',
+						}}
+						columns={[
+							{
+								field: 'id',
+								headerName: 'ID',
+								width: 100,
+							},
+							{
+								field: 'name',
+								headerName: 'Name',
+								width: 150,
+							},
+							{
+								field: 'description',
+								headerName: 'Description',
+								width: 300,
+							},
+							{
+								field: 'category',
+								headerName: 'Category',
+								width: 150,
+							},
+							{
+								field: 'linkBefore',
+								headerName: 'Photo before',
+								width: 150,
+								renderCell: (params) => {
+									return (
+										<img
+											width={50}
+											height={50}
+											src={params.value}
+											alt={'Before'}
+										/>
+									);
+								},
+							},
+							{
+								field: 'linkAfter',
+								headerName: 'Photo after',
+								width: 150,
+								renderCell: (params) => {
+									console.log(params);
+									return (
+										<img
+											width={50}
+											height={50}
+											src={params.value}
+											alt={'After'}
+										/>
+									);
+								},
+							},
+						]}
+						rows={photoRows}
+					/>
+				</Box>
+			)}
 		</>
 	);
 }

@@ -1,5 +1,3 @@
-import { getCategories } from "../photos/zippedPhotos/parsedPhotos";
-
 export type MenuItem = {
   name: string;
   href: string;
@@ -18,5 +16,3 @@ export const portfolioMenuItems: MenuItem[] = [
   { name: 'Blog', href: '' }];
 
 export const logoName: string = 'ALEKSANDROVA RETOUCH';
-
-export const categories = getCategories(5);
