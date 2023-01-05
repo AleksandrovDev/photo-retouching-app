@@ -2,15 +2,17 @@ import { Autocomplete as AutocompleteMui, TextField } from '@mui/material';
 import React from 'react';
 
 function Autocomplete({ onChangeHandler, options, selectedOption }) {
-	console.log('Autocomplete rendering', options, selectedOption);
+	console.log('Autocomplete rendering', options);
 	return (
 		<AutocompleteMui
 			onChange={onChangeHandler}
-      defaultValue={selectedOption}
-      inputValue={selectedOption}
-      disableClearable
+			options={options}
+			// defaultValue={selectedOption}
+			// inputValue={selectedOption}
+			disableClearable
 			renderInput={(params) => (
 				<TextField
+				onClick={(e) => e.stopPropagation()}
 					variant='outlined'
 					{...params}
 					label={'Categories'}
@@ -42,7 +44,6 @@ function Autocomplete({ onChangeHandler, options, selectedOption }) {
 					}}
 				/>
 			)}
-			options={options}
 		></AutocompleteMui>
 	);
 }

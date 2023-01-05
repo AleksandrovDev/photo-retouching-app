@@ -1,5 +1,6 @@
 import { Backdrop, Box, Button, TextField } from '@mui/material';
 import React from 'react';
+import Autocomplete from '../shared/Autocomplete';
 
 export function CreateBackdrop(props) {
 	const [photoName, setPhotoName] = React.useState(null);
@@ -7,6 +8,18 @@ export function CreateBackdrop(props) {
 	const [photoBefore, setPhotoBefore] = React.useState(null);
 	const [photoAfter, setPhotoAfter] = React.useState(null);
 	const [category, setCategory] = React.useState(null);
+	const [categories, setCategories] = React.useState([]);
+
+	React.useEffect(() => {
+		const fetchCategories = async () => {
+			const resCategories = await fetch('http://localhost:9000/categories');
+			const categories = await resCategories.json();
+
+			setCategories(categories);
+		};
+
+		fetchCategories().catch(console.error);
+	}, []);
 
 	function sendCreateRequest() {
 		const data = new FormData();
@@ -58,14 +71,22 @@ export function CreateBackdrop(props) {
 					onClick={(e) => e.stopPropagation()}
 					onChange={(e) => setPhotoDescription(e.target.value)}
 				></TextField>
-				<TextField
+				{/* <TextField
 					multiline
 					maxRows={4}
 					label={'Category'}
 					value={category}
 					onClick={(e) => e.stopPropagation()}
 					onChange={(e) => setCategory(e.target.value)}
-				></TextField>
+				></TextField> */}
+				<Autocomplete
+					options={categories}
+					selectedOption={categories[0]}
+					onChangeHandler={(e) => {
+						setCategory(e.target.value);
+						e.stopPropagation();
+					}}
+				/>
 				<input
 					type={'file'}
 					hidden

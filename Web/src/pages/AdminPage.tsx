@@ -10,17 +10,20 @@ enum ACTIONS {
 }
 
 export function AdminPage() {
+	console.log('Rendering admin page');
 	const [loading, setLoading] = React.useState(true);
 	const [backdrop, setBackdrop] = React.useState(false);
 	const [photos, setPhotos] = React.useState([]);
 
 	React.useEffect(() => {
-		fetch('http://localhost:9000/photos')
-			.then((res) => res.json())
-			.then((data) => {
-				setPhotos(data);
-				setLoading(false);
-			});
+		const fetchData = async () => {
+			const res = await fetch('http://localhost:9000/photos');
+			const data = await res.json();
+			setPhotos(data);
+			setLoading(false);
+		}
+
+		fetchData().catch(console.error);
 	}, [loading]);
 	// TODO: add autocomplete to choose current entity
 
@@ -83,6 +86,9 @@ export function AdminPage() {
 								field: 'category',
 								headerName: 'Category',
 								width: 150,
+								// renderCell: (params) => {
+								// 	return <Autocomplete options={categories} selectedOption={categories[0]} onChangeHandler/>
+								// }
 							},
 							{
 								field: 'linkBefore',
@@ -104,7 +110,6 @@ export function AdminPage() {
 								headerName: 'Photo after',
 								width: 150,
 								renderCell: (params) => {
-									console.log(params);
 									return (
 										<img
 											width={50}

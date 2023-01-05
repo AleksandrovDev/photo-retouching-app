@@ -16,7 +16,7 @@ function Gallery({ pictures, backdropHandler }) {
 		>
 			{pictures ? pictures.map((item: Photo, index) => (
 				<GalleryImage key={item.linkAfter + item.linkBefore + index} image={item} backdropHandler={backdropHandler}/> // Fix key
-			)) : null}
+			)) : 'No available pictures'}
 		</ImageList>
 	);
 }

@@ -18,7 +18,7 @@ export function PortfolioPage() {
 	console.log('Portfolio page rendering');
 	const [loading, setLoading] = React.useState(true);
 	const [backdrop, setBackdrop] = React.useState(false);
-	const [category, setCategory] = React.useState('wefwefwe');
+	const [category, setCategory] = React.useState(null);
 	const [selectedPhoto, setSelectedPhoto] = React.useState(null);
 	const [allPhotos, setAllPhotos] = React.useState(null);
 
@@ -27,31 +27,32 @@ export function PortfolioPage() {
 			.then((data) => data.json())
 			.then((allPhotos) => {
 				setAllPhotos(allPhotos);
+				setCategory(allPhotos[0].categoryId);
 				setLoading(false);
 			});
 	}, []);
 
 	const categoryNames = loading ? '' : allPhotos.map((category) => category.categoryId);
-	const categoryPhotos = loading ? null : allPhotos.find((c) => c.categoryId === category) as Photo;
+	const categoryPhotos = loading ? null : allPhotos.find((c) => c.categoryId === category);
 	console.log(categoryNames, categoryPhotos);
 	// remove backdrop render on category changing
 
-	const backdropHandler = React.useCallback((photo: Photo) => {
-		setSelectedPhoto(photo);
-		setBackdrop(!backdrop);
-	}, [backdrop]);
+	const backdropHandler = React.useCallback(
+		(photo: Photo) => {
+			setSelectedPhoto(photo);
+			setBackdrop(!backdrop);
+		},
+		[backdrop]
+	);
 
 	const GalleryBackdropClickHandler = () => {
 		setBackdrop(false);
 		setSelectedPhoto(null);
 	};
 
-	const AutocompleteOnchangeHandler = React.useCallback(
-		(_, value: string) => {
-			setCategory(value);
-		},
-		[]
-	);
+	const AutocompleteOnchangeHandler = React.useCallback((_, value: string) => {
+		setCategory(value);
+	}, []);
 
 	return (
 		<>
@@ -97,11 +98,15 @@ export function PortfolioPage() {
 					width={'30%'}
 					margin={2}
 				>
-					<Autocomplete
-						options={loading ? '' : categoryNames}
-						selectedOption={category}
-						onChangeHandler={AutocompleteOnchangeHandler}
-					/>
+					{loading ? (
+						'Loading'
+					) : (
+						<Autocomplete
+							options={categoryNames}
+							selectedOption={category}
+							onChangeHandler={AutocompleteOnchangeHandler}
+						/>
+					)}
 				</Box>
 				<Box width={'90%'}>
 					<Gallery

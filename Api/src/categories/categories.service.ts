@@ -16,24 +16,7 @@ export class CategoriesService {
 
   findAll() {
     return [
-      {
-        name: 'Category 1',
-        photos: [
-          {
-            before: '/static/media/IMG_9560-1-До.jpg',
-            after: '/static/media/IMG_9560-1-После.jpg',
-          },
-        ],
-      },
-      {
-        name: 'Category 2',
-        photos: [
-          {
-            before: '/static/media//Lers59881-Цветокор.jpg',
-            after: '/static/media/Lers59881-ЧБ-(1650).jpg',
-          },
-        ],
-      },
+     'category1', 'category2'
     ];
   }
 
