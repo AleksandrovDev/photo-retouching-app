@@ -15,7 +15,9 @@ export function CreateBackdrop(props) {
 			const resCategories = await fetch('http://localhost:9000/categories');
 			const categories = await resCategories.json();
 
-			setCategories(categories);
+			const categoryNames = categories.map((category) => category.name);
+
+			setCategories(categoryNames);
 		};
 
 		fetchCategories().catch(console.error);

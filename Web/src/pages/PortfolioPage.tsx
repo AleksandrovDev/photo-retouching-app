@@ -99,7 +99,7 @@ export function PortfolioPage() {
 					margin={2}
 				>
 					{loading ? (
-						'Loading'
+						'Loading...'
 					) : (
 						<Autocomplete
 							options={categoryNames}

@@ -10,6 +10,7 @@ async function bootstrap() {
   app.enableCors({
     origin: ['http://localhost:3000'],
   });
+
   app.useStaticAssets(join(__dirname, '..', 'client'));
 
   app.useGlobalPipes(new ValidationPipe());

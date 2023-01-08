@@ -3,72 +3,59 @@ import * as fs from 'fs/promises';
 import { Injectable } from '@nestjs/common';
 import { CreatePhotoDto } from './dto/create-photo.dto';
 import { UpdatePhotoDto } from './dto/update-photo.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { Photo } from './entities/photo.entity';
 
 @Injectable()
 export class PhotosService {
-  private readonly path = __dirname + '/photos.json';
+  constructor(
+    @InjectRepository(Photo)
+    private readonly photoRepository: Repository<Photo>,
+  ) {}
 
-  async create(createPhotoDto: CreatePhotoDto, photoBefore: any, photoAfter: any) {
+  async create(
+    createPhotoDto: CreatePhotoDto,
+    photoBefore: any,
+    photoAfter: any,
+  ) {
+    
+
     try {
-      await fs.mkdir(`client/${createPhotoDto.name}`, {recursive: true});
+      await fs.mkdir(`client/${createPhotoDto.name}`, { recursive: true });
     } catch (err) {
       return err;
     }
 
-    const linkBefore  = `client/${createPhotoDto.name}/${photoBefore.originalname}`;
-    const linkAfter  = `client/${createPhotoDto.name}/${photoAfter.originalname}`;
-    
+    const pathBefore = `client/${createPhotoDto.name}/${photoBefore.originalname}`;
+    const pathAfter = `client/${createPhotoDto.name}/${photoAfter.originalname}`;
 
-    await fs.writeFile(linkBefore, photoBefore.buffer, 'binary')
-    await fs.writeFile(linkAfter, photoAfter.buffer, 'binary')
-  
-    return this.addNewPhotoToJson(createPhotoDto, photoBefore.originalname, photoAfter.originalname);
+    await fs.writeFile(pathBefore, photoBefore.buffer, 'binary');
+    await fs.writeFile(pathAfter, photoAfter.buffer, 'binary');
+
+
+    const prefix = 'http://localhost:9000/' + createPhotoDto.name + '/';
+    const linkBefore = prefix + photoBefore.originalname;
+    const linkAfter = prefix + photoAfter.originalname;
+
+    const newPhoto = this.photoRepository.create({...createPhotoDto, linkBefore, linkAfter});
+
+    return this.photoRepository.save(newPhoto);
   }
 
-  findAll() {
-    return this.extractAllPhotos();
+  async findAll() {
+    return this.photoRepository.find();
   }
 
   findOne(id: number) {
     return `This action returns a #${id} photo`;
   }
 
-  update(id: number, updatePhotoDto: UpdatePhotoDto) { 
+  update(id: number, updatePhotoDto: UpdatePhotoDto) {
     return `This action updates a #${id} photo`;
   }
 
   remove(id: number) {
     return `This action removes a #${id} photo`;
-  }
-
-  async addNewPhotoToJson(createPhotoDto: CreatePhotoDto, photoBefore: string, photoAfter: string) {
-    try {
-      const photos = await this.extractAllPhotos();
-
-      const lastId = photos.reduce((res: number, curr: Photo) => Math.max(res, +curr.id), 0);
-  
-      const prefix = 'http://localhost:9000/' + createPhotoDto.name + '/';
-
-      const linkBefore = prefix + photoBefore;
-      const linkAfter  = prefix + photoAfter;
-
-      photos.push({...createPhotoDto, id: lastId + 1,  linkBefore, linkAfter });
-
-      const buffer = Buffer.from(JSON.stringify(photos));
-
-      fs.writeFile(this.path, buffer,  {flag: 'w+'});
-    } catch (e) {
-      return e;
-    }
-
-    return {...createPhotoDto};
-  }
-
-  async extractAllPhotos() {
-    const file = await fs.open(this.path, 'a+');
-    const fileContent = (await file.readFile('utf8')).toString();
-    file.close();
-    return  fileContent ? JSON.parse(fileContent) : [];
   }
 }

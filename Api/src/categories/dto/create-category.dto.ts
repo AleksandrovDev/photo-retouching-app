@@ -1,10 +1,12 @@
 import { IsNotEmpty, IsString } from "class-validator";
+import { Unique } from "typeorm";
 
 export class CreateCategoryDto {
-  // TODO add validation
-  // @IsString()
-  // @IsNotEmpty()
-  public name: string;
+  @IsString()
+  @IsNotEmpty()
+  id: string;
 
-  // public description: string;
+  @IsString()
+  @IsNotEmpty()
+  name: string;
 }
