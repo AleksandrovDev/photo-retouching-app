@@ -1,7 +1,8 @@
 import { Box, Button, Typography } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React from 'react';
-import { CreateBackdrop } from '../components/admin-page/CreateBackdrop';
+import { CreateBackdrop } from './create-backdrop';
+import { Link as RouterLink } from 'react-router-dom';
 
 enum ACTIONS {
 	CREATE = 'create',
@@ -12,7 +13,7 @@ enum ACTIONS {
 export function AdminPage() {
 	console.log('Rendering admin page');
 	const [loading, setLoading] = React.useState(true);
-	const [backdrop, setBackdrop] = React.useState(false);
+	const [backdrop, setCreateBackdrop] = React.useState(false);
 	const [photos, setPhotos] = React.useState([]);
 
 	React.useEffect(() => {
@@ -41,20 +42,34 @@ export function AdminPage() {
 			{backdrop ? (
 				<CreateBackdrop
 					open={backdrop}
-					onClickHandler={() => setBackdrop(false)}
+					onClickHandler={() => setCreateBackdrop(false)}
 					initiateLoading={() => setLoading(true)}
 				/>
 			) : null}
 			<Button
 				variant='outlined'
 				color='secondary'
-				onClick={() => setBackdrop(true)}
+				onClick={() => setCreateBackdrop(true)}
 			>
 				<Typography
 					variant='body1'
-					color={'black'}
+					color={'secondary'}
 				>
 					{ACTIONS.CREATE}
+				</Typography>
+			</Button>
+			<Button
+				component={RouterLink}
+				to={'/portfolio'}
+				variant='outlined'
+				color='secondary'
+				onClick={() => setCreateBackdrop(true)}
+			>
+				<Typography
+					variant='body1'
+					color={'secondary'}
+				>
+					Go to portfolio
 				</Typography>
 			</Button>
 			{loading ? (
@@ -62,9 +77,13 @@ export function AdminPage() {
 			) : (
 				<Box sx={{ height: 400, width: '100%' }}>
 					<DataGrid
+					autoHeight
+					// autoPageSize
+					checkboxSelection
+					disableSelectionOnClick
 						sx={{
-							color: 'black',
-							backgroundColor: 'black',
+							color: 'secondary',
+							backgroundColor: 'secondary',
 						}}
 						columns={[
 							{

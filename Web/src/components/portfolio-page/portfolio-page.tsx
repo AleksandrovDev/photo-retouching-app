@@ -1,14 +1,13 @@
 import React from 'react';
 import { Box, Stack } from '@mui/material';
-import HorizontalMenu from '../components/homepage/HorizontalMenu';
-import Gallery from '../components/shared/Gallery';
-import Logo from '../components/shared/Logo';
+import HorizontalMenu from '../homepage/horizontal-menu';
+import Gallery from '../shared/Gallery';
+import Logo from '../shared/Logo';
 
-import { pages } from '../components/constants';
-import GalleryBackdrop from '../components/portfolio-page/GalleryBackdrop';
-import Autocomplete from '../components/shared/Autocomplete';
-import CollapsedMenu from '../components/shared/CollapsedMenu';
-import CategoryAutocomplete from '../components/shared/CategoryAutocomplete';
+import { pages } from '../constants';
+import GalleryBackdrop from './gallery-backdrop';
+import CollapsedMenu from '../shared/CollapsedMenu';
+import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
 
 export interface Photo {
 	linkBefore: string;
@@ -19,7 +18,7 @@ export function PortfolioPage() {
 	console.log('Portfolio page rendering');
 	const [loading, setLoading] = React.useState(true);
 	const [backdrop, setBackdrop] = React.useState(false);
-	const [category, setCategory] = React.useState(null);
+	const [category, setCategory] = React.useState(undefined);
 	const [selectedPhoto, setSelectedPhoto] = React.useState(null);
 	const [allPhotos, setAllPhotos] = React.useState(null);
 
@@ -32,9 +31,9 @@ export function PortfolioPage() {
 				setLoading(false);
 			});
 	}, []);
-
-	const categories = loading ? '' : allPhotos.map((photo) => photo.category);
-	const categoryPhotos = loading ? null : allPhotos.find((photo) => photo.category.id === category.id);
+	console.log(allPhotos, category)
+	const categoryPhotos = loading ? null : allPhotos.filter((photo) => photo.category?.id === category?.id);
+	
 	// remove backdrop render on category changing
 
 	const backdropHandler = React.useCallback(
@@ -86,7 +85,7 @@ export function PortfolioPage() {
 			<GalleryBackdrop
 				open={backdrop}
 				clickedPhoto={selectedPhoto}
-				categoryPhotos={loading ? '' : [categoryPhotos]}
+				categoryPhotos={loading ? '' : categoryPhotos}
 				onClickHandler={GalleryBackdropClickHandler}
 			/>
 			<Stack
@@ -98,20 +97,11 @@ export function PortfolioPage() {
 					width={'30%'}
 					margin={2}
 				>
-					{/* {loading ? (
-						'Loading...'
-					) : (
-						<Autocomplete
-							options={categories}
-							selectedOption={category}
-							onChangeHandler={AutocompleteOnchangeHandler}
-						/>
-					)} */}
 					<CategoryAutocomplete onChangeHandler={AutocompleteOnchangeHandler}/>
 				</Box>
 				<Box width={'90%'}>
 					<Gallery
-						pictures={loading ? '' : [categoryPhotos]}
+						pictures={loading ? '' : categoryPhotos}
 						backdropHandler={backdropHandler}
 					/>
 				</Box>

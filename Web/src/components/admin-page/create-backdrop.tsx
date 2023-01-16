@@ -1,11 +1,11 @@
-import { Backdrop, Box, Button, TextField } from '@mui/material';
+import { Backdrop, Box, Button, TextField, Typography } from '@mui/material';
 import React from 'react';
-import Autocomplete from '../shared/Autocomplete';
-import CategoryAutocomplete from '../shared/CategoryAutocomplete';
+import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
+import { ModalWindow } from '../shared/ModalWindow';
 
 export function CreateBackdrop(props) {
-	const [photoName, setPhotoName] = React.useState(undefined);
-	const [photoDescription, setPhotoDescription] = React.useState(undefined);
+	const [photoName, setPhotoName] = React.useState('');
+	const [photoDescription, setPhotoDescription] = React.useState('');
 	const [photoBefore, setPhotoBefore] = React.useState(undefined);
 	const [photoAfter, setPhotoAfter] = React.useState(undefined);
 	const [category, setCategory] = React.useState(undefined);
@@ -20,14 +20,13 @@ export function CreateBackdrop(props) {
 		if (category) {
 			data.append('categoryId', category.id);
 		}
-		
 
 		fetch('http://localhost:9000/photos', {
 			method: 'POST',
 			body: data,
 		})
 			.then((res) => res.json())
-			.then((data) => props.initiateLoading());
+			.then(() => props.initiateLoading());
 	}
 
 	function handlePhotoBefore(e) {
@@ -41,14 +40,14 @@ export function CreateBackdrop(props) {
 	const handleAutocompleteChange = React.useCallback((e, value) => {
 		setCategory(value);
 		e.stopPropagation();
-	}, [])
+	}, []);
 
 	return (
 		<Backdrop
 			open={props.open}
 			onClick={props.onClickHandler}
 			sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: '#000000cc' }}
-		>
+		><ModalWindow>
 			<Box
 				display={'flex'}
 				flexDirection={'column'}
@@ -58,6 +57,7 @@ export function CreateBackdrop(props) {
 					value={photoName}
 					onClick={(e) => e.stopPropagation()}
 					onChange={(e) => setPhotoName(e.target.value)}
+					margin='dense'
 				></TextField>
 
 				<TextField
@@ -67,18 +67,10 @@ export function CreateBackdrop(props) {
 					value={photoDescription}
 					onClick={(e) => e.stopPropagation()}
 					onChange={(e) => setPhotoDescription(e.target.value)}
+					margin='dense'
 				></TextField>
-				{/* {loading ? 'Loading' : <Autocomplete
-					options={categories}
-					selectedOption={category}
-					onChangeHandler={(e, value) => {
-						setCategory(value);
-						e.stopPropagation();
-					}}
-				/>} */}
-				<CategoryAutocomplete onChangeHandler={handleAutocompleteChange}/>
-				
-				
+				<CategoryAutocomplete onChangeHandler={handleAutocompleteChange} />
+
 				<input
 					type={'file'}
 					hidden
@@ -99,6 +91,8 @@ export function CreateBackdrop(props) {
 				></input>
 				<label htmlFor='attachPhotoBefore'>
 					<Button
+					color='secondary'
+					variant='outlined'
 						onClick={(e) => {
 							e.stopPropagation();
 						}}
@@ -106,10 +100,13 @@ export function CreateBackdrop(props) {
 					>
 						Upload Photo Before
 					</Button>
+					<Typography>{photoBefore?.name}</Typography>
 				</label>
 
 				<label htmlFor='attachPhotoAfter'>
 					<Button
+					color='secondary'
+					variant='outlined'
 						onClick={(e) => {
 							e.stopPropagation();
 						}}
@@ -117,10 +114,18 @@ export function CreateBackdrop(props) {
 					>
 						Upload Photo After
 					</Button>
+					<Typography>{photoAfter?.name}</Typography>
 				</label>
 
-				<Button onClick={() => sendCreateRequest()}>Create Photo</Button>
+				<Button
+
+					variant='contained'
+					onClick={() => sendCreateRequest()}
+				>
+					Create Photo
+				</Button>
 			</Box>
+			</ModalWindow>
 		</Backdrop>
 	);
 }

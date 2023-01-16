@@ -3,15 +3,17 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
 import { RouterProvider } from 'react-router-dom';
-import { router } from './components/Router';
-import theme from './theme/theme';
-import { ThemeProvider } from '@mui/material';
+import { Router } from './components/router';
+import theme from './themes/theme';
+import { ScopedCssBaseline, ThemeProvider } from '@mui/material';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
 	<React.StrictMode>
 		<ThemeProvider theme={theme}>
-			<RouterProvider router={router}></RouterProvider>
+			<ScopedCssBaseline>
+			<RouterProvider router={Router}></RouterProvider>
+			</ScopedCssBaseline>
 		</ThemeProvider>
 	</React.StrictMode>
 );

@@ -2,7 +2,7 @@ import * as React from 'react';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import Container from '@mui/material/Container';
-import HorizontalMenu from './HorizontalMenu';
+import HorizontalMenu from './horizontal-menu';
 import Logo from '../shared/Logo';
 import { pages } from '../constants';
 import CollapsedMenu from '../shared/CollapsedMenu';

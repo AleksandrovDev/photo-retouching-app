@@ -21,7 +21,7 @@ function Autocomplete(props) {
 			options={options}
 			getOptionLabel={(option: any) => option?.name}
 			isOptionEqualToValue={(option, value) => option?.id === value?.id}
-			defaultValue={options[0]}
+			// defaultValue={options[0]}
 			disableClearable
 			renderInput={(params) => (
 				<TextField

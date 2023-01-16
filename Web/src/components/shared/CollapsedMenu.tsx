@@ -55,7 +55,7 @@ const CollapsedMenu = () => {
 						>
 							<Typography
 								textAlign='center'
-								color={'primary.contrastText'}
+								color='secondary.main'
 							>
 								{page.name}
 							</Typography>

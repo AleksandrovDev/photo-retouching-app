@@ -1,6 +1,5 @@
-import { Skeleton } from '@mui/material';
 import React from 'react';
-import Autocomplete from './Autocomplete';
+import Autocomplete from '../../shared/Autocomplete';
 
 export const CategoryAutocomplete = (props) => {
 	console.log('categoryAutocomplete rendering');

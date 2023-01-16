@@ -1,8 +1,8 @@
 import { Box, Typography } from '@mui/material';
 import React from 'react';
-import { ViewPortContainer } from '../ViewPortContainer';
+import { ViewPortContainer } from '../viewport-container';
 import portfolioPicture from '../../media/pictures/IMG_9091.JPG';
-import { PortfolioMenu } from '../PortfolioMenu';
+import { PortfolioMenu } from '../portfolio-menu';
 import { portfolioMenuItems } from '../constants';
 
 export function PortfolioSection() {

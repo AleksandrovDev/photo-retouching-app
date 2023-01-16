@@ -23,7 +23,7 @@ function HorizontalMenu({ pages, justifyContent, buttonColor, currentPage }) {
 					sx={{ my: 1, display: 'block' }}
 				>
 					<Typography
-						color={page.name === currentPage ? '#1e81b0' : ''}
+						color={(theme) => page.name === currentPage ? theme.palette.accent.main : ''}
 						variant='h6'
 						letterSpacing={'0.3rem'}
 					>

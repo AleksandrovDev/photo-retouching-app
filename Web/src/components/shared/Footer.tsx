@@ -1,10 +1,10 @@
 import { Typography } from "@mui/material";
 import React from "react";
-import { ViewPortContainer } from "../ViewPortContainer";
+import { ViewPortContainer } from "../viewport-container";
 
 export function Footer() {
   return (
-    <ViewPortContainer backGroundColor={'black'}>
+    <ViewPortContainer backGroundColor={'secondary'}>
 				<div
 					className='TextOnPicture'
 					style={{

@@ -1,0 +1,14 @@
+import { Box } from '@mui/material';
+import React from 'react';
+
+export const ModalWindow = (props) => {
+  return <Box
+  bgcolor={'white'}
+  margin={10}
+  width={'50%'}
+  height={'50%'}
+  >
+    <Box display={'flex'} justifyContent={'center'}>{props.children}</Box>
+    
+  </Box>
+}

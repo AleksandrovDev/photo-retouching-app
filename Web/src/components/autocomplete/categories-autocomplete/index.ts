@@ -1,0 +1,1 @@
+export { CategoryAutocomplete } from './categories-autocomplete'

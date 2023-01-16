@@ -3,9 +3,7 @@ import React from 'react';
 import { Link as RouterLink, LinkProps as RouterLinkProps } from 'react-router-dom';
 import { LinkProps } from '@mui/material/Link';
 import { ImageListItemBarProps } from '@mui/material';
-
-const mainTextColor = '#ffffff';
-const secondaryColor = '#4e4e52';
+import { colors } from './default-colors';
 
 const LinkBehavior = React.forwardRef<HTMLAnchorElement, Omit<RouterLinkProps, 'to'> & { href: RouterLinkProps['to'] }>(
 	(props, ref) => {
@@ -22,32 +20,34 @@ const LinkBehavior = React.forwardRef<HTMLAnchorElement, Omit<RouterLinkProps, '
 
 declare module '@mui/material/styles' {
 	interface Palette {
-		black: Palette['primary'];
+		accent: Palette['primary'];
 	}
 	interface PaletteOptions {
-		black: PaletteOptions['primary'];
+		accent: PaletteOptions['primary'];
 	}
-}
-
-declare module "@mui/material/IconButton" {
-  interface IconButtonPropsColorOverrides {
-    black: true;
-  }
 }
 
 let theme = createTheme({
-	spacing: 8,
+	spacing: 4,
 	palette: {
 		primary: {
-			main: mainTextColor,
-			contrastText: '#000000',
+			main: colors.white,
 		},
 		secondary: {
-			main: secondaryColor,
+			main: colors.textDark,
 		},
-		black: {
-			main: '#000000',
-		},
+		accent: {
+			main: colors.accentBlue,
+		}
+	},
+	breakpoints: {
+		values: {
+			xl: 1440,
+			lg: 1024,
+			md: 720,
+			sm: 600,
+			xs: 400,
+		}
 	},
 	typography: {
 		fontFamily: 'LibreBaskerville-Regular',
@@ -88,7 +88,7 @@ let theme = createTheme({
 		MuiButtonBase: {
 			styleOverrides: {
 				root: {
-					color: 'white',
+					color: colors.white,
 				},
 			},
 		},
@@ -99,6 +99,22 @@ let theme = createTheme({
 				},
 			} as ImageListItemBarProps,
 		},
+		MuiCheckbox: {
+			styleOverrides: {
+				root: {
+					"&.Mui-checked": {
+						color: colors.accentBlue
+					}
+				},
+			}
+		},
+		// MuiOutlinedInput: {
+		// 	styleOverrides: {
+		// 		root: {
+		// 			color: 'red'
+		// 		}
+		// 	}
+		// }
 	},
 });
 

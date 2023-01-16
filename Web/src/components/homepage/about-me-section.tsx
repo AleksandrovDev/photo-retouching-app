@@ -1,6 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material';
 import React from 'react';
-import { ViewPortContainer } from '../ViewPortContainer';
+import { ViewPortContainer } from '../viewport-container';
 import photo from '../../media/pictures/IMG_9042.JPG';
 
 export function AboutMeSection() {
