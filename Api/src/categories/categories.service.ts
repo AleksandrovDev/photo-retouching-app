@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { CategoryModel } from './dto/category-model.dto';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
 import { Category } from './entities/category.entity';
@@ -12,7 +13,7 @@ export class CategoriesService {
     private readonly categoryRepository: Repository<Category>,
   ) {}
 
-  async create(createCategoryDto: CreateCategoryDto): Promise<Category | void> {
+  async create(createCategoryDto: CreateCategoryDto): Promise<CategoryModel | void> {
     const existingCategory = await this.categoryRepository.find({
       where: [
         {
@@ -31,23 +32,25 @@ export class CategoriesService {
     }
 
     const newCategory = this.categoryRepository.create(createCategoryDto);
-    return this.categoryRepository.save(newCategory);
+    const savedCategory = await this.categoryRepository.save(newCategory);
+
+    return new CategoryModel(savedCategory);
   }
 
-  findAll(): Promise<Category[]> {
-    return this.categoryRepository.find({
-      select: ['name'],
-    });
+  async findAll(): Promise<CategoryModel[]> {
+    const categoryEntities = await this.categoryRepository.find();
+    const categories = categoryEntities.map((category) => new CategoryModel(category));
+    return categories;
   }
 
-  async findOne(id: string): Promise<Category | void> {
+  async findOne(id: string): Promise<CategoryModel | void> {
     try {
       const category = await this.categoryRepository.findOneOrFail({
         where: {
           id: id,
         },
       });
-      return category;
+      return new CategoryModel(category);
     } catch (err) {
       throw new BadRequestException(`Category with id "${id}" doesn't exist.`);
     }
@@ -56,18 +59,20 @@ export class CategoriesService {
   async update(
     id: string,
     updateCategoryDto: UpdateCategoryDto,
-  ): Promise<Category> {
+  ): Promise<CategoryModel> {
     const category = await this.findOne(id);
     const updatedCategory = { ...category, ...updateCategoryDto };
 
-    return this.categoryRepository.save(updatedCategory);
+    const savedCategory = await this.categoryRepository.save(updatedCategory);
+
+    return new CategoryModel(savedCategory);
   }
 
-  async remove(id: string): Promise<Category> {
+  async remove(id: string): Promise<CategoryModel> {
     const category = (await this.findOne(id)) as Category;
 
     await this.categoryRepository.softRemove(category);
 
-    return category;
+    return new CategoryModel(category);
   }
 }

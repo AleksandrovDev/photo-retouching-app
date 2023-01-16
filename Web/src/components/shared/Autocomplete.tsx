@@ -1,18 +1,32 @@
-import { Autocomplete as AutocompleteMui, TextField } from '@mui/material';
+import { Autocomplete as AutocompleteMui, Skeleton, TextField } from '@mui/material';
 import React from 'react';
 
-function Autocomplete({ onChangeHandler, options, selectedOption }) {
-	console.log('Autocomplete rendering', options);
-	return (
+function Autocomplete(props) {
+	const { onChangeHandler, options, loading } = props;
+	console.log('Autocomplete rendering');
+
+	return loading ? (
+		<Skeleton
+			variant='rounded'
+			width={'100%'}
+			height={40}
+		/>
+	) : (
 		<AutocompleteMui
-			onChange={onChangeHandler}
+			onChange={(e, value) => {
+				e.stopPropagation();
+				onChangeHandler && onChangeHandler(e, value);
+			}}
+			onClose={(e) => e.stopPropagation()}
 			options={options}
-			// defaultValue={selectedOption}
-			// inputValue={selectedOption}
+			getOptionLabel={(option: any) => option?.name}
+			isOptionEqualToValue={(option, value) => option?.id === value?.id}
+			defaultValue={options[0]}
 			disableClearable
 			renderInput={(params) => (
 				<TextField
-				onClick={(e) => e.stopPropagation()}
+					onSelect={(e) => e.stopPropagation()}
+					onClick={(e) => e.stopPropagation()}
 					variant='outlined'
 					{...params}
 					label={'Categories'}

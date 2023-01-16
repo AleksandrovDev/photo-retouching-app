@@ -1,4 +1,5 @@
-import { Column, DeleteDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Photo } from 'src/photos/entities/photo.entity';
+import { Column, DeleteDateColumn, Entity, JoinTable, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Category {
@@ -13,4 +14,9 @@ export class Category {
 
   @DeleteDateColumn()
   deletedDate: Date
+
+  @OneToMany(() => Photo, photo => photo.category, {
+    onDelete: 'SET NULL',
+  })
+  photos: Photo[];
 }

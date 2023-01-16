@@ -1,4 +1,12 @@
-import { Column, Entity, IsNull, PrimaryGeneratedColumn } from "typeorm";
+import { Category } from 'src/categories/entities/category.entity';
+import {
+  Column,
+  Entity,
+  IsNull,
+  JoinTable,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity()
 export class Photo {
@@ -6,13 +14,13 @@ export class Photo {
     type: 'bigint',
     name: 'user_id',
   })
-  id: number;
+  id: string;
 
   @Column()
   name: string;
 
-  @Column()
-  categoryId: string;
+  @ManyToOne(() => Category, (category) => category.photos)
+  category: Category;
 
   @Column()
   description: string;
@@ -22,10 +30,8 @@ export class Photo {
   })
   linkBefore: string;
 
-  @Column(
-    {
-      nullable: true,
-    }
-  )
+  @Column({
+    nullable: true,
+  })
   linkAfter: string;
 }

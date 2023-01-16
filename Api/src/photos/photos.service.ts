@@ -6,12 +6,16 @@ import { UpdatePhotoDto } from './dto/update-photo.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Photo } from './entities/photo.entity';
+import { Category } from 'src/categories/entities/category.entity';
+import { BasePhotoDto } from './dto/base-photo.dto';
 
 @Injectable()
 export class PhotosService {
   constructor(
     @InjectRepository(Photo)
     private readonly photoRepository: Repository<Photo>,
+    @InjectRepository(Category)
+    private readonly categoryRepository: Repository<Category>,
   ) {}
 
   async create(
@@ -19,8 +23,6 @@ export class PhotosService {
     photoBefore: any,
     photoAfter: any,
   ) {
-    
-
     try {
       await fs.mkdir(`client/${createPhotoDto.name}`, { recursive: true });
     } catch (err) {
@@ -33,18 +35,32 @@ export class PhotosService {
     await fs.writeFile(pathBefore, photoBefore.buffer, 'binary');
     await fs.writeFile(pathAfter, photoAfter.buffer, 'binary');
 
-
     const prefix = 'http://localhost:9000/' + createPhotoDto.name + '/';
     const linkBefore = prefix + photoBefore.originalname;
     const linkAfter = prefix + photoAfter.originalname;
 
-    const newPhoto = this.photoRepository.create({...createPhotoDto, linkBefore, linkAfter});
+    const category = await this.categoryRepository.findOne({
+      where: {
+        id: createPhotoDto.categoryId,
+      },
+    });
+
+    const newPhoto = this.photoRepository.create({
+      ...createPhotoDto,
+      category: category!,
+      linkBefore,
+      linkAfter,
+    });
 
     return this.photoRepository.save(newPhoto);
   }
 
   async findAll() {
-    return this.photoRepository.find();
+    const t = new BasePhotoDto();
+    // console.log(Object.keys(t));
+    return this.photoRepository.find({
+      relations: ['category']
+    });
   }
 
   findOne(id: number) {

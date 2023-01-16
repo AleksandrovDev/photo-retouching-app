@@ -1,27 +1,14 @@
 import { Backdrop, Box, Button, TextField } from '@mui/material';
 import React from 'react';
 import Autocomplete from '../shared/Autocomplete';
+import CategoryAutocomplete from '../shared/CategoryAutocomplete';
 
 export function CreateBackdrop(props) {
-	const [photoName, setPhotoName] = React.useState(null);
-	const [photoDescription, setPhotoDescription] = React.useState(null);
-	const [photoBefore, setPhotoBefore] = React.useState(null);
-	const [photoAfter, setPhotoAfter] = React.useState(null);
-	const [category, setCategory] = React.useState(null);
-	const [categories, setCategories] = React.useState([]);
-
-	React.useEffect(() => {
-		const fetchCategories = async () => {
-			const resCategories = await fetch('http://localhost:9000/categories');
-			const categories = await resCategories.json();
-
-			const categoryNames = categories.map((category) => category.name);
-
-			setCategories(categoryNames);
-		};
-
-		fetchCategories().catch(console.error);
-	}, []);
+	const [photoName, setPhotoName] = React.useState(undefined);
+	const [photoDescription, setPhotoDescription] = React.useState(undefined);
+	const [photoBefore, setPhotoBefore] = React.useState(undefined);
+	const [photoAfter, setPhotoAfter] = React.useState(undefined);
+	const [category, setCategory] = React.useState(undefined);
 
 	function sendCreateRequest() {
 		const data = new FormData();
@@ -30,7 +17,10 @@ export function CreateBackdrop(props) {
 
 		data.append('name', photoName);
 		data.append('description', photoDescription);
-		data.append('categoryId', category);
+		if (category) {
+			data.append('categoryId', category.id);
+		}
+		
 
 		fetch('http://localhost:9000/photos', {
 			method: 'POST',
@@ -47,6 +37,11 @@ export function CreateBackdrop(props) {
 	function handlePhotoAfter(e) {
 		setPhotoAfter(e.target.files[0]);
 	}
+
+	const handleAutocompleteChange = React.useCallback((e, value) => {
+		setCategory(value);
+		e.stopPropagation();
+	}, [])
 
 	return (
 		<Backdrop
@@ -73,22 +68,17 @@ export function CreateBackdrop(props) {
 					onClick={(e) => e.stopPropagation()}
 					onChange={(e) => setPhotoDescription(e.target.value)}
 				></TextField>
-				{/* <TextField
-					multiline
-					maxRows={4}
-					label={'Category'}
-					value={category}
-					onClick={(e) => e.stopPropagation()}
-					onChange={(e) => setCategory(e.target.value)}
-				></TextField> */}
-				<Autocomplete
+				{/* {loading ? 'Loading' : <Autocomplete
 					options={categories}
-					selectedOption={categories[0]}
-					onChangeHandler={(e) => {
-						setCategory(e.target.value);
+					selectedOption={category}
+					onChangeHandler={(e, value) => {
+						setCategory(value);
 						e.stopPropagation();
 					}}
-				/>
+				/>} */}
+				<CategoryAutocomplete onChangeHandler={handleAutocompleteChange}/>
+				
+				
 				<input
 					type={'file'}
 					hidden

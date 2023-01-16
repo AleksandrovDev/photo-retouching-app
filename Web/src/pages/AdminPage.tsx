@@ -30,7 +30,7 @@ export function AdminPage() {
 	const photoRows = photos.map((photo) => ({
 		id: photo.id,
 		name: photo.name,
-		category: photo.categoryId,
+		category: photo.category?.name,
 		description: photo.description,
 		linkBefore: photo.linkBefore,
 		linkAfter: photo.linkAfter,

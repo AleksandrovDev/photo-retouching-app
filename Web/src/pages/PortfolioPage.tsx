@@ -8,6 +8,7 @@ import { pages } from '../components/constants';
 import GalleryBackdrop from '../components/portfolio-page/GalleryBackdrop';
 import Autocomplete from '../components/shared/Autocomplete';
 import CollapsedMenu from '../components/shared/CollapsedMenu';
+import CategoryAutocomplete from '../components/shared/CategoryAutocomplete';
 
 export interface Photo {
 	linkBefore: string;
@@ -27,14 +28,13 @@ export function PortfolioPage() {
 			.then((data) => data.json())
 			.then((allPhotos) => {
 				setAllPhotos(allPhotos);
-				setCategory(allPhotos[0].categoryId);
+				setCategory(allPhotos[0].category); 
 				setLoading(false);
 			});
 	}, []);
 
-	const categoryNames = loading ? '' : allPhotos.map((category) => category.categoryId);
-	const categoryPhotos = loading ? null : allPhotos.find((c) => c.categoryId === category);
-	console.log(categoryNames, categoryPhotos);
+	const categories = loading ? '' : allPhotos.map((photo) => photo.category);
+	const categoryPhotos = loading ? null : allPhotos.find((photo) => photo.category.id === category.id);
 	// remove backdrop render on category changing
 
 	const backdropHandler = React.useCallback(
@@ -50,7 +50,7 @@ export function PortfolioPage() {
 		setSelectedPhoto(null);
 	};
 
-	const AutocompleteOnchangeHandler = React.useCallback((_, value: string) => {
+	const AutocompleteOnchangeHandler = React.useCallback((_, value: any) => {
 		setCategory(value);
 	}, []);
 
@@ -98,15 +98,16 @@ export function PortfolioPage() {
 					width={'30%'}
 					margin={2}
 				>
-					{loading ? (
+					{/* {loading ? (
 						'Loading...'
 					) : (
 						<Autocomplete
-							options={categoryNames}
+							options={categories}
 							selectedOption={category}
 							onChangeHandler={AutocompleteOnchangeHandler}
 						/>
-					)}
+					)} */}
+					<CategoryAutocomplete onChangeHandler={AutocompleteOnchangeHandler}/>
 				</Box>
 				<Box width={'90%'}>
 					<Gallery
