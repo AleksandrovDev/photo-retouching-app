@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
 import React from 'react';
-import { MenuItem } from './constants';
+import { MenuItem } from '../constants';
 import { PortfolioMenuItem } from './menu-item';
 
 export function PortfolioMenu({menuItems}) {

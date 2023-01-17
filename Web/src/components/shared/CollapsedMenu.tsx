@@ -1,6 +1,6 @@
 import { Box, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import React from 'react';
-import { pages } from '../constants';
+import { pages } from '../../constants';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Link as RouterLink } from 'react-router-dom';
 

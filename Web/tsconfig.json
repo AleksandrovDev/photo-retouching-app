@@ -3,5 +3,6 @@
     "jsx": "react",
     "module": "commonjs",
     "esModuleInterop": true,
+    "target": "ES5"
   }
 }

@@ -4,7 +4,7 @@ import HorizontalMenu from '../homepage/horizontal-menu';
 import Gallery from '../shared/Gallery';
 import Logo from '../shared/Logo';
 
-import { pages } from '../constants';
+import { pages } from '../../constants';
 import GalleryBackdrop from './gallery-backdrop';
 import CollapsedMenu from '../shared/CollapsedMenu';
 import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';

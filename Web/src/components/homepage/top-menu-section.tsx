@@ -4,7 +4,7 @@ import Toolbar from '@mui/material/Toolbar';
 import Container from '@mui/material/Container';
 import HorizontalMenu from './horizontal-menu';
 import Logo from '../shared/Logo';
-import { pages } from '../constants';
+import { pages } from '../../constants';
 import CollapsedMenu from '../shared/CollapsedMenu';
 
 export function TopMenuSection() {

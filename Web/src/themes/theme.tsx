@@ -27,9 +27,10 @@ declare module '@mui/material/styles' {
 	}
 }
 
-let theme = createTheme({
+let defaultTheme = createTheme({
 	spacing: 4,
 	palette: {
+		// mode: 'dark',
 		primary: {
 			main: colors.white,
 		},
@@ -38,6 +39,14 @@ let theme = createTheme({
 		},
 		accent: {
 			main: colors.accentBlue,
+		},
+		// background: {
+		// 	default: colors.dark,
+		// },
+		text: {
+			primary: colors.textDark,
+			secondary: 'purple'
+			
 		}
 	},
 	breakpoints: {
@@ -108,6 +117,17 @@ let theme = createTheme({
 				},
 			}
 		},
+		MuiListSubheader: {
+			styleOverrides: {
+				root: {
+					padding: 0,
+					margin:10,
+					width: 'auto',
+					fontSize: '1.5m',
+					whiteSpace: 'nowrap'
+				}
+			}
+		}
 		// MuiOutlinedInput: {
 		// 	styleOverrides: {
 		// 		root: {
@@ -118,4 +138,4 @@ let theme = createTheme({
 	},
 });
 
-export default theme = responsiveFontSizes(theme);
+export default defaultTheme = responsiveFontSizes(defaultTheme);

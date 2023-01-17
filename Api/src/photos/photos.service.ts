@@ -1,6 +1,6 @@
 import * as fs from 'fs/promises';
 
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { CreatePhotoDto } from './dto/create-photo.dto';
 import { UpdatePhotoDto } from './dto/update-photo.dto';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -8,6 +8,7 @@ import { Repository } from 'typeorm';
 import { Photo } from './entities/photo.entity';
 import { Category } from 'src/categories/entities/category.entity';
 import { BasePhotoDto } from './dto/base-photo.dto';
+import { PhotoModel } from './dto/photo-model';
 
 @Injectable()
 export class PhotosService {
@@ -56,15 +57,22 @@ export class PhotosService {
   }
 
   async findAll() {
-    const t = new BasePhotoDto();
-    // console.log(Object.keys(t));
     return this.photoRepository.find({
-      relations: ['category']
+      relations: ['category'],
     });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} photo`;
+  async findOne(id: string): Promise<PhotoModel | void> {
+    try {
+      const photo = await this.photoRepository.findOneOrFail({
+        where: {
+          id: id,
+        },
+      });
+      return new PhotoModel(photo);
+    } catch (err) {
+      throw new BadRequestException(`Photo with id "${id}" doesn't exist`);
+    }
   }
 
   update(id: number, updatePhotoDto: UpdatePhotoDto) {

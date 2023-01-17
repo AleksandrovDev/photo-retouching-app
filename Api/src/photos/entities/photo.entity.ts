@@ -10,10 +10,10 @@ import {
 
 @Entity()
 export class Photo {
-  @PrimaryGeneratedColumn({
-    type: 'bigint',
-    name: 'user_id',
-  })
+  @PrimaryGeneratedColumn('uuid')
+  identity: string;
+
+  @Column()
   id: string;
 
   @Column()

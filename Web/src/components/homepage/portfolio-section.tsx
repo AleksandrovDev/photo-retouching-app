@@ -3,7 +3,7 @@ import React from 'react';
 import { ViewPortContainer } from '../viewport-container';
 import portfolioPicture from '../../media/pictures/IMG_9091.JPG';
 import { PortfolioMenu } from '../portfolio-menu';
-import { portfolioMenuItems } from '../constants';
+import { portfolioMenuItems } from '../../constants';
 
 export function PortfolioSection() {
 	return (

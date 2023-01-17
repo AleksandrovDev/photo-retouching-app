@@ -31,7 +31,7 @@ export class CategoriesService {
       );
     }
 
-    const newCategory = this.categoryRepository.create(createCategoryDto);
+    const newCategory = this.categoryRepository.create({...createCategoryDto, id: 'asdas'}); // TODO: handle with id or without id creation
     const savedCategory = await this.categoryRepository.save(newCategory);
 
     return new CategoryModel(savedCategory);
