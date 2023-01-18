@@ -46,85 +46,88 @@ export function CreateBackdrop(props) {
 		<Backdrop
 			open={props.open}
 			onClick={props.onClickHandler}
-			sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: '#000000cc' }}
-		><ModalWindow>
-			<Box
-				display={'flex'}
-				flexDirection={'column'}
-			>
-				<TextField
-					label={'Name'}
-					value={photoName}
-					onClick={(e) => e.stopPropagation()}
-					onChange={(e) => setPhotoName(e.target.value)}
-					margin='dense'
-				></TextField>
-
-				<TextField
-					multiline
-					maxRows={4}
-					label={'Description'}
-					value={photoDescription}
-					onClick={(e) => e.stopPropagation()}
-					onChange={(e) => setPhotoDescription(e.target.value)}
-					margin='dense'
-				></TextField>
-				<CategoryAutocomplete onChangeHandler={handleAutocompleteChange} />
-
-				<input
-					type={'file'}
-					hidden
-					id='attachPhotoBefore'
-					onClick={(e) => e.stopPropagation()}
-					onChange={(e) => {
-						handlePhotoBefore(e);
-					}}
-				></input>
-				<input
-					type={'file'}
-					hidden
-					id='attachPhotoAfter'
-					onClick={(e) => e.stopPropagation()}
-					onChange={(e) => {
-						handlePhotoAfter(e);
-					}}
-				></input>
-				<label htmlFor='attachPhotoBefore'>
-					<Button
-					color='secondary'
-					variant='outlined'
-						onClick={(e) => {
-							e.stopPropagation();
-						}}
-						component='span'
-					>
-						Upload Photo Before
-					</Button>
-					<Typography>{photoBefore?.name}</Typography>
-				</label>
-
-				<label htmlFor='attachPhotoAfter'>
-					<Button
-					color='secondary'
-					variant='outlined'
-						onClick={(e) => {
-							e.stopPropagation();
-						}}
-						component='span'
-					>
-						Upload Photo After
-					</Button>
-					<Typography>{photoAfter?.name}</Typography>
-				</label>
-
-				<Button
-
-					variant='contained'
-					onClick={() => sendCreateRequest()}
+			sx={{
+				zIndex: (theme) => theme.zIndex.drawer + 1,
+				backgroundColor: '#000000cc',
+			}}
+		>
+			<ModalWindow>
+				<Box
+					display={'flex'}
+					flexDirection={'column'}
 				>
-					Create Photo
-				</Button>
-			</Box>
+					<TextField
+						label={'Name'}
+						value={photoName}
+						onClick={(e) => e.stopPropagation()}
+						onChange={(e) => setPhotoName(e.target.value)}
+						margin='dense'
+					></TextField>
+
+					<TextField
+						multiline
+						maxRows={4}
+						label={'Description'}
+						value={photoDescription}
+						onClick={(e) => e.stopPropagation()}
+						onChange={(e) => setPhotoDescription(e.target.value)}
+						margin='dense'
+					></TextField>
+					<CategoryAutocomplete onChangeHandler={handleAutocompleteChange} />
+
+					<input
+						type={'file'}
+						hidden
+						id='attachPhotoBefore'
+						onClick={(e) => e.stopPropagation()}
+						onChange={(e) => {
+							handlePhotoBefore(e);
+						}}
+					></input>
+					<input
+						type={'file'}
+						hidden
+						id='attachPhotoAfter'
+						onClick={(e) => e.stopPropagation()}
+						onChange={(e) => {
+							handlePhotoAfter(e);
+						}}
+					></input>
+					<label htmlFor='attachPhotoBefore'>
+						<Button
+							color='secondary'
+							variant='outlined'
+							onClick={(e) => {
+								e.stopPropagation();
+							}}
+							component='span'
+						>
+							Upload Photo Before
+						</Button>
+						<Typography>{photoBefore?.name}</Typography>
+					</label>
+
+					<label htmlFor='attachPhotoAfter'>
+						<Button
+							color='secondary'
+							variant='outlined'
+							onClick={(e) => {
+								e.stopPropagation();
+							}}
+							component='span'
+						>
+							Upload Photo After
+						</Button>
+						<Typography>{photoAfter?.name}</Typography>
+					</label>
+
+					<Button
+						variant='contained'
+						onClick={() => sendCreateRequest()}
+					>
+						Create Photo
+					</Button>
+				</Box>
 			</ModalWindow>
 		</Backdrop>
 	);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { createBrowserRouter } from 'react-router-dom';
-import { AdminPage } from './admin-page/admin-page';
+import { AdminPageWithContext } from './admin-page/admin-page-with-context';
 import { Homepage } from './homepage/homepage';
 import { PortfolioPage } from './portfolio-page/portfolio-page';
 
@@ -17,6 +17,6 @@ export const Router = createBrowserRouter([
   ,
   {
     path: 'admin/',
-    element: <AdminPage />
+    element: <AdminPageWithContext />
   }
 ])

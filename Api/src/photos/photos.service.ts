@@ -48,6 +48,7 @@ export class PhotosService {
 
     const newPhoto = this.photoRepository.create({
       ...createPhotoDto,
+      id: createPhotoDto.name,
       category: category!,
       linkBefore,
       linkAfter,

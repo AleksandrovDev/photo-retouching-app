@@ -1,14 +1,20 @@
-import { List, ListItemButton, ListItemIcon, ListItemText, ListSubheader, SvgIconTypeMap } from '@mui/material';
+import {
+	List,
+	ListItemButton,
+	ListItemIcon,
+	ListItemText,
+	ListSubheader,
+} from '@mui/material';
 import React, { ReactElement } from 'react';
-import { colors } from '../../themes/default-colors';
 
 export interface SidebarMenuProps {
 	options: SidebarOption[];
 }
 
 interface SidebarOption {
-  icon?: ReactElement;
-  name: string;
+	icon?: ReactElement;
+	name: string;
+	action: () => void;
 }
 
 export const SidebarMenu = (props: SidebarMenuProps) => {
@@ -23,13 +29,19 @@ export const SidebarMenu = (props: SidebarMenuProps) => {
 				Menu for Admin
 			</ListSubheader>
 			{options.map((option: SidebarOption) => (
-				<ListItemButton>
-          <ListItemIcon sx={{color: (theme) => theme.palette.accent.main}}>
-          {option.icon}
-          </ListItemIcon>
+				<ListItemButton
+					onClick={() => option.action()}
+					key={option.name}
+				>
+					<ListItemIcon sx={{ color: (theme) => theme.palette.accent.main }}>
+						{option.icon}
+					</ListItemIcon>
 					<ListItemText
 						primary={option.name}
-						primaryTypographyProps={{ color: (theme) => theme.palette.accent.main, fontSize: '1.2em' }}
+						primaryTypographyProps={{
+							color: (theme) => theme.palette.accent.main,
+							fontSize: '1.2em',
+						}}
 					></ListItemText>
 				</ListItemButton>
 			))}

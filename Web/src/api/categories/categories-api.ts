@@ -5,10 +5,6 @@ export interface PostCategoryDto {
   name: string;
 }
 
-interface CategoryDto extends PostCategoryDto {
-  id: string;
-}
-
 export class CategoriesApi {
   async getCategories() {
     const res = await axios.get('http://localhost:9000/categories');
