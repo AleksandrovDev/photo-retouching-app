@@ -1,0 +1,34 @@
+import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { EntityTypesService } from './entity-types.service';
+import { CreateEntityTypeDto } from './dto/create-entity-type.dto';
+import { UpdateEntityTypeDto } from './dto/update-entity-type.dto';
+
+@Controller('entity-types')
+export class EntityTypesController {
+  constructor(private readonly entityTypesService: EntityTypesService) {}
+
+  @Post()
+  create(@Body() createEntityTypeDto: CreateEntityTypeDto) {
+    return this.entityTypesService.create(createEntityTypeDto);
+  }
+
+  @Get()
+  findAll() {
+    return this.entityTypesService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.entityTypesService.findOne(+id);
+  }
+
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() updateEntityTypeDto: UpdateEntityTypeDto) {
+    return this.entityTypesService.update(+id, updateEntityTypeDto);
+  }
+
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.entityTypesService.remove(+id);
+  }
+}

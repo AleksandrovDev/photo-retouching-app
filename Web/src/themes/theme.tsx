@@ -45,7 +45,6 @@ let defaultTheme = createTheme({
 		// },
 		text: {
 			primary: colors.textDark,
-			secondary: 'purple'
 			
 		}
 	},
@@ -94,13 +93,13 @@ let defaultTheme = createTheme({
 				component: LinkBehavior,
 			} as LinkProps,
 		},
-		MuiButtonBase: {
-			styleOverrides: {
-				root: {
-					color: colors.white,
-				},
-			},
-		},
+		// MuiButtonBase: {
+		// 	styleOverrides: {
+		// 		root: {
+		// 			color: colors.accentBlue,
+		// 		},
+		// 	},
+		// },
 		MuiImageListItemBar: {
 			defaultProps: {
 				sx: {

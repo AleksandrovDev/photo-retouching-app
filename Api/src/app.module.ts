@@ -5,6 +5,7 @@ import { join } from 'path';
 import { CategoriesModule } from './categories/categories.module';
 import { PhotosModule } from './photos/photos.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { EntityTypesModule } from './entity-types/entity-types.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -15,7 +16,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => {
-        console.log(__dirname + '/typeorm/photo.entity.js');
         return ({
         type: 'postgres',
         host: configService.get('DB_HOST'),
@@ -26,12 +26,19 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
         entitites: ['dist/**/entities/*.entity.js'],
         synchronize: true,
         autoLoadEntities: true,
+        migrations: [
+          'dist/src/db/migrations/*.js'
+        ],
+        cli: {
+          migrationsDir: 'src/db/migrations'
+        },
       })},
       inject: [ConfigService],
     }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'client'),
     }),
+    EntityTypesModule,
   ],
   controllers: [],
   providers: [],

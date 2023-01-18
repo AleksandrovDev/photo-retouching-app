@@ -12,13 +12,8 @@ export const DataGrid = (props: DataGridProps) => {
 		<Box sx={{ height: 400, width: '100%' }}>
 			<DataGridMui
 				autoHeight
-				// autoPageSize
 				checkboxSelection
 				disableSelectionOnClick
-				sx={{
-					color: 'secondary',
-					backgroundColor: 'secondary',
-				}}
 				columns={props.columns}
 				rows={props.rows}
 			/>
