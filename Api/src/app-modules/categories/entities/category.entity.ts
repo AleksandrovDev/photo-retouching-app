@@ -1,4 +1,4 @@
-import { Photo } from 'src/photos/entities/photo.entity';
+import { Photo } from 'src/app-modules/photos/entities/photo.entity';
 import { Column, DeleteDateColumn, Entity, JoinTable, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()

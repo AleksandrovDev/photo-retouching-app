@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { EntityTypesService } from './entity-types.service';
 import { CreateEntityTypeDto } from './dto/create-entity-type.dto';
 import { UpdateEntityTypeDto } from './dto/update-entity-type.dto';
+import { EntityTypeResponseDto } from './dto/entity-type-response.dto';
 
 @Controller('entity-types')
 export class EntityTypesController {
@@ -13,7 +14,7 @@ export class EntityTypesController {
   }
 
   @Get()
-  findAll() {
+  findAll(): Promise<EntityTypeResponseDto[]> {
     return this.entityTypesService.findAll();
   }
 

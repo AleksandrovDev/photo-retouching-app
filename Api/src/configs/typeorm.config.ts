@@ -18,7 +18,7 @@ export const typeOrmAsyncConfig: TypeOrmModuleAsyncOptions = {
     database: configService.get('DB_NAME'),
     entities: ['dist/**/entities/*.entity.js'],
     synchronize: true,
-    logging: true,
+    logging: false,
     migrations: ['dist/src/db/migrations/*.js'],
   }),
   inject: [ConfigService],
@@ -37,6 +37,6 @@ export const typeOrmConfig: DataSourceOptions = {
   database: configService.get('DB_NAME'),
   entities: ['dist/**/entities/*.entity.js'],
   migrations: ['dist/db/migrations/*.js'],
-  logging: true,
+  logging: false,
 };
 

@@ -1,5 +1,5 @@
-import { IsNotEmpty, IsString } from "class-validator";
-import { Unique } from "typeorm";
+import { IsNotEmpty, IsString } from 'class-validator';
+import { Unique } from 'typeorm';
 
 export class CreateCategoryDto {
   // @IsString()

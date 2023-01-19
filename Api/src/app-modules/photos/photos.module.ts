@@ -3,8 +3,8 @@ import { PhotosService } from './photos.service';
 import { PhotosController } from './photos.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Photo } from './entities/photo.entity';
-import { CategoriesService } from 'src/categories/categories.service';
-import { Category } from 'src/categories/entities/category.entity';
+import { CategoriesService } from 'src/app-modules/categories/categories.service';
+import { Category } from 'src/app-modules/categories/entities/category.entity';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Photo, Category])],

@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { CategoryModel } from './dto/category-model.dto';
+import { CategoryResponseDto } from './dto/category-response.dto';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
 import { Category } from './entities/category.entity';
@@ -13,7 +13,7 @@ export class CategoriesService {
     private readonly categoryRepository: Repository<Category>,
   ) {}
 
-  async create(createCategoryDto: CreateCategoryDto): Promise<CategoryModel | void> {
+  async create(createCategoryDto: CreateCategoryDto): Promise<CategoryResponseDto | void> {
     const existingCategory = await this.categoryRepository.find({
       where: [
         {
@@ -34,23 +34,23 @@ export class CategoriesService {
     const newCategory = this.categoryRepository.create({...createCategoryDto, id: 'asdas'}); // TODO: handle with id or without id creation
     const savedCategory = await this.categoryRepository.save(newCategory);
 
-    return new CategoryModel(savedCategory);
+    return new CategoryResponseDto(savedCategory);
   }
 
-  async findAll(): Promise<CategoryModel[]> {
+  async findAll(): Promise<CategoryResponseDto[]> {
     const categoryEntities = await this.categoryRepository.find();
-    const categories = categoryEntities.map((category) => new CategoryModel(category));
+    const categories = categoryEntities.map((category) => new CategoryResponseDto(category));
     return categories;
   }
 
-  async findOne(id: string): Promise<CategoryModel | void> {
+  async findOne(id: string): Promise<CategoryResponseDto | void> {
     try {
       const category = await this.categoryRepository.findOneOrFail({
         where: {
           id: id,
         },
       });
-      return new CategoryModel(category);
+      return new CategoryResponseDto(category);
     } catch (err) {
       throw new BadRequestException(`Category with id "${id}" doesn't exist.`);
     }
@@ -59,20 +59,20 @@ export class CategoriesService {
   async update(
     id: string,
     updateCategoryDto: UpdateCategoryDto,
-  ): Promise<CategoryModel> {
+  ): Promise<CategoryResponseDto> {
     const category = await this.findOne(id);
     const updatedCategory = { ...category, ...updateCategoryDto };
 
     const savedCategory = await this.categoryRepository.save(updatedCategory);
 
-    return new CategoryModel(savedCategory);
+    return new CategoryResponseDto(savedCategory);
   }
 
-  async remove(id: string): Promise<CategoryModel> {
+  async remove(id: string): Promise<CategoryResponseDto> {
     const category = (await this.findOne(id)) as Category;
 
     await this.categoryRepository.softRemove(category);
 
-    return new CategoryModel(category);
+    return new CategoryResponseDto(category);
   }
 }

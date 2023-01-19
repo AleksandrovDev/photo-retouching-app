@@ -1,6 +1,6 @@
 import { Category as Category } from "../entities/category.entity";
 
-export class CategoryModel {
+export class CategoryResponseDto {
   id: string;
   name: string;
 
