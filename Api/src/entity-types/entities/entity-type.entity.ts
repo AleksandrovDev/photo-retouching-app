@@ -2,9 +2,15 @@ import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class EntityType {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn('uuid')
+  identity: string
+
+  @Column()
   id: string
 
   @Column()
   name: string
+
+  @Column()
+  namePlural: string
 }

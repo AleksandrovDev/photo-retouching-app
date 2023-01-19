@@ -4,44 +4,27 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { join } from 'path';
 import { CategoriesModule } from './categories/categories.module';
 import { PhotosModule } from './photos/photos.module';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ConfigModule } from '@nestjs/config';
 import { EntityTypesModule } from './entity-types/entity-types.module';
+import { configuration } from './configs/configuration';
+import { typeOrmAsyncConfig } from './configs/typeorm.config';
+
 @Module({
   imports: [
     ConfigModule.forRoot({
+      envFilePath: `${process.cwd()}/src/configs/envs/${process.env.NODE_ENV}.env`,
       isGlobal: true,
+      load: [configuration]
     }),
-    CategoriesModule,
-    PhotosModule,
-    TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      useFactory: (configService: ConfigService) => {
-        return ({
-        type: 'postgres',
-        host: configService.get('DB_HOST'),
-        port: +configService.get<number>('DB_PORT')!,
-        username: configService.get('DB_USERNAME'),
-        password: configService.get('DB_PASSWORD'),
-        database: configService.get('DB_NAME'),
-        entitites: ['dist/**/entities/*.entity.js'],
-        synchronize: true,
-        autoLoadEntities: true,
-        migrations: [
-          'dist/src/db/migrations/*.js'
-        ],
-        cli: {
-          migrationsDir: 'src/db/migrations'
-        },
-      })},
-      inject: [ConfigService],
-    }),
+    TypeOrmModule.forRootAsync(typeOrmAsyncConfig),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'client'),
     }),
+    CategoriesModule,
+    PhotosModule,
     EntityTypesModule,
   ],
   controllers: [],
   providers: [],
 })
-export class AppModule {
-}
+export class AppModule {}
