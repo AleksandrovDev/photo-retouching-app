@@ -10,7 +10,7 @@ export function CreateBackdrop(props) {
 	const [photoAfter, setPhotoAfter] = React.useState(undefined);
 	const [category, setCategory] = React.useState(undefined);
 
-	function sendCreateRequest() {
+	async function sendCreateRequest() {
 		const data = new FormData();
 		data.append('photoBefore', photoBefore, `${photoName}_before.jpg`);
 		data.append('photoAfter', photoAfter, `${photoName}_after.jpg`);
@@ -20,13 +20,7 @@ export function CreateBackdrop(props) {
 		if (category) {
 			data.append('categoryId', category.id);
 		}
-
-		fetch('http://localhost:9000/photos', {
-			method: 'POST',
-			body: data,
-		})
-			.then((res) => res.json())
-			.then(() => props.initiateLoading());
+		await props.uiStore.createPhoto(data);
 	}
 
 	function handlePhotoBefore(e) {

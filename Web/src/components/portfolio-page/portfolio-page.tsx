@@ -8,11 +8,7 @@ import { pages } from '../../constants';
 import GalleryBackdrop from './gallery-backdrop';
 import CollapsedMenu from '../shared/CollapsedMenu';
 import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
-
-export interface Photo {
-	linkBefore: string;
-	linkAfter: string;
-}
+import { Photo } from '../../business/photos/photo';
 
 export function PortfolioPage() {
 	console.log('Portfolio page rendering');
@@ -109,3 +105,5 @@ export function PortfolioPage() {
 		</>
 	);
 }
+export { Photo };
+

@@ -58,9 +58,11 @@ export class PhotosService {
   }
 
   async findAll() {
-    return this.photoRepository.find({
+    const photos = await this.photoRepository.find({
       relations: ['category'],
     });
+
+    return photos.map((photo: Photo) => new PhotoModel(photo));
   }
 
   async findOne(id: string): Promise<PhotoModel | void> {

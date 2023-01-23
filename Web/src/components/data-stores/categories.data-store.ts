@@ -1,31 +1,42 @@
-import { DataStoreState } from ".";
-import { PostCategoryDto } from "../../api/categories/categories-api";
-import { CategoriesStorage } from "../../business/categories/categories.storage";
-import { Category } from "../../business/categories/category";
+import { makeAutoObservable } from 'mobx';
+import { DataStoreState } from '.';
+import { BaseApiStorage } from '../../api/base-api/base-api-storage';
+import { Category } from '../../business/categories/category';
 
 export class CategoriesDataStore {
-  protected state: DataStoreState = DataStoreState.LOADING;
+	protected state: DataStoreState = DataStoreState.LOADING;
+	protected data: Category[] = [];
 
-  protected categories: Category[] = [];
+	constructor(private readonly categoriesStorage: BaseApiStorage<Category>) {
+		makeAutoObservable(this);
+		this.init();
+	}
 
-  constructor(private readonly categoriesStorage: CategoriesStorage) {}
+	public init() {
+		void this.loadCategories();
+	}
+	
+	public async loadCategories(): Promise<void> {
+		try {
+			this.data = await this.categoriesStorage.getAll();
+			this.state = DataStoreState.LOADED;
+		} catch (error) {
+			console.error('Unexpected error occured while loading categories', error);
+			this.state = DataStoreState.ERROR;
 
-  public get data() {
-    return 'I am data';
-  }
+			throw error;
+		}
+	}
 
-  public async loadCategories(): Promise<void> {
-    try {
-      this.categories = await this.categoriesStorage.getAll();
-    } catch(error) {
-      console.error('Unexpected error occured while loading categories', error);
-      this.state = DataStoreState.ERROR;
+	public async createCategory(createCategoryDto) {
+		return this.categoriesStorage.create(createCategoryDto);
+	}
 
-      throw error;
-    }
-  }
+	get isReady(): boolean {
+		return this.state === DataStoreState.LOADED;
+	}
 
-  public async createCategory(createCategoryDto: PostCategoryDto) {
-    return this.categoriesStorage.create(createCategoryDto);
-  }
+	get loadedData() {
+		return this.data;
+	}
 }

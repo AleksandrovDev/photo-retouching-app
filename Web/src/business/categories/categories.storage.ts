@@ -1,7 +1,10 @@
-import { PostCategoryDto } from "../../api/categories/categories-api";
+import { BaseStorage } from "../base/base.storage";
 import { Category } from "./category";
 
-export interface CategoriesStorage {
+export interface PostCategoryDto {
+  name: string;
+}
+export interface CategoriesStorage extends BaseStorage<Category> {
   getAll(): Promise<Category[]>
   create(category: PostCategoryDto): Promise<Category>
 }

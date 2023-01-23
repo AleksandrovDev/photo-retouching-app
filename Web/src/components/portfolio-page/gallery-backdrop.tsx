@@ -1,6 +1,6 @@
 import { Backdrop, BackdropProps, Box } from "@mui/material";
 import React from "react";
-import { Photo } from "./portfolio-page";
+import { Photo } from "../../business/photos/photo";
 import BottomGallerySlider from "./bottom-gallery-slider";
 import { ImageComparisonSlider } from "./image-comparison-slider";
 

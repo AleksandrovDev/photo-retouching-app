@@ -1,6 +1,7 @@
 import { Button, Typography } from '@mui/material';
 import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
+import { EntityTypesAutocomplete } from '../autocomplete/entity-types-autocomplete/entity-types.autocomplete';
 import { AdminUiStoresContext } from '../ui-stores/admin.ui-store';
 
 interface AdminHeaderProps {
@@ -11,10 +12,12 @@ interface AdminHeaderProps {
 }
 
 export const AdminHeader = (props: AdminHeaderProps) => {
+	
 	const store = React.useContext(AdminUiStoresContext);
 
 	return (
 		<>
+		<EntityTypesAutocomplete onChangeHandler={(event, value) => store.entityTypesUiStore.setSelectedEntityType(value)}/>
 		<Button variant='outlined' color='secondary' onClick={() => store.createCategory('HI')}>Create category</Button>
 			{props.actions.map((action) => (
 				<Button

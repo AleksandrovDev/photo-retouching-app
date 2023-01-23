@@ -1,0 +1,43 @@
+import { makeAutoObservable } from "mobx";
+import { DataStoreState } from ".";
+import { BaseApiStorage } from "../../api/base-api/base-api-storage";
+import { Photo } from "../../business/photos/photo";
+
+export class PhotosDataStore {
+  protected state: DataStoreState = DataStoreState.LOADING;
+	protected data: Photo[] = [];
+
+  constructor(private readonly photosStorage: BaseApiStorage<Photo>){
+    makeAutoObservable(this);
+    this.init();
+  }
+
+  init() {
+    this.loadPhotos();
+  }
+
+  private async loadPhotos(): Promise<void> {
+    try {
+			this.data = await this.photosStorage.getAll();
+			console.log('categories loaded in dadastore')
+			this.state = DataStoreState.LOADED;
+		} catch (error) {
+			console.error('Unexpected error occured while loading categories', error);
+			this.state = DataStoreState.ERROR;
+
+			throw error;
+		}
+	}
+
+  public async createPhoto(createCategoryDto) {
+		return this.photosStorage.create(createCategoryDto);
+	}
+
+  get loadedData() {
+		return this.data;
+	}
+
+  get isReady(): boolean {
+		return this.state === DataStoreState.LOADED;
+	}
+}

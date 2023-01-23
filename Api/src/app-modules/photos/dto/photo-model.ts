@@ -1,6 +1,6 @@
 import { Photo } from "../entities/photo.entity";
 
-export class PhotoModel extends Photo{
+export class PhotoModel extends Photo {
   constructor(photo: Photo) {
     super();
     this.id = photo.id;

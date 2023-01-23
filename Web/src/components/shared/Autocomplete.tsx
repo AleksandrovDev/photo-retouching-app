@@ -1,8 +1,16 @@
 import { Autocomplete as AutocompleteMui, Skeleton, TextField } from '@mui/material';
 import React from 'react';
 
-function Autocomplete(props) {
-	const { onChangeHandler, options, loading } = props;
+export interface AutocompleteProps {
+	onChangeHandler: (e, value) => void;
+	options: any[];
+	loading: boolean;
+	label: string;
+	selectedValue: any;
+}
+
+function Autocomplete(props: AutocompleteProps) {
+	const { onChangeHandler, options, loading, label } = props;
 	console.log('Autocomplete rendering');
 
 	return loading ? (
@@ -23,13 +31,14 @@ function Autocomplete(props) {
 			isOptionEqualToValue={(option, value) => option?.id === value?.id}
 			// defaultValue={options[0]}
 			disableClearable
+			value={props.selectedValue}
 			renderInput={(params) => (
 				<TextField
 					onSelect={(e) => e.stopPropagation()}
 					onClick={(e) => e.stopPropagation()}
 					variant='outlined'
 					{...params}
-					label={'Categories'}
+					label={label}
 					color={'secondary'}
 					sx={{
 						'& .MuiInputBase-input': {

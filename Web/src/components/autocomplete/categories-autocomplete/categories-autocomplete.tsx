@@ -1,10 +1,14 @@
 import React from 'react';
 import Autocomplete from '../../shared/Autocomplete';
+import { AdminUiStores, AdminUiStoresContext } from '../../ui-stores/admin.ui-store';
 
 export const CategoryAutocomplete = (props) => {
 	console.log('categoryAutocomplete rendering');
 	const [loading, setLoading] = React.useState(true);
 	const [categories, setCategories] = React.useState([]);
+
+	// const { categoriesUiStore } = React.useContext(AdminUiStoresContext);
+	// console.log(categoriesUiStore, 'asdasd')
 
 	React.useEffect(() => {
 		const fetchCategories = async () => {
@@ -21,6 +25,8 @@ export const CategoryAutocomplete = (props) => {
 			options={categories}
 			onChangeHandler={props.onChangeHandler}
       loading={loading}
+			label={'Categories'}
+			selectedValue={categories[0]}
 		/>
 };
 

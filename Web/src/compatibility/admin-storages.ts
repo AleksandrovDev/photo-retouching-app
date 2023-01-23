@@ -1,5 +1,10 @@
-import { CategoriesStorage } from "../business/categories/categories.storage";
+import { BaseApiStorage } from "../api/base-api/base-api-storage";
+import { Category } from "../business/categories/category";
+import { EntityType } from "../business/entity-types/entity-type";
+import { Photo } from "../business/photos/photo";
 
 export interface AdminStorages {
-  categoriesStorage: CategoriesStorage
+  categoriesStorage: BaseApiStorage<Category>;
+  entityTypesStorage: BaseApiStorage<EntityType>;
+  photosStorage: BaseApiStorage<Photo>
 }

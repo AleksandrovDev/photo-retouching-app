@@ -7,86 +7,46 @@ import { AdminUiStoresContext } from '../ui-stores/admin.ui-store';
 import { CreateBackdrop } from './create-backdrop';
 import { SidebarMenu } from './sidebar-menu';
 import { DataGrid } from './data-grid';
+import { observer } from 'mobx-react';
+import { mapper } from '../../helpers/mappers/photoMappers';
 
-export const AdminPage = (props) => {
+export const AdminPage = observer(() => {
 	console.log('Rendering admin page');
-	const [loading, setLoading] = React.useState(true);
+	const uiStorages = React.useContext(AdminUiStoresContext);
+	const currentEntityTypeId = uiStorages.entityTypesUiStore.selectedEntityType?.id;
+
 	const [backdrop, setCreateBackdrop] = React.useState(false);
-	const [photos, setPhotos] = React.useState([]);
 
-	React.useEffect(() => {
-		const fetchData = async () => {
-			const res = await fetch('http://localhost:9000/photos');
-			const data = await res.json();
-			setPhotos(data);
-			setLoading(false);
-		};
+	const photoRows = currentEntityTypeId === 'photo' ? uiStorages.photosUiStore.photos.map((photo) => {
+		const currentMapper = mapper[currentEntityTypeId];
+		return currentMapper(photo)
+	}) : uiStorages.categoriesUiStore.categories.map((photo) => {
+		const currentMapper = mapper[currentEntityTypeId];
+		return currentMapper(photo)
+	})
 
-		fetchData().catch(console.error);
-	}, [loading]);
-	// TODO: add autocomplete to choose current entity
+	const columns = currentEntityTypeId === 'photo' ? uiStorages.photosUiStore.columns : uiStorages.categoriesUiStore.columns;
 
-	const photoRows = photos.map((photo) => ({
-		id: photo.id,
-		name: photo.name,
-		category: photo.category?.name,
-		description: photo.description,
-		linkBefore: photo.linkBefore,
-		linkAfter: photo.linkAfter,
-	}));
+	const columnsWithRenderFunctions = columns.map((column) => {
+		if (column.field.includes('link')) {
+			return {
+				...column,
+				renderCell: (params) => {
+								return (
+									<img
+										width={50}
+										height={50}
+										src={params.value}
+										alt={'After'}
+									/>
+								);
+							},
+			}
+		}
 
-	const columns = [
-		{
-			field: 'id',
-			headerName: 'ID',
-			width: 100,
-		},
-		{
-			field: 'name',
-			headerName: 'Name',
-			width: 150,
-		},
-		{
-			field: 'description',
-			headerName: 'Description',
-			width: 300,
-		},
-		{
-			field: 'category',
-			headerName: 'Category',
-			width: 150,
-		},
-		{
-			field: 'linkBefore',
-			headerName: 'Photo before',
-			width: 150,
-			renderCell: (params) => {
-				return (
-					<img
-						width={50}
-						height={50}
-						src={params.value}
-						alt={'Before'}
-					/>
-				);
-			},
-		},
-		{
-			field: 'linkAfter',
-			headerName: 'Photo after',
-			width: 150,
-			renderCell: (params) => {
-				return (
-					<img
-						width={50}
-						height={50}
-						src={params.value}
-						alt={'After'}
-					/>
-				);
-			},
-		},
-	];
+		return column;
+	})
+
 
 	const actions = [
 		{
@@ -103,35 +63,35 @@ export const AdminPage = (props) => {
 		},
 	];
 
-	const store = React.useContext(AdminUiStoresContext);
+	
 
 	return (
 		<>
 			<AdminHeader actions={actions} />
 			<Box display={'flex'}>
-				<SidebarMenu
+				{/* <SidebarMenu
 					options={[
 						{
 							name: 'Photos',
 							icon: <InsertPhotoIcon />,
-							action: () => store.setCurrentEntity('Photos'),
+							action: (e, v) => uiStorages.entityTypesUiStore.setSelectedEntityType(v),
 						},
 						{
 							name: 'Categories',
 							icon: <CategoryIcon />,
-							action: () => store.setCurrentEntity('Categories'),
+							action: (e, v) => uiStorages.entityTypesUiStore.setSelectedEntityType(v),
 						},
 					]}
-				/>
+				/> */}
 				{backdrop ? (
 					<CreateBackdrop
 						open={backdrop}
 						onClickHandler={() => setCreateBackdrop(false)}
-						initiateLoading={() => setLoading(true)}
+						uiStore={uiStorages.photosUiStore}
 					/>
 				) : null}
 
-				{loading ? (
+				{!uiStorages.photosUiStore.isReady ? (
 					<Skeleton
 						variant='rounded'
 						width={'100%'}
@@ -140,10 +100,10 @@ export const AdminPage = (props) => {
 				) : (
 					<DataGrid
 						rows={photoRows}
-						columns={columns}
+						columns={columnsWithRenderFunctions}
 					/>
 				)}
 			</Box>
 		</>
 	);
-};
+});
