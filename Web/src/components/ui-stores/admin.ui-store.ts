@@ -4,6 +4,8 @@ import { EntityTypesUiStore } from './entity-types.ui-store';
 import { PhotosUiStore } from './photos.ui-store';
 
 export class AdminUiStores {
+	public selectedRows: string[] = [];
+
 	constructor(
 		public readonly categoriesUiStore: CategoriesUiStore,
 		public readonly photosUiStore: PhotosUiStore,
@@ -31,6 +33,17 @@ export class AdminUiStores {
 
 	public get columns() {
 		return {}
+	}
+
+	setSelectedRows(ids) {
+		this.selectedRows = ids;
+	}
+
+	async deleteSelectedRows() {
+		await Promise.all(this.selectedRows.map(async (row) => {
+			await this.photosUiStore.deletePhoto(row)
+		}))
+		await this.photosUiStore.fetchPhotos();
 	}
 }
 

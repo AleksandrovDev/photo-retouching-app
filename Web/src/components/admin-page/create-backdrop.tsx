@@ -2,8 +2,11 @@ import { Backdrop, Box, Button, TextField, Typography } from '@mui/material';
 import React from 'react';
 import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
 import { ModalWindow } from '../shared/ModalWindow';
+import { AdminUiStoresContext } from '../ui-stores/admin.ui-store';
 
 export function CreateBackdrop(props) {
+	const uiStorages = React.useContext(AdminUiStoresContext);
+
 	const [photoName, setPhotoName] = React.useState('');
 	const [photoDescription, setPhotoDescription] = React.useState('');
 	const [photoBefore, setPhotoBefore] = React.useState(undefined);
@@ -12,6 +15,7 @@ export function CreateBackdrop(props) {
 
 	async function sendCreateRequest() {
 		const data = new FormData();
+		console.log(uiStorages.selectedRows, 'selected')
 		data.append('photoBefore', photoBefore, `${photoName}_before.jpg`);
 		data.append('photoAfter', photoAfter, `${photoName}_after.jpg`);
 

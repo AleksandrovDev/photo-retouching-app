@@ -69,7 +69,7 @@ export class PhotosService {
     try {
       const photo = await this.photoRepository.findOneOrFail({
         where: {
-          id: id,
+          id,
         },
       });
       return new PhotoModel(photo);
@@ -82,7 +82,15 @@ export class PhotosService {
     return `This action updates a #${id} photo`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} photo`;
+  async remove(id: string) {
+    const entity = await this.photoRepository.findOne({
+      where: {
+        id,
+      }
+    });
+    if (entity) {
+      return this.photoRepository.remove(entity);
+    }
+    return 'No such photo'
   }
 }

@@ -22,14 +22,18 @@ export class PhotosUiStore {
 
     return newCategory;
   }
+
+  public async deletePhoto(id: string) {
+    await this.photosDataStore.delete(id);
+  }
   
   public init() {
     this.selectedPhotoInternal = this.photosDataStore.loadedData[0];
     this.state = UiStoreState.LOADED;
   }
 
-  public fetchPhotos() {
-    this.photosDataStore.init();
+  public async fetchPhotos() {
+    await this.photosDataStore.init();
   }
 
   public get isReady() {

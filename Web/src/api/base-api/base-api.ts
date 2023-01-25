@@ -14,7 +14,7 @@ export class BaseApi<T> {
   }
 
 	async delete(id: string) {
-		const res = await axios.delete(`http://localhost:9000/${this.path}?${id}`);
+		const res = await axios.delete(`http://localhost:9000/${this.path}/${id}`);
 		return res.data;
 	}
 }

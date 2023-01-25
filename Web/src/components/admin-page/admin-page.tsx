@@ -59,7 +59,7 @@ export const AdminPage = observer(() => {
 		},
 		{
 			name: 'delete',
-			handleAction: () => {},
+			handleAction: () => uiStorages.deleteSelectedRows(),
 		},
 	];
 

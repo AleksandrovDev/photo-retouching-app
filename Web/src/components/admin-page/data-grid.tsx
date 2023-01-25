@@ -2,6 +2,7 @@ import { Box } from '@mui/material';
 import React from 'react';
 import { DataGrid as DataGridMui } from '@mui/x-data-grid';
 import { observer } from 'mobx-react';
+import { AdminUiStoresContext } from '../ui-stores/admin.ui-store';
 
 interface DataGridProps {
 	rows: any;
@@ -9,6 +10,7 @@ interface DataGridProps {
 }
 
 export const DataGrid = observer((props: DataGridProps) => {
+	const uiStorages = React.useContext(AdminUiStoresContext);
 	return (
 		<Box sx={{ height: 400, width: '100%' }}>
 			<DataGridMui
@@ -17,6 +19,7 @@ export const DataGrid = observer((props: DataGridProps) => {
 				disableSelectionOnClick
 				columns={props.columns}
 				rows={props.rows}
+				onSelectionModelChange={(selectionModel, details) => uiStorages.setSelectedRows(selectionModel)}
 			/>
 		</Box>
 	);

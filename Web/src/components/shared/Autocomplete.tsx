@@ -6,7 +6,7 @@ export interface AutocompleteProps {
 	options: any[];
 	loading: boolean;
 	label: string;
-	selectedValue: any;
+	selectedValue?: any;
 }
 
 function Autocomplete(props: AutocompleteProps) {

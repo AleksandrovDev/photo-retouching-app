@@ -38,6 +38,6 @@ export class PhotosController {
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.photosService.remove(+id);
+    return this.photosService.remove(id);
   }
 }

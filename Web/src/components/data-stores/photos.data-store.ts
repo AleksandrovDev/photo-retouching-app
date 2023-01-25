@@ -12,7 +12,7 @@ export class PhotosDataStore {
     this.init();
   }
 
-  init() {
+  async init() {
     this.loadPhotos();
   }
 
@@ -27,6 +27,10 @@ export class PhotosDataStore {
 
 			throw error;
 		}
+	}
+
+	public async delete(id: string) {
+		return this.photosStorage.delete(id);
 	}
 
   public async createPhoto(createCategoryDto) {
