@@ -8,6 +8,7 @@ import { ConfigModule } from '@nestjs/config';
 import { EntityTypesModule } from './app-modules/entity-types/entity-types.module';
 import { configuration } from './configs/configuration';
 import { typeOrmAsyncConfig } from './configs/typeorm.config';
+import { ColumnsModule } from './app-modules/columns/columns.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { typeOrmAsyncConfig } from './configs/typeorm.config';
     CategoriesModule,
     PhotosModule,
     EntityTypesModule,
+    ColumnsModule,
   ],
   controllers: [],
   providers: [],

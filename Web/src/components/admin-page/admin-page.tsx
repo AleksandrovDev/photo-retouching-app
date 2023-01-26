@@ -5,7 +5,6 @@ import CategoryIcon from '@mui/icons-material/Category';
 import InsertPhotoIcon from '@mui/icons-material/InsertPhoto';
 import { AdminUiStoresContext } from '../ui-stores/admin.ui-store';
 import { CreateBackdrop } from './create-backdrop';
-import { SidebarMenu } from './sidebar-menu';
 import { DataGrid } from './data-grid';
 import { observer } from 'mobx-react';
 import { mapper } from '../../helpers/mappers/photoMappers';
@@ -17,15 +16,24 @@ export const AdminPage = observer(() => {
 
 	const [backdrop, setCreateBackdrop] = React.useState(false);
 
-	const photoRows = currentEntityTypeId === 'photo' ? uiStorages.photosUiStore.photos.map((photo) => {
-		const currentMapper = mapper[currentEntityTypeId];
-		return currentMapper(photo)
-	}) : uiStorages.categoriesUiStore.categories.map((photo) => {
-		const currentMapper = mapper[currentEntityTypeId];
-		return currentMapper(photo)
-	})
+	// const photoRows = currentEntityTypeId === 'photo' ? 
+	// // uiStorages.columns
+	// uiStorages.photosUiStore.photos.map((photo) => {
+	// 	const currentMapper = mapper[currentEntityTypeId];
+	// 	return currentMapper(photo)
+	// }) 
+	// : uiStorages.categoriesUiStore.categories.map((photo) => {
+	// 	const currentMapper = mapper[currentEntityTypeId];
+	// 	return currentMapper(photo)
+	// })
 
-	const columns = currentEntityTypeId === 'photo' ? uiStorages.photosUiStore.columns : uiStorages.categoriesUiStore.columns;
+	const rows = uiStorages.rows.map((row) => {
+		const currentMapper = mapper[currentEntityTypeId];
+		return currentMapper(row)
+	});
+	console.log(rows, 'rows')
+	
+	const columns = uiStorages.columns;
 
 	const columnsWithRenderFunctions = columns.map((column) => {
 		if (column.field.includes('link')) {
@@ -46,7 +54,6 @@ export const AdminPage = observer(() => {
 
 		return column;
 	})
-
 
 	const actions = [
 		{
@@ -99,7 +106,7 @@ export const AdminPage = observer(() => {
 					/>
 				) : (
 					<DataGrid
-						rows={photoRows}
+						rows={rows}
 						columns={columnsWithRenderFunctions}
 					/>
 				)}

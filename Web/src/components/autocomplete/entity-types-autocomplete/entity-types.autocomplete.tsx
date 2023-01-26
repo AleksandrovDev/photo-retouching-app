@@ -2,11 +2,11 @@ import React from 'react';
 import Autocomplete from '../../shared/Autocomplete';
 import { AdminUiStoresContext } from '../../ui-stores/admin.ui-store';
 
-// export interface EntityTypesAutocompleteProps {
-//   onChangeHandler: (event, value) => void;
-// }
+export interface EntityTypesAutocompleteProps {
+  onChangeHandler: (event, value) => void;
+}
 
-export const EntityTypesAutocomplete = (props) => {
+export const EntityTypesAutocomplete = (props: EntityTypesAutocompleteProps) => {
   console.log('Entity types autocomplete renedering');
 
   const store = React.useContext(AdminUiStoresContext);
@@ -15,7 +15,8 @@ export const EntityTypesAutocomplete = (props) => {
 
   return <Autocomplete
     options={options}
-    onChangeHandler={(_, value) => store.entityTypesUiStore.setSelectedEntityType(value)}
+    // onChangeHandler={(_, value) => store.entityTypesUiStore.setSelectedEntityType(value)}
+    onChangeHandler={props.onChangeHandler}
     loading={!store.entityTypesUiStore.isReady}
     label={'Entity Types'}
     selectedValue={store.entityTypesUiStore.selectedEntityType}

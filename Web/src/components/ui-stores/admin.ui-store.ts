@@ -1,7 +1,11 @@
+import { makeAutoObservable, when } from 'mobx';
 import React from 'react';
+import { EntityType } from '../../business/entity-types/entity-type';
 import { CategoriesUiStore } from './categories.ui-store';
+import { ColumnsUiStore } from './columns.ui-store';
 import { EntityTypesUiStore } from './entity-types.ui-store';
 import { PhotosUiStore } from './photos.ui-store';
+import { RowsUiStore } from './rows.ui-store';
 
 export class AdminUiStores {
 	public selectedRows: string[] = [];
@@ -10,6 +14,8 @@ export class AdminUiStores {
 		public readonly categoriesUiStore: CategoriesUiStore,
 		public readonly photosUiStore: PhotosUiStore,
 		public readonly entityTypesUiStore: EntityTypesUiStore,
+		public readonly columnsUiStore: ColumnsUiStore,
+		public readonly rowsUiStore: RowsUiStore,
 		) {
 		this.init();
 	}
@@ -17,22 +23,20 @@ export class AdminUiStores {
 	public init() {
 		this.categoriesUiStore.init();
 		this.entityTypesUiStore.init();
+		this.loadColumns();
+		this.loadRows();
 	}
 
 	public async createCategory(categoryName: string) {
 		return this.categoriesUiStore.createCategory({ name: categoryName });
 	}
 
-	// public setCurrentEntity(enityType: string) {
-	// 	return '1';
-	// }
-
 	public get rows() {
-		return {}
+		return this.rowsUiStore.rows;
 	}
 
 	public get columns() {
-		return {}
+		return this.columnsUiStore.columns;
 	}
 
 	setSelectedRows(ids) {
@@ -44,6 +48,32 @@ export class AdminUiStores {
 			await this.photosUiStore.deletePhoto(row)
 		}))
 		await this.photosUiStore.fetchPhotos();
+	}
+
+	protected async loadColumns() {
+		when(
+			() => this.entityTypesUiStore.isReady,
+			() => {
+				const entityType = this.entityTypesUiStore.selectedEntityType;
+				this.columnsUiStore.loadData(entityType.id);
+			}
+		)
+	}
+
+	protected async loadRows() {
+		when(
+			() => this.entityTypesUiStore.isReady,
+			() => {
+				const entityType = this.entityTypesUiStore.selectedEntityType;
+				this.rowsUiStore.loadData(entityType.id);
+			}
+		)
+	}
+
+	onEntityTypeChange(value: EntityType) {
+		this.entityTypesUiStore.setSelectedEntityType(value);
+		this.loadColumns();
+		this.loadRows();
 	}
 }
 

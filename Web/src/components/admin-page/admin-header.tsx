@@ -17,7 +17,7 @@ export const AdminHeader = (props: AdminHeaderProps) => {
 
 	return (
 		<>
-		<EntityTypesAutocomplete onChangeHandler={(event, value) => store.entityTypesUiStore.setSelectedEntityType(value)}/>
+		<EntityTypesAutocomplete onChangeHandler={(_, value) => store.onEntityTypeChange(value)}/>
 		<Button variant='outlined' color='secondary' onClick={() => store.createCategory('HI')}>Create category</Button>
 			{props.actions.map((action) => (
 				<Button

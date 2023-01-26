@@ -41,7 +41,7 @@ export class EntityTypesUiStore {
   }
 
   public setSelectedEntityType(value: EntityType) {
-    const selectedEntityType = toJS(value);
-    this.selectedEntityTypeInternal = selectedEntityType;
+    // const selectedEntityType = toJS(value);
+    this.selectedEntityTypeInternal = value;
   }
 }
