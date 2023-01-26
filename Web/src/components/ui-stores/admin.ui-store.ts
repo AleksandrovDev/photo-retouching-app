@@ -44,10 +44,15 @@ export class AdminUiStores {
 	}
 
 	async deleteSelectedRows() {
+		const currentEntityType = this.entityTypesUiStore.selectedEntityType;
+		const uiStore = currentEntityType.id === 'photo' ? this.photosUiStore : this.categoriesUiStore;
+
+
 		await Promise.all(this.selectedRows.map(async (row) => {
-			await this.photosUiStore.deletePhoto(row)
+			await uiStore.delete(row)
 		}))
-		await this.photosUiStore.fetchPhotos();
+
+		this.loadRows();
 	}
 
 	protected async loadColumns() {
@@ -70,9 +75,24 @@ export class AdminUiStores {
 		)
 	}
 
-	onEntityTypeChange(value: EntityType) {
+	async onEntityTypeChange(value: EntityType) {
 		this.entityTypesUiStore.setSelectedEntityType(value);
 		this.loadColumns();
+		await this.loadRows();
+	}
+
+	async create(data) {
+		const currentEntityType = this.entityTypesUiStore.selectedEntityType;
+
+		switch (currentEntityType.id) {
+			case 'photo':
+				await this.photosUiStore.createPhoto(data);
+				break;
+			case 'category':
+				await this.categoriesUiStore.createCategory(data);
+				break;
+		}
+
 		this.loadRows();
 	}
 }

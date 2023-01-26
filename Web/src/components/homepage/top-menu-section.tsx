@@ -3,9 +3,9 @@ import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import Container from '@mui/material/Container';
 import HorizontalMenu from './horizontal-menu';
-import Logo from '../shared/Logo';
+import Logo from '../shared/logo';
 import { pages } from '../../constants';
-import CollapsedMenu from '../shared/CollapsedMenu';
+import CollapsedMenu from '../shared/collapsed-menu';
 
 export function TopMenuSection() {
 	return (

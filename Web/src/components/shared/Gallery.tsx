@@ -1,7 +1,7 @@
 import { ImageList, useMediaQuery } from '@mui/material';
 import React from 'react';
 import { Photo } from '../../business/photos/photo';
-import { GalleryImage } from './GalleryImage';
+import { GalleryImage } from './gallery-image';
 
 function Gallery({ pictures, backdropHandler }) {
 	console.log('Gallery rendering');

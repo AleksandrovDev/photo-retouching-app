@@ -64,6 +64,15 @@ export class CategoriesUiStore {
 		}
 		return [];
 	}
+
+	public delete(id) {
+		this.categoriesDataStore.delete(id);
+	}
+
+	public fetch() {
+		this.categoriesDataStore.init();
+	}
+
 	// Connect state with data store
 	// Define base ui store?
 	// Check if decorators are extented with class extension?

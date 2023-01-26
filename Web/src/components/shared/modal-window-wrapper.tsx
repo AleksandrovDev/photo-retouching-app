@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import React from 'react';
 
-export const ModalWindow = (props) => {
+export const ModalWindowWrapper = (props) => {
   return <Box
   bgcolor={'white'}
   margin={10}

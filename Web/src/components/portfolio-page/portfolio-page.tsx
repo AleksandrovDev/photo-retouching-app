@@ -1,12 +1,12 @@
 import React from 'react';
 import { Box, Stack } from '@mui/material';
 import HorizontalMenu from '../homepage/horizontal-menu';
-import Gallery from '../shared/Gallery';
-import Logo from '../shared/Logo';
+import Gallery from '../shared/gallery';
+import Logo from '../shared/logo';
 
 import { pages } from '../../constants';
 import GalleryBackdrop from './gallery-backdrop';
-import CollapsedMenu from '../shared/CollapsedMenu';
+import CollapsedMenu from '../shared/collapsed-menu';
 import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
 import { Photo } from '../../business/photos/photo';
 

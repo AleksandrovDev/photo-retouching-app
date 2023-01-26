@@ -6,22 +6,30 @@ import { AdminUiStoresContext } from '../ui-stores/admin.ui-store';
 
 interface AdminHeaderProps {
 	actions: {
-    name: string,
-    handleAction: () => void,
-  }[]
+		name: string;
+		handleAction: () => void;
+	}[];
 }
 
 export const AdminHeader = (props: AdminHeaderProps) => {
-	
 	const store = React.useContext(AdminUiStoresContext);
 
 	return (
 		<>
-		<EntityTypesAutocomplete onChangeHandler={(_, value) => store.onEntityTypeChange(value)}/>
-		<Button variant='outlined' color='secondary' onClick={() => store.createCategory('HI')}>Create category</Button>
+			<EntityTypesAutocomplete
+				onChangeHandler={(_, value) => store.onEntityTypeChange(value)}
+			/>
+
+			{/* <Button
+				variant='outlined'
+				color='secondary'
+				onClick={() => store.createCategory('HI')}
+			>
+				Create category
+			</Button> */}
 			{props.actions.map((action) => (
 				<Button
-				key={action.name}
+					key={action.name}
 					variant='outlined'
 					color='secondary'
 					onClick={() => action.handleAction()}

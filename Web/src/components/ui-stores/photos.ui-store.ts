@@ -18,12 +18,12 @@ export class PhotosUiStore {
 
   public async createPhoto(createCategoryDto) {
     const newCategory = await this.photosDataStore.createPhoto(createCategoryDto);
-    this.fetchPhotos();
+    this.fetch();
 
     return newCategory;
   }
 
-  public async deletePhoto(id: string) {
+  public async delete(id: string) {
     await this.photosDataStore.delete(id);
   }
   
@@ -32,7 +32,7 @@ export class PhotosUiStore {
     this.state = UiStoreState.LOADED;
   }
 
-  public async fetchPhotos() {
+  public async fetch() {
     await this.photosDataStore.init();
   }
 

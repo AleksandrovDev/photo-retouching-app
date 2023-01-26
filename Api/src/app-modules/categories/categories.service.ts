@@ -31,7 +31,7 @@ export class CategoriesService {
       );
     }
 
-    const newCategory = this.categoryRepository.create({...createCategoryDto, id: 'asdas'}); // TODO: handle with id or without id creation
+    const newCategory = this.categoryRepository.create({...createCategoryDto, id: createCategoryDto.name}); // TODO: handle with id or without id creation
     const savedCategory = await this.categoryRepository.save(newCategory);
 
     return new CategoryResponseDto(savedCategory);
@@ -69,10 +69,14 @@ export class CategoriesService {
   }
 
   async remove(id: string): Promise<CategoryResponseDto> {
-    const category = (await this.findOne(id)) as Category;
+    const category = await this.categoryRepository.find({
+      where: {
+        id,
+      }
+    });
 
     await this.categoryRepository.softRemove(category);
 
-    return new CategoryResponseDto(category);
+    return new CategoryResponseDto(category[0]);
   }
 }

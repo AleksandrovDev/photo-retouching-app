@@ -13,6 +13,7 @@ function categoryRowsMapper(category) {
 	return {
 		id: category.id,
 		name: category.name,
+		key: category.id + category.name,
 	};
 }
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Footer } from '../shared/Footer';
+import { Footer } from '../shared/footer';
 import { AboutMeSection, MainImageSection, PortfolioSection, TopMenuSection } from '.';
 import { Stack } from '@mui/material';
 

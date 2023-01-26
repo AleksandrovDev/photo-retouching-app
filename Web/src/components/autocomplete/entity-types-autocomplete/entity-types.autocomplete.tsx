@@ -1,5 +1,5 @@
 import React from 'react';
-import Autocomplete from '../../shared/Autocomplete';
+import Autocomplete from '../../shared/autocomplete';
 import { AdminUiStoresContext } from '../../ui-stores/admin.ui-store';
 
 export interface EntityTypesAutocompleteProps {

@@ -14,6 +14,7 @@ export class RowsDataStore {
   }
 
   async loadData(entityTypeId: string) {
+    this.state = DataStoreState.LOADING;
     this.rowsInternal = await this.rowsApi.get(entityTypeId);
     this.state = DataStoreState.LOADED;
   }

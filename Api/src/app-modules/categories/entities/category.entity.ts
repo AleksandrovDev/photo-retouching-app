@@ -13,7 +13,7 @@ export class Category {
   name: string;
 
   @DeleteDateColumn()
-  deletedDate: Date
+  deletedDate?: Date
 
   @OneToMany(() => Photo, photo => photo.category, {
     onDelete: 'SET NULL',

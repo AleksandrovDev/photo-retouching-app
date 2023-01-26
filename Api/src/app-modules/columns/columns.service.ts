@@ -1,41 +1,31 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { Category } from '../categories/entities/category.entity';
-import { Photo } from '../photos/entities/photo.entity';
+import { CategoriesService } from '../categories/categories.service';
+import { PhotosService } from '../photos/photos.service';
 
 @Injectable()
 export class ColumnsService {
   constructor(
-    @InjectRepository(Category)
-    private readonly categoryRepository: Repository<Category>,
-    @InjectRepository(Photo)
-    private readonly photosRepository: Repository<Photo>,
+    private readonly photosService: PhotosService,
+    private readonly categoriesService: CategoriesService,
   ) {}
 
   async findAll(id: string) {
-    const repository = this.getRepositoryByEntityTypeId(id);
-    const entities = await repository.find();
+    const service = this.getServiceByEntityTypeId(id);
+    const entities = await service.findAll();
     if (entities.length) {
-      return this.removeIdentityColumn(Object.keys(entities[0]));
+      return Object.keys(entities[0]);
     }
-
     return [];
   }
 
-  private getRepositoryByEntityTypeId(entityTypeId: string) {
+  private getServiceByEntityTypeId(entityTypeId: string) {
     switch (entityTypeId) {
       case 'photo':
-        return this.photosRepository;
+        return this.photosService;
       case 'category':
-        return this.categoryRepository;
+        return this.categoriesService;
       default:
         throw new BadRequestException(`Entity type with id ${entityTypeId} doesn't exist`)
     }
-  }
-
-  private removeIdentityColumn(columns: string[]) {
-    columns.splice(columns.indexOf('identity'), 1);
-    return columns;
   }
 }

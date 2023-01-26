@@ -32,6 +32,10 @@ export class CategoriesDataStore {
 		return this.categoriesStorage.create(createCategoryDto);
 	}
 
+	public delete(id) {
+		this.categoriesStorage.delete(id);
+	}
+
 	get isReady(): boolean {
 		return this.state === DataStoreState.LOADED;
 	}
