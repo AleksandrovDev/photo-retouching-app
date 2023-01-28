@@ -24,19 +24,21 @@ export class PhotosService {
     photoBefore: any,
     photoAfter: any,
   ) {
+    const photoId = createPhotoDto.name;
+
     try {
-      await fs.mkdir(`client/${createPhotoDto.name}`, { recursive: true });
+      await fs.mkdir(`client/${photoId}`, { recursive: true });
     } catch (err) {
       return err;
     }
 
-    const pathBefore = `client/${createPhotoDto.name}/${photoBefore.originalname}`;
-    const pathAfter = `client/${createPhotoDto.name}/${photoAfter.originalname}`;
+    const pathBefore = `client/${photoId}/${photoBefore.originalname}`;
+    const pathAfter = `client/${photoId}/${photoAfter.originalname}`;
 
     await fs.writeFile(pathBefore, photoBefore.buffer, 'binary');
     await fs.writeFile(pathAfter, photoAfter.buffer, 'binary');
 
-    const prefix = 'http://localhost:9000/' + createPhotoDto.name + '/';
+    const prefix = 'http://localhost:9000/' + photoId + '/';
     const linkBefore = prefix + photoBefore.originalname;
     const linkAfter = prefix + photoAfter.originalname;
 
@@ -48,7 +50,7 @@ export class PhotosService {
 
     const newPhoto = this.photoRepository.create({
       ...createPhotoDto,
-      id: createPhotoDto.name,
+      id: photoId,
       category: category!,
       linkBefore,
       linkAfter,
@@ -78,19 +80,56 @@ export class PhotosService {
     }
   }
 
-  update(id: number, updatePhotoDto: UpdatePhotoDto) {
-    return `This action updates a #${id} photo`;
+  async update(
+    id: string,
+    updatePhotoDto: UpdatePhotoDto,
+    photoBefore?: any,
+    photoAfter?: any,
+  ) {
+
+    const category = await this.categoryRepository.findOne({
+      where: {
+        id: updatePhotoDto.categoryId!,
+      }
+    })
+
+    delete updatePhotoDto.categoryId;
+
+    return this.photoRepository.update(
+      {
+        id: id,
+      },
+      {
+        ...updatePhotoDto,
+        category: category!,
+        linkAfter: photoAfter
+          ? await this.getNewLink(photoAfter, id)
+          : undefined,
+        linkBefore: photoBefore
+          ? await this.getNewLink(photoBefore, id)
+          : undefined,
+      },
+    );
+  }
+
+  private async getNewLink(photo: any, id: string) {
+    const prefix = 'http://localhost:9000/' + id + '/';
+    const path = `client/${id}/${photo.originalname}`;
+    await fs.writeFile(path, photo.buffer, 'binary');
+    const newLink = prefix + photo.originalname;
+
+    return newLink;
   }
 
   async remove(id: string) {
     const entity = await this.photoRepository.findOne({
       where: {
         id,
-      }
+      },
     });
     if (entity) {
       return this.photoRepository.remove(entity);
     }
-    return 'No such photo'
+    return 'No such photo';
   }
 }

@@ -9,6 +9,7 @@ import GalleryBackdrop from './gallery-backdrop';
 import CollapsedMenu from '../shared/collapsed-menu';
 import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
 import { Photo } from '../../business/photos/photo';
+import { TopMenu } from '../shared/top-menu';
 
 export function PortfolioPage() {
 	console.log('Portfolio page rendering');
@@ -68,15 +69,7 @@ export function PortfolioPage() {
 				>
 					<Logo />
 				</Box>
-				<Box>
-					<CollapsedMenu />
-					<HorizontalMenu
-						pages={pages}
-						justifyContent={'flex-start'}
-						buttonColor={'secondary'}
-						currentPage={'Portfolio'}
-					/>
-				</Box>
+				<TopMenu currentPage={'Portfolio'} />
 			</Stack>
 			<GalleryBackdrop
 				open={backdrop}

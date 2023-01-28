@@ -33,6 +33,10 @@ export class CategoriesUiStore {
 		return newCategory;
 	}
 
+	public updateCategory(id, updateCategoryDto) {
+		return this.categoriesDataStore.updateCategory(id, updateCategoryDto);
+	}
+
 	public async init() {
 		this.selectedCategoryInternal = this.categoriesDataStore.loadedData[0];
 		this.state = UiStoreState.LOADED;
@@ -65,8 +69,8 @@ export class CategoriesUiStore {
 		return [];
 	}
 
-	public delete(id) {
-		this.categoriesDataStore.delete(id);
+	public async delete(id) {
+		await this.categoriesDataStore.delete(id);
 	}
 
 	public fetch() {

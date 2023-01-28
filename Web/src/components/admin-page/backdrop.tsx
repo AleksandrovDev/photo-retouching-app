@@ -1,16 +1,16 @@
-import { Backdrop } from '@mui/material';
+import { Backdrop as MuiBackDrop } from '@mui/material';
 import React from 'react';
 import { ModalWindowWrapper } from '../shared/modal-window-wrapper';
 import { AdminUiStoresContext } from '../ui-stores/admin.ui-store';
-import { CreateCategoryForm } from './create-category-form';
-import { CreatePhotoForm } from './create-photo-form';
+import { CreateCategoryForm } from './forms/create-category-form';
+import { CreatePhotoForm } from './forms/create-photo-form';
 
-export function CreateBackdrop(props) {
+export function Backdrop(props) {
 	const uiStorages = React.useContext(AdminUiStoresContext);
 	const currentEntityType = uiStorages.entityTypesUiStore.selectedEntityType;
 
 	return (
-		<Backdrop
+		<MuiBackDrop
 			open={props.open}
 			onClick={props.onClickHandler}
 			sx={{
@@ -19,8 +19,8 @@ export function CreateBackdrop(props) {
 			}}
 		>
 			<ModalWindowWrapper>
-				{currentEntityType.id === 'photo' ? <CreatePhotoForm /> : <CreateCategoryForm />}
+				{props.children}
 			</ModalWindowWrapper>
-		</Backdrop>
+		</MuiBackDrop>
 	);
 }

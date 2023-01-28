@@ -22,4 +22,8 @@ export class RowsDataStore {
   get rows() {
     return toJS(this.rowsInternal);
   }
+
+  get isReady() {
+    return this.state === DataStoreState.LOADED;
+  }
 }

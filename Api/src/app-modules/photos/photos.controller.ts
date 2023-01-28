@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UploadedFile, UseInterceptors, UploadedFiles } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UploadedFile, UseInterceptors, UploadedFiles, Req } from '@nestjs/common';
 import { PhotosService } from './photos.service';
 import { CreatePhotoDto } from './dto/create-photo.dto';
 import { UpdatePhotoDto } from './dto/update-photo.dto';
@@ -32,8 +32,21 @@ export class PhotosController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePhotoDto: UpdatePhotoDto) {
-    return this.photosService.update(+id, updatePhotoDto);
+  @UseInterceptors(FileFieldsInterceptor([
+    {
+      name: 'photoBefore',
+    },
+    {
+      name: 'photoAfter',
+    }
+  ]))
+
+  update(@Param('id') id: string, @Body() updatePhotoDto: UpdatePhotoDto, @UploadedFiles() files: any) {
+    if (files) {
+      return this.photosService.update(id, updatePhotoDto, files.photoBefore?.[0], files.photoAfter?.[0]);
+    }
+    return this.photosService.update(id, updatePhotoDto);
+    
   }
 
   @Delete(':id')

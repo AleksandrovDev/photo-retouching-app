@@ -20,13 +20,6 @@ export const AdminHeader = (props: AdminHeaderProps) => {
 				onChangeHandler={(_, value) => store.onEntityTypeChange(value)}
 			/>
 
-			{/* <Button
-				variant='outlined'
-				color='secondary'
-				onClick={() => store.createCategory('HI')}
-			>
-				Create category
-			</Button> */}
 			{props.actions.map((action) => (
 				<Button
 					key={action.name}

@@ -1,7 +1,6 @@
 import { Box, TextField, Button, Typography } from "@mui/material";
 import React from "react";
-import { CategoryAutocomplete } from "../autocomplete/categories-autocomplete";
-import { AdminUiStoresContext } from "../ui-stores/admin.ui-store";
+import { AdminUiStoresContext } from "../../ui-stores/admin.ui-store";
 
 export const CreateCategoryForm = () => {
   const uiStorages = React.useContext(AdminUiStoresContext);

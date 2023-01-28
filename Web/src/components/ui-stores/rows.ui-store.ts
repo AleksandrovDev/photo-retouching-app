@@ -1,21 +1,35 @@
+import { makeAutoObservable, toJS } from "mobx";
+import { UiStoreState } from ".";
 import { RowsDataStore } from "../data-stores/rows.data-store";
 
 export class RowsUiStore {
-  constructor(private readonly rowsDataStore: RowsDataStore) {}
+  public state: UiStoreState = UiStoreState.LOADING;
 
-  get rows() {
-    return this.rowsDataStore.rows;
+  constructor(private readonly rowsDataStore: RowsDataStore) {
+    makeAutoObservable(this);
   }
 
-  loadData(entityTypeId: string) {
+  get rows() {
+    return toJS(this.rowsDataStore.rows);
+  }
+  
+  get isReady() {
+    return this.state === UiStoreState.LOADED && this.rowsDataStore.isReady;
+  }
+
+  async loadData(entityTypeId: string) {
+    this.state = UiStoreState.LOADING;
     switch (entityTypeId) {
+      
       case 'photo':
-        return this.rowsDataStore.loadData('photos');
+        await this.rowsDataStore.loadData('photos');
+        break;
       case 'category':
-        return this.rowsDataStore.loadData('categories');
+        await this.rowsDataStore.loadData('categories');
+        break;
       default:
         throw new Error(`Unknown entityType id ${entityTypeId}`)
     }
-    
+    this.state = UiStoreState.LOADED;
   }
 }

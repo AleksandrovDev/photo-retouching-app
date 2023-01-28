@@ -6,7 +6,7 @@ export const ModalWindowWrapper = (props) => {
   bgcolor={'white'}
   margin={10}
   width={'50%'}
-  height={'50%'}
+  height={'auto'}
   >
     <Box display={'flex'} justifyContent={'center'}>{props.children}</Box>
     

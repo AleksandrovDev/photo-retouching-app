@@ -1,4 +1,4 @@
-import { makeAutoObservable, when } from 'mobx';
+import { makeAutoObservable, toJS, when } from 'mobx';
 import React from 'react';
 import { EntityType } from '../../business/entity-types/entity-type';
 import { CategoriesUiStore } from './categories.ui-store';
@@ -8,7 +8,8 @@ import { PhotosUiStore } from './photos.ui-store';
 import { RowsUiStore } from './rows.ui-store';
 
 export class AdminUiStores {
-	public selectedRows: string[] = [];
+	private selectedRowIdsInternal: string[] = [];
+	public selectedRows: any[] = [];
 
 	constructor(
 		public readonly categoriesUiStore: CategoriesUiStore,
@@ -17,6 +18,7 @@ export class AdminUiStores {
 		public readonly columnsUiStore: ColumnsUiStore,
 		public readonly rowsUiStore: RowsUiStore,
 		) {
+			makeAutoObservable(this);
 		this.init();
 	}
 
@@ -31,6 +33,10 @@ export class AdminUiStores {
 		return this.categoriesUiStore.createCategory({ name: categoryName });
 	}
 
+	public get selectedRowsIds() {
+		return toJS(this.selectedRowIdsInternal);
+	}
+
 	public get rows() {
 		return this.rowsUiStore.rows;
 	}
@@ -40,7 +46,21 @@ export class AdminUiStores {
 	}
 
 	setSelectedRows(ids) {
-		this.selectedRows = ids;
+		const rows = this.rowsUiStore.rows.filter((row) => ids.includes(row.id));
+		this.selectedRows = rows;
+		this.selectedRowIdsInternal = ids;
+	}
+
+	updateSelectedRows() {
+		console.log('updating selected rows')
+		when(
+			() => this.rowsUiStore.isReady,
+			() => {
+				this.selectedRows = this.rowsUiStore.rows.filter((row) => this.selectedRowIdsInternal.includes(row.id));
+				this.selectedRowIdsInternal = this.selectedRows.map((row) => row.id);
+			
+			},
+		)
 	}
 
 	async deleteSelectedRows() {
@@ -48,11 +68,11 @@ export class AdminUiStores {
 		const uiStore = currentEntityType.id === 'photo' ? this.photosUiStore : this.categoriesUiStore;
 
 
-		await Promise.all(this.selectedRows.map(async (row) => {
+		await Promise.all(this.selectedRowIdsInternal.map(async (row) => {
 			await uiStore.delete(row)
 		}))
 
-		this.loadRows();
+		await this.loadRows();
 	}
 
 	protected async loadColumns() {
@@ -77,7 +97,7 @@ export class AdminUiStores {
 
 	async onEntityTypeChange(value: EntityType) {
 		this.entityTypesUiStore.setSelectedEntityType(value);
-		this.loadColumns();
+		await this.loadColumns();
 		await this.loadRows();
 	}
 
@@ -94,6 +114,22 @@ export class AdminUiStores {
 		}
 
 		this.loadRows();
+	}
+
+	async update(data, id) {
+		const currentEntityType = this.entityTypesUiStore.selectedEntityType;
+
+		switch (currentEntityType.id) {
+			case 'photo':
+				await this.photosUiStore.updatePhoto(data, id);
+				break;
+			case 'category':
+				await this.categoriesUiStore.updateCategory(data, id);
+				break;
+		}
+
+		await this.loadRows();
+		this.updateSelectedRows();
 	}
 }
 

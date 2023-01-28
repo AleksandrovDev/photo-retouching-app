@@ -11,6 +11,10 @@ export class BaseApiStorage<T> {
     return this.api.post(postDto);
   }
 
+	public update(updateDto: unknown, id) {
+		return this.api.patch(updateDto, id);
+	}
+
 	public delete(id: string) {
 		return this.api.delete(id);
 	}

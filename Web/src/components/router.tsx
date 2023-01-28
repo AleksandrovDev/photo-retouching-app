@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import { AdminPageWithContext } from './admin-page/admin-page-with-context';
 import { Homepage } from './homepage/homepage';
 import { PortfolioPage } from './portfolio-page/portfolio-page';
+import { TermsPage } from './terms-page/terms-page';
 
 export const Router = createBrowserRouter([
   {
@@ -13,6 +14,10 @@ export const Router = createBrowserRouter([
   {
     path: 'portfolio/',
     element: <PortfolioPage />
+  },
+  {
+    path: 'terms/',
+    element: <TermsPage />
   }
   ,
   {

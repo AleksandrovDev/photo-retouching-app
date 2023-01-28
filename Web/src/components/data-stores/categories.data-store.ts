@@ -32,8 +32,14 @@ export class CategoriesDataStore {
 		return this.categoriesStorage.create(createCategoryDto);
 	}
 
-	public delete(id) {
-		this.categoriesStorage.delete(id);
+	public async updateCategory(id, updateCategoryDto) {
+		this.state = DataStoreState.LOADING;
+		await this.categoriesStorage.update(id, updateCategoryDto);
+		this.state = DataStoreState.LOADED;
+	}
+
+	public async delete(id) {
+		await this.categoriesStorage.delete(id);
 	}
 
 	get isReady(): boolean {

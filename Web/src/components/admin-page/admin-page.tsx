@@ -2,17 +2,22 @@ import { Box, Skeleton } from '@mui/material';
 import React from 'react';
 import { AdminHeader } from './admin-header';
 import { AdminUiStoresContext } from '../ui-stores/admin.ui-store';
-import { CreateBackdrop } from './create-backdrop';
+import { Backdrop } from './backdrop';
 import { DataGrid } from './data-grid';
 import { observer } from 'mobx-react';
 import { mapper } from '../../helpers/mappers/photoMappers';
+import { CreateCategoryForm } from './forms/create-category-form';
+import { CreatePhotoForm } from './forms/create-photo-form';
+import { UpdatePhotoForm } from './forms/update-photo-form';
+import { UpdateCategoryForm } from './forms/update-category-form';
 
 export const AdminPage = observer(() => {
 	console.log('Rendering admin page');
 	const uiStorages = React.useContext(AdminUiStoresContext);
 	const currentEntityTypeId = uiStorages.entityTypesUiStore.selectedEntityType?.id;
 
-	const [backdrop, setCreateBackdrop] = React.useState(false);
+	const [createBackdrop, setCreateBackdrop] = React.useState(false);
+	const [updateBackdrop, setUpdateBackdrop] = React.useState(false);
 
 	const rows = uiStorages.rows.map((row) => {
 		const currentMapper = mapper[currentEntityTypeId];
@@ -51,7 +56,7 @@ export const AdminPage = observer(() => {
 		},
 		{
 			name: 'update',
-			handleAction: () => {},
+			handleAction: () => {setUpdateBackdrop(true)},
 		},
 		{
 			name: 'delete',
@@ -65,26 +70,22 @@ export const AdminPage = observer(() => {
 		<>
 			<AdminHeader actions={actions} />
 			<Box display={'flex'}>
-				{/* <SidebarMenu
-					options={[
-						{
-							name: 'Photos',
-							icon: <InsertPhotoIcon />,
-							action: (e, v) => uiStorages.entityTypesUiStore.setSelectedEntityType(v),
-						},
-						{
-							name: 'Categories',
-							icon: <CategoryIcon />,
-							action: (e, v) => uiStorages.entityTypesUiStore.setSelectedEntityType(v),
-						},
-					]}
-				/> */}
-				{backdrop ? (
-					<CreateBackdrop
-						open={backdrop}
+				{createBackdrop ? (
+					<Backdrop
+						open={createBackdrop}
 						onClickHandler={() => setCreateBackdrop(false)}
-						uiStore={uiStorages.photosUiStore}
-					/>
+					>
+						{currentEntityTypeId === 'photo' ? <CreatePhotoForm /> : <CreateCategoryForm />}
+					</Backdrop>
+				) : null}
+
+				{updateBackdrop ? (
+					<Backdrop
+						open={updateBackdrop}
+						onClickHandler={() => setUpdateBackdrop(false)}
+					>
+						{currentEntityTypeId === 'photo' ? <UpdatePhotoForm /> : <UpdateCategoryForm />}
+					</Backdrop>
 				) : null}
 
 				{!uiStorages.photosUiStore.isReady ? (

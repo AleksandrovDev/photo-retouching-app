@@ -23,6 +23,10 @@ export class PhotosUiStore {
     return newCategory;
   }
 
+  public async updatePhoto(updatePhotoDto, id) {
+    await this.photosDataStore.updatePhoto(updatePhotoDto, id);
+  }
+
   public async delete(id: string) {
     await this.photosDataStore.delete(id);
   }

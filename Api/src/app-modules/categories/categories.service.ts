@@ -60,7 +60,11 @@ export class CategoriesService {
     id: string,
     updateCategoryDto: UpdateCategoryDto,
   ): Promise<CategoryResponseDto> {
-    const category = await this.findOne(id);
+    const category = await this.categoryRepository.findOne({
+      where: {
+        id,
+      }
+    });
     const updatedCategory = { ...category, ...updateCategoryDto };
 
     const savedCategory = await this.categoryRepository.save(updatedCategory);

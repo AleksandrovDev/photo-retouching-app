@@ -13,6 +13,15 @@ export class BaseApi<T> {
     return res.data;
   }
 
+	async patch(patchDto, id): Promise<T> {
+		const res = await axios.patch(`http://localhost:9000/${this.path}/${id}`, patchDto, {
+			headers: {
+				'content-type': 'application/x-www-form-urlencoded'
+			}
+		});
+		return res.data;
+	}
+
 	async delete(id: string) {
 		const res = await axios.delete(`http://localhost:9000/${this.path}/${id}`);
 		return res.data;

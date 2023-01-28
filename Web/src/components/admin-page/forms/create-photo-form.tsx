@@ -1,0 +1,28 @@
+import React from 'react';
+import { AdminUiStoresContext } from '../../ui-stores/admin.ui-store';
+import { PhotoForm } from './photo-form';
+
+export const CreatePhotoForm = (props) => {
+  const uiStorages = React.useContext(AdminUiStoresContext);
+
+	async function sendCreateRequest(data) {
+		const formData = new FormData();
+		if (data.photoBefore) {
+      formData.append('photoBefore', data.photoBefore, `${data.photoName}_before.jpg`);
+    }
+
+    if (data.photoAfter) {
+      formData.append('photoAfter', data.photoAfter, `${data.photoName}_after.jpg`);
+    }
+		formData.append('name', data.photoName);
+		formData.append('description', data.photoDescription);
+
+		if (data.category) {
+			formData.append('categoryId', data.category.id);
+		}
+
+		await uiStorages.create(formData);
+	}
+
+	return <PhotoForm onSubmit={sendCreateRequest} submitButtonTitle={'Create Photo'} />
+};

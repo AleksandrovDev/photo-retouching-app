@@ -37,6 +37,12 @@ export class PhotosDataStore {
 		return this.photosStorage.create(createCategoryDto);
 	}
 
+	public async updatePhoto(updatePhotoDto, id) {
+		this.state = DataStoreState.LOADING;
+		await this.photosStorage.update(updatePhotoDto, id);
+		this.state = DataStoreState.LOADED;
+	}
+
   get loadedData() {
 		return this.data;
 	}
