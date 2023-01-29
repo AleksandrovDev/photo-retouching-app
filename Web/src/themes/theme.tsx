@@ -67,12 +67,34 @@ let defaultTheme = createTheme({
 			textAlign: 'center',
 			marginBottom: '1rem'
 		},
+		h2: {
+			fontSize: '3rem',
+			letterSpacing: '.3rem',
+			fontWeight: 'normal',
+			textAlign: 'center',
+			marginBottom: '1rem'
+		},
+		h3: {
+			fontSize: '2rem',
+			letterSpacing: '.3rem',
+			fontWeight: 'normal',
+			textAlign: 'center',
+			marginBottom: '1rem'
+		},
+		h4: {
+			fontSize: '1.5rem',
+			letterSpacing: '.3rem',
+			fontWeight: 'normal',
+			textAlign: 'center',
+			marginBottom: '1rem'
+		},
 		h5: {
 			fontWeight: 700,
 			letterSpacing: '.3rem',
 			textDecoration: 'none',
 			fontSize: '1.3em',
-			textAlign: 'center',
+			// textAlign: 'center',
+			margin: 5,
 		},
 		h6: {
 			fontWeight: 400,
@@ -116,6 +138,16 @@ let defaultTheme = createTheme({
 				},
 			}
 		},
+		MuiTab: {
+			styleOverrides: {
+				root: {
+					'&.Mui-selected': {
+						color: colors.accentBlue,
+					}
+				}
+			}
+		}
+		,
 		MuiListSubheader: {
 			styleOverrides: {
 				root: {
