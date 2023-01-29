@@ -5,7 +5,7 @@ export type MenuItem = {
 
 export const pages: MenuItem[] = [
 	{ name: 'About', href: '/about' },
-	{ name: 'Contacts', href: '/contacts' },
+	// { name: 'Contacts', href: '/contacts' },
 	// { name: 'Price', href: '/price' },
 	{ name: 'Terms&Price', href: '/terms' },
 	// { name: 'Blog', href: '/blog' },

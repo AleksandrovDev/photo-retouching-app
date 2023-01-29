@@ -10,15 +10,22 @@ import {
 import { TopMenu } from '../shared/top-menu';
 import { InfoArticle } from './info-article';
 import { PriceTabs } from './price-tabs';
+import { CSSTransition } from 'react-transition-group';
 
 export const TermsPage = () => {
 	const [currentTab, setCurrentTab] = React.useState('0');
 
 	return (
 		<>
-			<Box sx={{ borderBottom: '1px solid #aaaaaa' }}>
+			<Box>
 				<TopMenu currentPage={'Terms&Price'} />
 			</Box>
+			<CSSTransition
+		appear={true}
+		in={true}
+		timeout={2000}
+		classNames='my-node'
+	>
       <Box display={'flex'} alignItems='center' flexDirection={'column'}>
 			<TabContext value={currentTab}>
 				<TabList
@@ -51,6 +58,7 @@ export const TermsPage = () => {
 				</TabPanel>
 			</TabContext>
       </Box>
+			</CSSTransition>
 		</>
 	);
 };

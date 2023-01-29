@@ -1,11 +1,29 @@
-import { Box } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import React from 'react';
 import { pages } from '../../constants';
 import HorizontalMenu from '../homepage/horizontal-menu';
 import CollapsedMenu from './collapsed-menu';
+import Logo from './logo';
 
 export const TopMenu = (props) => {
 	return (
+		<Stack
+				direction={'row'}
+				justifyContent={'space-between'}
+				position='sticky'
+				top='0'
+				zIndex={'2'}
+				sx={{
+					backgroundColor: '#fafafa',
+					borderBottom: '1px solid #aaaaaa',
+				}}
+			>
+				<Box
+					display={'flex'}
+					justifyContent={'center'}
+				>
+					<Logo />
+				</Box>
 		<Box>
 			<CollapsedMenu />
 			<HorizontalMenu
@@ -15,5 +33,6 @@ export const TopMenu = (props) => {
 				currentPage={props.currentPage}
 			/>
 		</Box>
+		</Stack>
 	);
 };

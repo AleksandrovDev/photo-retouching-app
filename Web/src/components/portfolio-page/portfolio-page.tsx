@@ -52,7 +52,7 @@ export function PortfolioPage() {
 
 	return (
 		<>
-			<Stack
+			{/* <Stack
 				direction={'row'}
 				justifyContent={'space-between'}
 				position='sticky'
@@ -68,9 +68,9 @@ export function PortfolioPage() {
 					justifyContent={'center'}
 				>
 					<Logo />
-				</Box>
+				</Box> */}
 				<TopMenu currentPage={'Portfolio'} />
-			</Stack>
+			{/* </Stack> */}
 			<GalleryBackdrop
 				open={backdrop}
 				clickedPhoto={selectedPhoto}

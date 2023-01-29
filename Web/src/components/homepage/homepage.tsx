@@ -8,9 +8,9 @@ export function Homepage() {
 		<Stack>
 			<TopMenuSection />
 			<MainImageSection />
-			<AboutMeSection />
+			{/* <AboutMeSection />
 			<PortfolioSection />
-			<Footer />
+			<Footer /> */}
 		</Stack>
 	);
 }

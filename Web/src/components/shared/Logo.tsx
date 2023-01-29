@@ -12,6 +12,7 @@ function Logo() {
           to={'/'}
           sx={{
             mr: 2,
+            ml: 2,
             display: { xs: 'flex', md: 'flex' },
             color: 'inherit',
           }}
