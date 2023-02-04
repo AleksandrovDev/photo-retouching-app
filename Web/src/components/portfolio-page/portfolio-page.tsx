@@ -4,7 +4,7 @@ import HorizontalMenu from '../homepage/horizontal-menu';
 import Gallery from '../shared/gallery';
 import Logo from '../shared/logo';
 
-import { pages } from '../../constants';
+import { PAGES } from '../../constants';
 import GalleryBackdrop from './gallery-backdrop';
 import CollapsedMenu from '../shared/collapsed-menu';
 import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
@@ -24,13 +24,15 @@ export function PortfolioPage() {
 			.then((data) => data.json())
 			.then((allPhotos) => {
 				setAllPhotos(allPhotos);
-				setCategory(allPhotos[0].category); 
+				setCategory(allPhotos[0].category);
 				setLoading(false);
 			});
 	}, []);
-	console.log(allPhotos, category)
-	const categoryPhotos = loading ? null : allPhotos.filter((photo) => photo.category?.id === category?.id);
-	
+	console.log(allPhotos, category);
+	const categoryPhotos = loading
+		? null
+		: allPhotos.filter((photo) => photo.category?.id === category?.id);
+
 	// remove backdrop render on category changing
 
 	const backdropHandler = React.useCallback(
@@ -52,25 +54,7 @@ export function PortfolioPage() {
 
 	return (
 		<>
-			{/* <Stack
-				direction={'row'}
-				justifyContent={'space-between'}
-				position='sticky'
-				top='0'
-				zIndex={'2'}
-				sx={{
-					backgroundColor: '#fafafa',
-					borderBottom: '1px solid #aaaaaa',
-				}}
-			>
-				<Box
-					display={'flex'}
-					justifyContent={'center'}
-				>
-					<Logo />
-				</Box> */}
-				<TopMenu currentPage={'Portfolio'} />
-			{/* </Stack> */}
+			<TopMenu currentPage={'Portfolio'} />
 			<GalleryBackdrop
 				open={backdrop}
 				clickedPhoto={selectedPhoto}
@@ -86,7 +70,7 @@ export function PortfolioPage() {
 					width={'30%'}
 					margin={2}
 				>
-					<CategoryAutocomplete onChangeHandler={AutocompleteOnchangeHandler}/>
+					<CategoryAutocomplete onChangeHandler={AutocompleteOnchangeHandler} />
 				</Box>
 				<Box width={'90%'}>
 					<Gallery
@@ -99,4 +83,3 @@ export function PortfolioPage() {
 	);
 }
 export { Photo };
-

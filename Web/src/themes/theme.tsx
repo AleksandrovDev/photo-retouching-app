@@ -65,7 +65,9 @@ let defaultTheme = createTheme({
 			letterSpacing: '.3rem',
 			fontWeight: 'normal',
 			textAlign: 'center',
-			marginBottom: '1rem'
+			marginBottom: '1rem',
+			marginTop: '1rem',
+			textTransform: 'uppercase',
 		},
 		h2: {
 			fontSize: '3rem',

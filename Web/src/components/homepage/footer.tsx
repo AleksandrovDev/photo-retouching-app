@@ -4,6 +4,7 @@ import InstagramIcon from '@mui/icons-material/Instagram';
 import EmailIcon from '@mui/icons-material/Email';
 import { CSSTransition } from 'react-transition-group';
 import './footer.css';
+import { CONTACTS } from '../../constants';
 
 export const Footer = ({ darkBackground }) => {
 	return (
@@ -52,8 +53,7 @@ export const Footer = ({ darkBackground }) => {
 								marginRight={4}
 								fontSize={'1em'}
 							>
-								kaaate@mail.ru
-								{/* <Box width={5}></Box> */}
+								{CONTACTS.email}
 							</Typography>
 						</Box>
 
@@ -70,7 +70,7 @@ export const Footer = ({ darkBackground }) => {
 								fontSize={'1em'}
 								align='center'
 							>
-								aleksandrova_retouch
+								{CONTACTS.instagram}
 							</Typography>
 						</Box>
 					</Box>

@@ -1,6 +1,6 @@
 import { Box, Stack } from '@mui/material';
 import React from 'react';
-import { pages } from '../../constants';
+import { PAGES } from '../../constants';
 import HorizontalMenu from '../homepage/horizontal-menu';
 import CollapsedMenu from './collapsed-menu';
 import Logo from './logo';
@@ -27,7 +27,7 @@ export const TopMenu = (props) => {
 		<Box>
 			<CollapsedMenu />
 			<HorizontalMenu
-				pages={pages}
+				pages={PAGES}
 				justifyContent={'flex-start'}
 				buttonColor={'secondary'}
 				currentPage={props.currentPage}

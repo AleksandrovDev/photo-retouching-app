@@ -1,6 +1,6 @@
 import { Box, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import React from 'react';
-import { pages } from '../../constants';
+import { PAGES } from '../../constants';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Link as RouterLink } from 'react-router-dom';
 
@@ -46,7 +46,7 @@ const CollapsedMenu = () => {
 					flexDirection: 'row-reverse',
 				}}
 			>
-				{pages.map((page) => (
+				{PAGES.map((page) => (
 						<MenuItem
 							component={RouterLink}
 							key={page.name}

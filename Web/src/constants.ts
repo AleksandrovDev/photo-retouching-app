@@ -3,7 +3,7 @@ export type MenuItem = {
 	href: string;
 };
 
-export const pages: MenuItem[] = [
+export const PAGES: MenuItem[] = [
 	{ name: 'About', href: '/about' },
 	// { name: 'Contacts', href: '/contacts' },
 	// { name: 'Price', href: '/price' },
@@ -12,13 +12,19 @@ export const pages: MenuItem[] = [
 	{ name: 'Portfolio', href: '/portfolio' },
 ];
 
-export const portfolioMenuItems: MenuItem[] = [
+export const CONTACTS = {
+	email: 'ekaterina.alexandrova13@gmail.com',
+	instagram: 'aleksandrova_retouch',
+	telegram: '',
+}
+
+export const PORTFOLIO_MENU_ITEMS: MenuItem[] = [
 	{ name: 'Overview', href: '/portfolio' },
 	{ name: 'Retouch', href: '' },
 	{ name: 'Blog', href: '' },
 ];
 
-export const logoName: string = 'ALEKSANDROVA RETOUCH';
+export const LOGO_NAME: string = 'ALEKSANDROVA RETOUCH';
 
 export const IMPORTANT = {
 	header: 'Important',

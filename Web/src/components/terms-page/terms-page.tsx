@@ -48,7 +48,6 @@ export const TermsPage = () => {
 					<InfoArticle article={EDITS} />
 				</TabPanel>
 				<TabPanel value='1'>
-					<Typography variant='h2'>Prices</Typography>
 					<Box
 						display={'flex'}
 						justifyContent={'center'}

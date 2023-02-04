@@ -3,7 +3,7 @@ import React from 'react';
 import { ViewPortContainer } from '../viewport-container';
 import portfolioPicture from '../../media/pictures/IMG_9091.JPG';
 import { PortfolioMenu } from '../portfolio-menu';
-import { portfolioMenuItems } from '../../constants';
+import { PORTFOLIO_MENU_ITEMS } from '../../constants';
 
 export function PortfolioSection() {
 	return (
@@ -22,7 +22,7 @@ export function PortfolioSection() {
 						Portfolio
 					</Typography>
 				</Box>
-				<PortfolioMenu menuItems={portfolioMenuItems} />
+				<PortfolioMenu menuItems={PORTFOLIO_MENU_ITEMS} />
 			</ViewPortContainer>
 	);
 }

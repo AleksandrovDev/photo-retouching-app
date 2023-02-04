@@ -1,4 +1,10 @@
-import { ImageListItem, ImageListItemProps, styled } from '@mui/material';
+import {
+	Box,
+	ImageListItem,
+	ImageListItemProps,
+	styled,
+	Typography,
+} from '@mui/material';
 import React, { useState } from 'react';
 
 interface SmoothImageListItemProp extends ImageListItemProps {
@@ -18,11 +24,56 @@ export const SmoothImageListItem = styled(ImageListItem, {
 
 export function GalleryImage({ image, backdropHandler }) {
 	const [isLoading, setLoading] = useState(true);
+	const [isHovered, setIsHowered] = useState(false);
 
-	return (
+	const addLabelOnImage = () => {
+		setIsHowered(true);
+	};
+
+	return isHovered ? (
 		<SmoothImageListItem
 			key={image.linkAfter}
 			isLoading={isLoading}
+			onMouseEnter={() => setIsHowered(true)}
+			onMouseLeave={() => setIsHowered(false)}
+		>
+			<img
+				src={image.linkAfter}
+				onClick={() => backdropHandler(image)}
+				onLoad={() => setLoading(false)}
+			/>
+			{/* <Box
+				width={'100%'}
+				height={'100%'}
+				sx={{
+					position: 'absolute',
+					top: '50%',
+					left: '50%',
+					transform: 'translate(-50%, -50%)',
+					backgroundColor: '#00000088',
+				}}
+			>
+				<Box
+					sx={{
+						position: 'absolute',
+						top: '50%',
+						left: '50%',
+						alignContent: 'center',
+						transform: 'translate(-50%, -50%)',
+					}}
+				>
+					<Typography color={(theme) => theme.palette.primary.main}>
+						Watch before/after
+					</Typography>
+				</Box>
+			</Box> */}
+		</SmoothImageListItem>
+	) : (
+		<SmoothImageListItem
+			key={image.linkAfter}
+			isLoading={isLoading}
+			onMouseOver={() => addLabelOnImage()}
+			onMouseLeave={() => addLabelOnImage()}
 		>
 			<img
 				src={image.linkAfter}

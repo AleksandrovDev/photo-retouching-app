@@ -1,7 +1,7 @@
 import { Button } from "@mui/material";
 import React from "react";
 import { Link as RouterLink } from 'react-router-dom'
-import { logoName } from "../../constants";
+import { LOGO_NAME } from "../../constants";
 
 function Logo() {
   console.log('Logo rendering')
@@ -17,7 +17,7 @@ function Logo() {
             color: 'inherit',
           }}
         >
-          {logoName}
+          {LOGO_NAME}
         </Button>
   )
 }

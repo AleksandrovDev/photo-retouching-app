@@ -4,7 +4,7 @@ import Toolbar from '@mui/material/Toolbar';
 import Container from '@mui/material/Container';
 import HorizontalMenu from './horizontal-menu';
 import Logo from '../shared/logo';
-import { pages } from '../../constants';
+import { PAGES } from '../../constants';
 import CollapsedMenu from '../shared/collapsed-menu';
 import { CSSTransition } from 'react-transition-group';
 
@@ -30,7 +30,7 @@ export function TopMenuSection() {
 					<Logo />
 					<CollapsedMenu />
 					<HorizontalMenu
-						pages={pages}
+						pages={PAGES}
 						justifyContent={'center'}
 						buttonColor={'primary'}
 						currentPage={''}
