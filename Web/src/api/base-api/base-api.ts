@@ -1,20 +1,21 @@
 import axios from 'axios';
+import { API_URL } from '../../constants';
 
 export class BaseApi<T> {
 	constructor(private readonly path: string) {}
 
 	async getAll(): Promise<T[]> {
-		const res = await axios.get(`http://localhost:9000/${this.path}`);
+		const res = await axios.get(`${API_URL}${this.path}`);
 		return res.data;
 	}
 
   async post(postDto): Promise<T> {
-    const res = await axios.post(`http://localhost:9000/${this.path}`, postDto);
+    const res = await axios.post(`${API_URL}${this.path}`, postDto);
     return res.data;
   }
 
 	async patch(patchDto, id): Promise<T> {
-		const res = await axios.patch(`http://localhost:9000/${this.path}/${id}`, patchDto, {
+		const res = await axios.patch(`${API_URL}${this.path}/${id}`, patchDto, {
 			headers: {
 				'content-type': 'application/x-www-form-urlencoded'
 			}
@@ -23,7 +24,7 @@ export class BaseApi<T> {
 	}
 
 	async delete(id: string) {
-		const res = await axios.delete(`http://localhost:9000/${this.path}/${id}`);
+		const res = await axios.delete(`${API_URL}${this.path}/${id}`);
 		return res.data;
 	}
 }

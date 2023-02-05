@@ -3,6 +3,11 @@ export type MenuItem = {
 	href: string;
 };
 
+const host = window.location.host;
+
+// export const API_URL = 'http://localhost:9000/';
+export const API_URL = `http://${host}/api/`;
+
 export const PAGES: MenuItem[] = [
 	{ name: 'About', href: '/about' },
 	// { name: 'Contacts', href: '/contacts' },
