@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ImgComparisonSlider } from '@img-comparison-slider/react';
 import { Box, CircularProgress, Typography } from '@mui/material';
+import { API_URL } from '../../constants';
 
 export function ImageComparisonSlider({ photo }) {
 	const [isLoadingBefore, setLoadingStateBefore] = useState(false);
@@ -72,7 +73,7 @@ export function ImageComparisonSlider({ photo }) {
 							height={'100%'}
 							width={'100%'}
 							onLoad={() => setLoadingStateBefore(false)}
-							src={photo.linkBefore}
+							src={`${API_URL}${photo.linkBefore}`}
 							loading={'lazy'}
 							style={{ objectFit: 'contain' }}
 						/>
@@ -93,7 +94,7 @@ export function ImageComparisonSlider({ photo }) {
 							width={'100%'}
 							loading={'lazy'}
 							onLoad={() => setLoadingStateAfter(false)}
-							src={photo.linkAfter}
+							src={`${API_URL}${photo.linkAfter}`}
 							style={{ objectFit: 'contain' }}
 						/>
 						<figcaption style={{ ...sxStyles, right: '12px' }}>After</figcaption>

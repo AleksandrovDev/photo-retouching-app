@@ -1,5 +1,6 @@
 import { Stack } from '@mui/material';
 import React, { useEffect, useRef } from 'react';
+import { API_URL } from '../../constants';
 
 function BottomGallerySlider({ photos, onClickHandler, selectedPhoto }) {
 	console.log('Bottom gallery render');
@@ -33,7 +34,7 @@ function BottomGallerySlider({ photos, onClickHandler, selectedPhoto }) {
 								onClickHandler(photo);
 								ref.current?.scrollIntoView({ behavior: 'auto', inline: 'center' });
 							}}
-							src={photo.linkAfter}
+							src={`${API_URL}${photo.linkAfter}`}
 							style={{ objectFit: 'contain', border: isSelected ? '1px solid white' : 'none' }}
 							height={'95%'}
 						></img>
