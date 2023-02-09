@@ -10,6 +10,7 @@ import { CreateCategoryForm } from './forms/create-category-form';
 import { CreatePhotoForm } from './forms/create-photo-form';
 import { UpdatePhotoForm } from './forms/update-photo-form';
 import { UpdateCategoryForm } from './forms/update-category-form';
+import { API_URL } from '../../constants';
 
 export const AdminPage = observer(() => {
 	console.log('Rendering admin page');
@@ -38,7 +39,7 @@ export const AdminPage = observer(() => {
 									<img
 										width={50}
 										height={50}
-										src={params.value}
+										src={`${API_URL}${params.value}`}
 										alt={'After'}
 									/>
 								);

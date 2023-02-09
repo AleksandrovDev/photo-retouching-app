@@ -6,6 +6,7 @@ import {
 	Typography,
 } from '@mui/material';
 import React, { useState } from 'react';
+import { API_URL } from '../../constants';
 
 interface SmoothImageListItemProp extends ImageListItemProps {
 	isLoading: boolean;
@@ -38,7 +39,7 @@ export function GalleryImage({ image, backdropHandler }) {
 			onMouseLeave={() => setIsHowered(false)}
 		>
 			<img
-				src={image.linkAfter}
+				src={`${API_URL}${image.linkAfter}`}
 				onClick={() => backdropHandler(image)}
 				onLoad={() => setLoading(false)}
 			/>
@@ -76,7 +77,7 @@ export function GalleryImage({ image, backdropHandler }) {
 			onMouseLeave={() => addLabelOnImage()}
 		>
 			<img
-				src={image.linkAfter}
+				src={`${API_URL}${image.linkAfter}`}
 				onClick={() => backdropHandler(image)}
 				onLoad={() => setLoading(false)}
 			/>

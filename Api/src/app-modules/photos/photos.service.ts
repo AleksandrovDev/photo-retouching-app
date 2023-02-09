@@ -38,7 +38,7 @@ export class PhotosService {
     await fs.writeFile(pathBefore, photoBefore.buffer, 'binary');
     await fs.writeFile(pathAfter, photoAfter.buffer, 'binary');
 
-    const prefix = 'http://localhost:9000/' + photoId + '/';
+    const prefix = photoId + '/';
     const linkBefore = prefix + photoBefore.originalname;
     const linkAfter = prefix + photoAfter.originalname;
 
