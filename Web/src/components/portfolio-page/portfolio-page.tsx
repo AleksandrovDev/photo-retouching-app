@@ -4,7 +4,7 @@ import HorizontalMenu from '../homepage/horizontal-menu';
 import Gallery from '../shared/gallery';
 import Logo from '../shared/logo';
 
-import { PAGES } from '../../constants';
+import { API_URL, PAGES } from '../../constants';
 import GalleryBackdrop from './gallery-backdrop';
 import CollapsedMenu from '../shared/collapsed-menu';
 import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
@@ -20,7 +20,7 @@ export function PortfolioPage() {
 	const [allPhotos, setAllPhotos] = React.useState(null);
 
 	React.useEffect(() => {
-		fetch('http://localhost:9000/photos')
+		fetch(`${API_URL}photos`)
 			.then((data) => data.json())
 			.then((allPhotos) => {
 				setAllPhotos(allPhotos);

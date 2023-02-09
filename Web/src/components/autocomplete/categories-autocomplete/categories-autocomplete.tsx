@@ -1,4 +1,5 @@
 import React from 'react';
+import { API_URL } from '../../../constants';
 import Autocomplete from '../../shared/autocomplete';
 
 export interface CategoryAutocompleteProps {
@@ -15,7 +16,7 @@ export const CategoryAutocomplete = (props) => {
 
 	React.useEffect(() => {
 		const fetchCategories = async () => {
-			const resCategories = await fetch('http://localhost:9000/categories');
+			const resCategories = await fetch(`${API_URL}categories`);
 			const categories = await resCategories.json();
 
 			setCategories(categories);
