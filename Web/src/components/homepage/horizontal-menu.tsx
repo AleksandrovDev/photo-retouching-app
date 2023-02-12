@@ -8,7 +8,9 @@ function HorizontalMenu({ pages, justifyContent, buttonColor, currentPage }) {
 		<Box
 			sx={{
 				flexGrow: 1,
-				display: { xs: 'none', md: 'flex' },
+				display: (theme) => ({
+					display: 'flex',
+					[theme.breakpoints.down('md')]: {display: 'none' }}),
 				flexDirection: 'row-reverse',
 				mr: 1,
 				justifyContent: { justifyContent },

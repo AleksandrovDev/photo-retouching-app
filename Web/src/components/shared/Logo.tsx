@@ -15,6 +15,7 @@ function Logo() {
             ml: 2,
             display: { xs: 'flex', md: 'flex' },
             color: 'inherit',
+            textAlign: 'center'
           }}
         >
           {LOGO_NAME}

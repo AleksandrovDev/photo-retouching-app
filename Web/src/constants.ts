@@ -5,8 +5,7 @@ export type MenuItem = {
 
 const host = window.location.host;
 
-// export const API_URL = 'http://localhost:9000/';
-export const API_URL = `http://${host}/api/`;
+export const API_URL = host.includes('localhost') ? 'http://localhost:9000/' : `http://${host}/api/`;
 
 export const PAGES: MenuItem[] = [
 	{ name: 'About', href: '/about' },

@@ -6,7 +6,7 @@ import { AppModule } from './main.module';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  
+
   app.enableCors({
     origin: ['http://localhost:3000'],
   });

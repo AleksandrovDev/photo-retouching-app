@@ -1,6 +1,5 @@
 import React from 'react';
-import { Footer } from '../shared/footer';
-import { AboutMeSection, MainImageSection, PortfolioSection, TopMenuSection } from '.';
+import { MainImageSection, TopMenuSection } from '.';
 import { Stack } from '@mui/material';
 
 export function Homepage() {
@@ -8,9 +7,6 @@ export function Homepage() {
 		<Stack>
 			<TopMenuSection />
 			<MainImageSection />
-			{/* <AboutMeSection />
-			<PortfolioSection />
-			<Footer /> */}
 		</Stack>
 	);
 }

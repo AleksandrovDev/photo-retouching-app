@@ -32,6 +32,12 @@ export const Footer = ({ darkBackground }) => {
 						display={'flex'}
 						width={'40%'}
 						justifyContent='space-around'
+						sx={
+							(theme) => ({
+								flexWrap : 'nowrap',
+								[theme.breakpoints.down('sm')]: { flexWrap: 'wrap' }
+							})
+						}
 						color={
 							darkBackground
 								? (theme) => theme.palette.primary.main
