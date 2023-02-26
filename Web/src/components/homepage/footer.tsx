@@ -1,4 +1,4 @@
-import { Box, Button, Typography } from '@mui/material';
+import { Box, Button, Typography, useMediaQuery, useTheme } from '@mui/material';
 import React from 'react';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import EmailIcon from '@mui/icons-material/Email';
@@ -6,10 +6,13 @@ import { CSSTransition } from 'react-transition-group';
 import './footer.css';
 import { CONTACTS } from '../../constants';
 
-export const Footer = ({ darkBackground }) => {
+export const Footer = ({ darkBackground, isSticky = true }) => {
+	const theme = useTheme();
+	const smallScreen = useMediaQuery(theme.breakpoints.down('md'));
+
 	return (
 		<Box
-			position='absolute'
+			position={isSticky && smallScreen ? 'sticky' : 'absolute'}
 			width={'100%'}
 			justifyContent={'center'}
 			color={'white'}

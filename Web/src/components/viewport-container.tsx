@@ -1,24 +1,37 @@
 import { Box } from '@mui/material';
+import { display } from '@mui/system';
 import React from 'react';
 
 interface ViewPortContainerProps {
-	picture?: any;
 	children: any;
-	backGroundColor?: any;
+	backgroundColor?: string;
+	backgroundPicture?: string;
+	preloadedImages?: string[];
 }
 
-export function ViewPortContainer({ picture, children, backGroundColor }: ViewPortContainerProps) {
+export function ViewPortContainer({
+	children,
+	backgroundColor,
+	backgroundPicture,
+	preloadedImages,
+}: ViewPortContainerProps) {
+	console.log('rendering Viewport');
+
 	const pictureDiv = (
 		<Box
-			className='ViewPortContainerPicture'
 			style={{
 				filter: 'brightness(50%)',
 				width: '100%',
-				backgroundImage: `url(${picture}`,
 				backgroundSize: 'cover',
-				backgroundPosition: 'top'
+				backgroundPosition: 'top',
+				backgroundImage: `url(${backgroundPicture})`,
+				transition: '3s',
+				backgroundColor: backgroundColor || 'primary.main',
 			}}
 		>
+			{preloadedImages.map((preloadedImage) => (
+				<div style={{ backgroundImage: `url(${preloadedImage})` }}></div>
+			))}
 		</Box>
 	);
 
@@ -27,13 +40,13 @@ export function ViewPortContainer({ picture, children, backGroundColor }: ViewPo
 			style={{
 				flexWrap: 'wrap',
 				display: 'flex',
-				height: '100vh',
+				height: '100%',
 				overflow: 'hidden',
 				boxShadow: '0px 5px 20px #000000',
-				backgroundColor: backGroundColor || 'primary.main',
+				backgroundColor: backgroundColor || 'primary.main',
 			}}
 		>
-			{picture ? pictureDiv : ''}
+			{backgroundPicture ? pictureDiv : ''}
 			{children}
 		</Box>
 	);

@@ -1,3 +1,4 @@
 Api/.env
 Api/src/configs/envs/development.env
 Api/src/configs/envs/production.env
+.DS_Store

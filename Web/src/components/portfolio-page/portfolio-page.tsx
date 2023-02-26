@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Stack } from '@mui/material';
+import { Box, Stack, useMediaQuery, useTheme } from '@mui/material';
 import HorizontalMenu from '../homepage/horizontal-menu';
 import Gallery from '../shared/gallery';
 import Logo from '../shared/logo';
@@ -18,6 +18,10 @@ export function PortfolioPage() {
 	const [category, setCategory] = React.useState(undefined);
 	const [selectedPhoto, setSelectedPhoto] = React.useState(null);
 	const [allPhotos, setAllPhotos] = React.useState(null);
+
+
+	const theme = useTheme();
+	const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
 	React.useEffect(() => {
 		fetch(`${API_URL}photos`)
@@ -67,7 +71,7 @@ export function PortfolioPage() {
 				}}
 			>
 				<Box
-					width={'30%'}
+					width={smallScreen ? '60%' : '30%'}
 					margin={2}
 				>
 					<CategoryAutocomplete onChangeHandler={AutocompleteOnchangeHandler} />

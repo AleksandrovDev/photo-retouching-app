@@ -1,7 +1,10 @@
-import { Typography, Box, Paper } from '@mui/material';
+import { Typography, Box, Paper, useTheme, useMediaQuery } from '@mui/material';
 import React from 'react';
 
 export const InfoArticle = (props) => {
+	const theme = useTheme();
+	const smallScreen = useMediaQuery(theme.breakpoints.down('md'));
+
 	const orderedListItems = props.article.orderedList ? (
 		<ol>
 			{props.article.orderedList.map((item, index) => (
@@ -40,7 +43,7 @@ export const InfoArticle = (props) => {
 					sx={{ display: 'flex', justifyContent: 'center', width: '60%' }}
 				> */}
 				<Box
-					width={'70%'}
+					width={smallScreen ? '100%' : '70%'}
 					display={'flex'}
 					justifyContent={'flex-start'}
 					// margin={5}
