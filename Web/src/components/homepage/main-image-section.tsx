@@ -5,6 +5,7 @@ import { Box, Button } from '@mui/material';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-on-appear';
+import { HomepageButtons } from './homepage-buttons';
 
 enum Direction {
 	LEFT = 'left',
@@ -29,16 +30,12 @@ export function MainImageSection() {
 
 	function handleArrowClick(direction: Direction) {
 		if (direction === Direction.LEFT) {
-			setBackgroundPictureIndex((index) => 
-					index === 0
-					? homepagePictures.length - 1
-					: index - 1
+			setBackgroundPictureIndex((index) =>
+				index === 0 ? homepagePictures.length - 1 : index - 1
 			);
 		} else {
 			setBackgroundPictureIndex((index) =>
-			index === homepagePictures.length - 1
-					? 0
-					: index + 1
+				index === homepagePictures.length - 1 ? 0 : index + 1
 			);
 		}
 	}
@@ -57,34 +54,39 @@ export function MainImageSection() {
 			preloadedImages={[preloadedNextImage, preloadedPreviousImage]}
 		>
 			<WithFadeEffectOnAppearChildren>
-				<Box // align arrows always in center
-					position={'absolute'}
-					padding={{ xs: 'auto', md: 'auto' }}
-					width={'100%'}
-					justifyContent='space-between'
-					display={'flex'}
-					height={'100vh'}
-					alignItems={'center'}
-				>
-					<Button
-						onClick={() => handleArrowClick(Direction.LEFT)}
-						sx={{ height: 'fit-content' }}
+				<>
+					{/* <Button>asdas</Button> */}
+					<Box // align arrows always in center
+						position={'absolute'}
+						padding={{ xs: 'auto', md: 'auto' }}
+						width={'100%'}
+						justifyContent='space-between'
+						display={'flex'}
+						height={'100vh'}
+						alignItems={'center'}
 					>
-						<KeyboardArrowLeftIcon
-							color='primary'
-							sx={{ fontSize: '3em' }}
-						></KeyboardArrowLeftIcon>
-					</Button>
-					<Button
-						onClick={() => handleArrowClick(Direction.RIGHT)}
-						sx={{ height: 'fit-content' }}
-					>
-						<KeyboardArrowRightIcon
-							color='primary'
-							sx={{ direction: 'rtl', fontSize: '3em' }}
-						></KeyboardArrowRightIcon>
-					</Button>
-				</Box>
+						<Button
+							onClick={() => handleArrowClick(Direction.LEFT)}
+							sx={{ height: 'fit-content' }}
+						>
+							<KeyboardArrowLeftIcon
+								color='primary'
+								sx={{ fontSize: '3em' }}
+							></KeyboardArrowLeftIcon>
+						</Button>
+						<HomepageButtons/>
+
+						<Button
+							onClick={() => handleArrowClick(Direction.RIGHT)}
+							sx={{ height: 'fit-content' }}
+						>
+							<KeyboardArrowRightIcon
+								color='primary'
+								sx={{ direction: 'rtl', fontSize: '3em' }}
+							></KeyboardArrowRightIcon>
+						</Button>
+					</Box>
+				</>
 			</WithFadeEffectOnAppearChildren>
 		</ViewPortContainer>
 	);

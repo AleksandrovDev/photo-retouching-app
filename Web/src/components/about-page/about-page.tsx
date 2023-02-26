@@ -1,7 +1,7 @@
 import { Box, Container, Stack, Typography } from '@mui/material';
 import React from 'react';
 import { Footer } from '../shared/footer';
-import { TopMenu } from '../shared/top-menu';
+import { TopSection } from '../shared/top-section';
 import photo from '../../media/pictures/IMG_9042.JPG';
 import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-on-appear';
 
@@ -9,7 +9,7 @@ export const AboutPage = () => {
 	return (
 		<>
 			<Box>
-				<TopMenu currentPage='About' />
+				<TopSection currentPage='About' />
 			</Box>
 			<WithFadeEffectOnAppearChildren>
 				<Container>

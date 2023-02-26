@@ -1,15 +1,12 @@
 import React from 'react';
 import { Box, Stack, useMediaQuery, useTheme } from '@mui/material';
-import HorizontalMenu from '../shared/horizontal-menu';
 import Gallery from '../shared/gallery';
-import Logo from '../shared/logo';
 
-import { API_URL, PAGES } from '../../constants';
+import { API_URL } from '../../constants';
 import GalleryBackdrop from './gallery-backdrop';
-import CollapsedMenu from '../shared/collapsed-menu';
 import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
 import { Photo } from '../../business/photos/photo';
-import { TopMenu } from '../shared/top-menu';
+import { TopSection } from '../shared/top-section';
 
 export function PortfolioPage() {
 	console.log('Portfolio page rendering');
@@ -58,7 +55,7 @@ export function PortfolioPage() {
 
 	return (
 		<>
-			<TopMenu currentPage={'Portfolio'} />
+			<TopSection currentPage={'Portfolio'} />
 			<GalleryBackdrop
 				open={backdrop}
 				clickedPhoto={selectedPhoto}

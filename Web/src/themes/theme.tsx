@@ -37,6 +37,7 @@ let defaultTheme = createTheme({
 		// mode: 'dark',
 		primary: {
 			main: colors.white,
+			dark: colors.whiteDark,
 		},
 		secondary: {
 			main: colors.textDark,
@@ -91,18 +92,15 @@ let defaultTheme = createTheme({
 			letterSpacing: '.3rem',
 			fontWeight: 'normal',
 			textAlign: 'center',
-			marginBottom: '1rem',
 		},
 		h5: {
-			fontWeight: 700,
+			fontWeight: 'normal',
 			letterSpacing: '.3rem',
 			textDecoration: 'none',
 			fontSize: '1.3em',
-			// textAlign: 'center',
-			margin: 5,
 		},
 		h6: {
-			fontWeight: 400,
+			fontWeight: 'normal',
 			letterSpacing: '.4rem',
 			textDecoration: 'none',
 			fontSize: '0.8em',
@@ -120,13 +118,13 @@ let defaultTheme = createTheme({
 				component: LinkBehavior,
 			} as LinkProps,
 		},
-		// MuiButtonBase: {
-		// 	styleOverrides: {
-		// 		root: {
-		// 			color: colors.accentBlue,
-		// 		},
-		// 	},
-		// },
+		MuiButtonBase: {
+			styleOverrides: {
+				root: {
+					color: colors.accentBlue,
+				},
+			},
+		},
 		MuiImageListItemBar: {
 			defaultProps: {
 				sx: {
@@ -170,6 +168,15 @@ let defaultTheme = createTheme({
 				},
 			},
 		},
+		MuiMenuItem: {
+			styleOverrides: {
+				root: {
+					'&.Mui-selected': {
+						backgroundColor: colors.whiteDark,
+					}
+				},
+			}
+		}
 		// MuiOutlinedInput: {
 		// 	styleOverrides: {
 		// 		root: {

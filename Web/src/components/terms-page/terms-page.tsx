@@ -1,5 +1,5 @@
 import { TabContext, TabList, TabPanel } from '@mui/lab';
-import { Box, Tab, Typography } from '@mui/material';
+import { Box, Tab } from '@mui/material';
 import React from 'react';
 import {
 	EDITS,
@@ -7,7 +7,7 @@ import {
 	TERMS_OF_COOPERATION,
 	WORK_STAGES,
 } from '../../constants';
-import { TopMenu } from '../shared/top-menu';
+import { TopSection } from '../shared/top-section';
 import { InfoArticle } from './info-article';
 import { PriceTabs } from './price-tabs';
 import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-on-appear';
@@ -18,7 +18,7 @@ export const TermsPage = () => {
 	return (
 		<>
 			<Box>
-				<TopMenu currentPage={'Terms&Price'} />
+				<TopSection currentPage={'Terms&Price'} />
 			</Box>
 			<WithFadeEffectOnAppearChildren>
       <Box display={'flex'} alignItems='center' flexDirection={'column'}>

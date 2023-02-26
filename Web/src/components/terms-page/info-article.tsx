@@ -1,4 +1,4 @@
-import { Typography, Box, Paper, useTheme, useMediaQuery } from '@mui/material';
+import { Typography, Box, useTheme, useMediaQuery } from '@mui/material';
 import React from 'react';
 
 export const InfoArticle = (props) => {
@@ -8,7 +8,10 @@ export const InfoArticle = (props) => {
 	const orderedListItems = props.article.orderedList ? (
 		<ol>
 			{props.article.orderedList.map((item, index) => (
-				<Typography variant='body2' key={index}>
+				<Typography
+					variant='body2'
+					key={index}
+				>
 					<li>{item}</li>
 				</Typography>
 			))}
@@ -18,7 +21,10 @@ export const InfoArticle = (props) => {
 	const unorderedListItems = props.article.unorderedList ? (
 		<ul>
 			{props.article.unorderedList.map((item, index) => (
-				<Typography variant='body2' key={index}>
+				<Typography
+					variant='body2'
+					key={index}
+				>
 					<li>{item}</li>
 				</Typography>
 			))}
@@ -30,29 +36,24 @@ export const InfoArticle = (props) => {
 			<Typography
 				variant='h5'
 				textAlign={'center'}
+				fontWeight={900}
 				sx={{ textTransform: 'uppercase' }}
 			>
 				{props.article.header}
 			</Typography>
 			<Box
 				display={'flex'}
-				justifyContent={'center'} 
+				justifyContent={'center'}
 			>
-				{/* <Paper
-					elevation={10}
-					sx={{ display: 'flex', justifyContent: 'center', width: '60%' }}
-				> */}
 				<Box
 					width={smallScreen ? '100%' : '70%'}
 					display={'flex'}
 					justifyContent={'flex-start'}
-					// margin={5}
 				>
 					<Typography variant='body2'>{props.article.text}</Typography>
 					{orderedListItems}
 					{unorderedListItems}
 				</Box>
-				{/* </Paper> */}
 			</Box>
 		</>
 	);

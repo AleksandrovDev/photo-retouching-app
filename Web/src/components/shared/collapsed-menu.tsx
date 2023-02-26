@@ -1,14 +1,20 @@
 import { Box, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import React from 'react';
-import { PAGES } from '../../constants';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Link as RouterLink } from 'react-router-dom';
+import { MenuProps } from './horizontal-menu';
 
 // TODO: Add selection for the current page
 
-const CollapsedMenu = () => {
-	console.log('render collapsed menu')
-	const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
+interface CollapsedMenuProps extends Pick<MenuProps, 'pages' | 'currentPage'> {}
+
+const CollapsedMenu = (props: CollapsedMenuProps) => {
+	const { currentPage, pages } = props;
+	console.log('render collapsed menu');
+	console.log(currentPage, pages);
+	const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(
+		null
+	);
 
 	const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
 		setAnchorElNav(event.currentTarget);
@@ -48,20 +54,21 @@ const CollapsedMenu = () => {
 					flexDirection: 'row-reverse',
 				}}
 			>
-				{PAGES.map((page) => (
-						<MenuItem
-							component={RouterLink}
-							key={page.name}
-							onClick={handleCloseNavMenu}
-							to={page.href}
+				{pages.map((page) => (
+					<MenuItem
+						component={RouterLink}
+						key={page.name}
+						onClick={handleCloseNavMenu}
+						to={page.href}
+						selected={page.name === currentPage}
+					>
+						<Typography
+							textAlign='center'
+							color='secondary.main'
 						>
-							<Typography
-								textAlign='center'
-								color='secondary.main'
-							>
-								{page.name}
-							</Typography>
-						</MenuItem>
+							{page.name}
+						</Typography>
+					</MenuItem>
 				))}
 			</Menu>
 		</Box>

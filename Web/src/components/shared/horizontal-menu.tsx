@@ -1,19 +1,38 @@
 import { Box, Button, Typography } from '@mui/material';
 import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
+import { MenuItem } from '../../constants';
 
-function HorizontalMenu({ pages, justifyContent, buttonColor, currentPage }) {
-	console.log('Horizontal menu rendering')
+export type Colors =
+	| 'inherit'
+	| 'primary'
+	| 'secondary'
+	| 'success'
+	| 'error'
+	| 'info'
+	| 'warning';
+
+export interface MenuProps {
+	pages: MenuItem[];
+	currentPage?: string;
+	justifyContent?: string;
+	buttonColor: Colors;
+}
+
+function HorizontalMenu(props: MenuProps) {
+	const { pages, buttonColor, currentPage } = props;
+
+	console.log('Horizontal menu rendering');
 	return (
 		<Box
 			sx={{
 				flexGrow: 1,
 				display: (theme) => ({
 					display: 'flex',
-					[theme.breakpoints.down('md')]: {display: 'none' }}),
+					[theme.breakpoints.down('md')]: { display: 'none' },
+				}),
 				flexDirection: 'row-reverse',
 				mr: 1,
-				justifyContent: { justifyContent },
 			}}
 		>
 			{pages.map((page) => (
@@ -25,7 +44,9 @@ function HorizontalMenu({ pages, justifyContent, buttonColor, currentPage }) {
 					sx={{ my: 1, display: 'block' }}
 				>
 					<Typography
-						color={(theme) => page.name === currentPage ? theme.palette.accent.main : ''}
+						color={(theme) =>
+							page.name === currentPage ? theme.palette.accent.main : ''
+						}
 						variant='h6'
 						letterSpacing={'0.3rem'}
 					>

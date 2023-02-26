@@ -1,5 +1,5 @@
 import React from 'react';
-import { MainImageSection, HomePageTopMenu } from '.';
+import { MainImageSection, HomePageTopSection } from '.';
 import { Stack } from '@mui/material';
 import { Footer } from '../shared/footer';
 
@@ -8,7 +8,7 @@ export function Homepage() {
 	// TODO: Add button to homepage to quickly go to portfolio without clicking on menu
 	return (
 		<Stack height={'100vh'}>
-			<HomePageTopMenu />
+			<HomePageTopSection />
 			<MainImageSection />
 			<Footer darkBackground isSticky={false}/>
 		</Stack>

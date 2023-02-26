@@ -1,2 +1,2 @@
 export { MainImageSection } from "./main-image-section";
-export { HomePageTopMenu } from "./homepage-topmenu";
+export { HomePageTopSection } from "./homepage-top-section";
