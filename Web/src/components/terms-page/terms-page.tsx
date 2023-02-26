@@ -10,7 +10,7 @@ import {
 import { TopMenu } from '../shared/top-menu';
 import { InfoArticle } from './info-article';
 import { PriceTabs } from './price-tabs';
-import { CSSTransition } from 'react-transition-group';
+import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-on-appear';
 
 export const TermsPage = () => {
 	const [currentTab, setCurrentTab] = React.useState('0');
@@ -20,12 +20,7 @@ export const TermsPage = () => {
 			<Box>
 				<TopMenu currentPage={'Terms&Price'} />
 			</Box>
-			<CSSTransition
-		appear={true}
-		in={true}
-		timeout={2000}
-		classNames='my-node'
-	>
+			<WithFadeEffectOnAppearChildren>
       <Box display={'flex'} alignItems='center' flexDirection={'column'}>
 			<TabContext value={currentTab}>
 				<TabList
@@ -57,7 +52,7 @@ export const TermsPage = () => {
 				</TabPanel>
 			</TabContext>
       </Box>
-			</CSSTransition>
+			</WithFadeEffectOnAppearChildren>
 		</>
 	);
 };

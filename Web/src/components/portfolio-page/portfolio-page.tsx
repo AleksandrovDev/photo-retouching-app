@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Stack, useMediaQuery, useTheme } from '@mui/material';
-import HorizontalMenu from '../homepage/horizontal-menu';
+import HorizontalMenu from '../shared/horizontal-menu';
 import Gallery from '../shared/gallery';
 import Logo from '../shared/logo';
 

@@ -4,7 +4,7 @@ import { homepagePictures } from '../../media/homepage-pictures';
 import { Box, Button } from '@mui/material';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
-import { CSSTransition } from 'react-transition-group';
+import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-on-appear';
 
 enum Direction {
 	LEFT = 'left',
@@ -12,6 +12,7 @@ enum Direction {
 }
 
 export function MainImageSection() {
+	// TODO: Add logger for whoole app, to disable logs in PROD
 	console.log('rendering main image section');
 
 	const [backgroundPictureIndex, setBackgroundPictureIndex] = useState(0);
@@ -55,12 +56,7 @@ export function MainImageSection() {
 			backgroundPicture={homepagePictures[backgroundPictureIndex]}
 			preloadedImages={[preloadedNextImage, preloadedPreviousImage]}
 		>
-			<CSSTransition
-				appear={true}
-				in={true}
-				timeout={2000}
-				classNames='my-node'
-			>
+			<WithFadeEffectOnAppearChildren>
 				<Box // align arrows always in center
 					position={'absolute'}
 					padding={{ xs: 'auto', md: 'auto' }}
@@ -89,7 +85,7 @@ export function MainImageSection() {
 						></KeyboardArrowRightIcon>
 					</Button>
 				</Box>
-			</CSSTransition>
+			</WithFadeEffectOnAppearChildren>
 		</ViewPortContainer>
 	);
 }

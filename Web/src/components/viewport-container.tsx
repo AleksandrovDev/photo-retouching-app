@@ -30,7 +30,7 @@ export function ViewPortContainer({
 			}}
 		>
 			{preloadedImages.map((preloadedImage) => (
-				<div style={{ backgroundImage: `url(${preloadedImage})` }}></div>
+				<div key={preloadedImage} style={{ backgroundImage: `url(${preloadedImage})` }}></div>
 			))}
 		</Box>
 	);

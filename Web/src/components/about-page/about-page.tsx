@@ -1,9 +1,9 @@
 import { Box, Container, Stack, Typography } from '@mui/material';
 import React from 'react';
-import { Footer } from '../homepage/footer';
+import { Footer } from '../shared/footer';
 import { TopMenu } from '../shared/top-menu';
 import photo from '../../media/pictures/IMG_9042.JPG';
-import { CSSTransition } from 'react-transition-group';
+import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-on-appear';
 
 export const AboutPage = () => {
 	return (
@@ -11,12 +11,7 @@ export const AboutPage = () => {
 			<Box>
 				<TopMenu currentPage='About' />
 			</Box>
-			<CSSTransition
-				appear={true}
-				in={true}
-				timeout={2000}
-				classNames='my-node'
-			>
+			<WithFadeEffectOnAppearChildren>
 				<Container>
 					<Typography variant='h1'>About Me</Typography>
 					<Stack
@@ -56,7 +51,6 @@ export const AboutPage = () => {
 								hyphens: 'auto',
 							}}
 						>
-							{/* <Typography variant='h1'>About me</Typography> */}
 							<Typography
 								variant='body1'
 								fontSize={'1rem'}
@@ -76,7 +70,7 @@ export const AboutPage = () => {
 						</Box>
 					</Stack>
 				</Container>
-			</CSSTransition>
+			</WithFadeEffectOnAppearChildren>
 			<Footer darkBackground={false} />
 		</>
 	);

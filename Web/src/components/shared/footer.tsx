@@ -2,9 +2,9 @@ import { Box, Button, Typography, useMediaQuery, useTheme } from '@mui/material'
 import React from 'react';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import EmailIcon from '@mui/icons-material/Email';
-import { CSSTransition } from 'react-transition-group';
 import './footer.css';
 import { CONTACTS } from '../../constants';
+import { WithFadeEffectOnAppearChildren } from './HOCs/with-fade-effect-on-appear';
 
 export const Footer = ({ darkBackground, isSticky = true }) => {
 	const theme = useTheme();
@@ -18,12 +18,7 @@ export const Footer = ({ darkBackground, isSticky = true }) => {
 			color={'white'}
 			sx={{ bottom: '0%' }}
 		>
-			<CSSTransition
-				appear={true}
-				in={true}
-				timeout={2000}
-				classNames='my-node'
-			>
+				<WithFadeEffectOnAppearChildren>
 				<Box
 					bgcolor={darkBackground ? '#ffffff22' : '#fafafa'}
 					padding={5}
@@ -84,7 +79,7 @@ export const Footer = ({ darkBackground, isSticky = true }) => {
 						</Box>
 					</Box>
 				</Box>
-			</CSSTransition>
+				</WithFadeEffectOnAppearChildren>
 		</Box>
 	);
 };

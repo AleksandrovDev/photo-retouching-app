@@ -1,22 +1,26 @@
 import { createTheme, responsiveFontSizes } from '@mui/material/styles';
 import React from 'react';
-import { Link as RouterLink, LinkProps as RouterLinkProps } from 'react-router-dom';
+import {
+	Link as RouterLink,
+	LinkProps as RouterLinkProps,
+} from 'react-router-dom';
 import { LinkProps } from '@mui/material/Link';
 import { ImageListItemBarProps } from '@mui/material';
 import { colors } from './default-colors';
 
-const LinkBehavior = React.forwardRef<HTMLAnchorElement, Omit<RouterLinkProps, 'to'> & { href: RouterLinkProps['to'] }>(
-	(props, ref) => {
-		const { href, ...other } = props;
-		return (
-			<RouterLink
-				ref={ref}
-				to={href}
-				{...other}
-			/>
-		);
-	}
-);
+const LinkBehavior = React.forwardRef<
+	HTMLAnchorElement,
+	Omit<RouterLinkProps, 'to'> & { href: RouterLinkProps['to'] }
+>((props, ref) => {
+	const { href, ...other } = props;
+	return (
+		<RouterLink
+			ref={ref}
+			to={href}
+			{...other}
+		/>
+	);
+});
 
 declare module '@mui/material/styles' {
 	interface Palette {
@@ -45,8 +49,7 @@ let defaultTheme = createTheme({
 		// },
 		text: {
 			primary: colors.textDark,
-			
-		}
+		},
 	},
 	breakpoints: {
 		values: {
@@ -55,7 +58,7 @@ let defaultTheme = createTheme({
 			md: 720,
 			sm: 600,
 			xs: 400,
-		}
+		},
 	},
 	typography: {
 		fontFamily: 'LibreBaskerville-Regular',
@@ -74,21 +77,21 @@ let defaultTheme = createTheme({
 			letterSpacing: '.3rem',
 			fontWeight: 'normal',
 			textAlign: 'center',
-			marginBottom: '1rem'
+			marginBottom: '1rem',
 		},
 		h3: {
 			fontSize: '2rem',
 			letterSpacing: '.3rem',
 			fontWeight: 'normal',
 			textAlign: 'center',
-			marginBottom: '1rem'
+			marginBottom: '1rem',
 		},
 		h4: {
 			fontSize: '1.5rem',
 			letterSpacing: '.3rem',
 			fontWeight: 'normal',
 			textAlign: 'center',
-			marginBottom: '1rem'
+			marginBottom: '1rem',
 		},
 		h5: {
 			fontWeight: 700,
@@ -134,33 +137,39 @@ let defaultTheme = createTheme({
 		MuiCheckbox: {
 			styleOverrides: {
 				root: {
-					"&.Mui-checked": {
-						color: colors.accentBlue
-					}
+					'&.Mui-checked': {
+						color: colors.accentBlue,
+					},
 				},
-			}
+			},
+		},
+		MuiToolbar: {
+			styleOverrides: {
+				dense: {
+					minHeight: 'auto',
+				}
+			},
 		},
 		MuiTab: {
 			styleOverrides: {
 				root: {
 					'&.Mui-selected': {
 						color: colors.accentBlue,
-					}
-				}
-			}
-		}
-		,
+					},
+				},
+			},
+		},
 		MuiListSubheader: {
 			styleOverrides: {
 				root: {
 					padding: 0,
-					margin:10,
+					margin: 10,
 					width: 'auto',
 					fontSize: '1.5m',
-					whiteSpace: 'nowrap'
-				}
-			}
-		}
+					whiteSpace: 'nowrap',
+				},
+			},
+		},
 		// MuiOutlinedInput: {
 		// 	styleOverrides: {
 		// 		root: {

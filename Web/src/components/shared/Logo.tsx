@@ -3,7 +3,12 @@ import React from "react";
 import { Link as RouterLink } from 'react-router-dom'
 import { LOGO_NAME } from "../../constants";
 
-function Logo() {
+interface LogoProps {
+  color?: string;
+}
+
+function Logo(props: LogoProps) {
+  const {color = 'inherit'} = props;
   console.log('Logo rendering')
 
   return (
@@ -14,7 +19,7 @@ function Logo() {
             mr: 2,
             ml: 2,
             display: { xs: 'flex', md: 'flex' },
-            color: 'inherit',
+            color,
             textAlign: 'center'
           }}
         >

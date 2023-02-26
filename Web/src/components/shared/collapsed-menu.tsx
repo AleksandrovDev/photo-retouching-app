@@ -4,6 +4,8 @@ import { PAGES } from '../../constants';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Link as RouterLink } from 'react-router-dom';
 
+// TODO: Add selection for the current page
+
 const CollapsedMenu = () => {
 	console.log('render collapsed menu')
 	const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
