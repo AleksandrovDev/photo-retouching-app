@@ -21,7 +21,7 @@ export function PortfolioPage() {
 	const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
 	React.useEffect(() => {
-		fetch(`${API_URL}photos`)
+		fetch(`${API_URL}/photos`)
 			.then((data) => data.json())
 			.then((allPhotos) => {
 				setAllPhotos(allPhotos);

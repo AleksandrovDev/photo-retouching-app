@@ -34,7 +34,7 @@ function BottomGallerySlider({ photos, onClickHandler, selectedPhoto }) {
 								onClickHandler(photo);
 								ref.current?.scrollIntoView({ behavior: 'auto', inline: 'center' });
 							}}
-							src={`${API_URL}${photo.linkAfter}`}
+							src={`${API_URL}/${photo.linkAfter}`}
 							style={{ objectFit: 'contain', border: isSelected ? '1px solid white' : 'none' }}
 							height={'95%'}
 						></img>

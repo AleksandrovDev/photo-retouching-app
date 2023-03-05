@@ -4,5 +4,8 @@
     "module": "commonjs",
     "esModuleInterop": true,
     "target": "ES5",
+    "strict": false,
   }
 }
+
+// TODO: enable strict flag

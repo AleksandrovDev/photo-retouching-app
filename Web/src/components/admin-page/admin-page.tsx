@@ -39,7 +39,7 @@ export const AdminPage = observer(() => {
 									<img
 										width={50}
 										height={50}
-										src={`${API_URL}${params.value}`}
+										src={`${API_URL}/${params.value}`}
 										alt={'After'}
 									/>
 								);

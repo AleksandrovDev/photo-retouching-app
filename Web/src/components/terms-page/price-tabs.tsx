@@ -1,5 +1,5 @@
 import { TabContext, TabList, TabPanel } from '@mui/lab';
-import { Box, Tab, Tabs, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Tab, Typography, useMediaQuery, useTheme } from '@mui/material';
 import React from 'react';
 import { RETOUCH_TYPES } from '../../constants';
 
@@ -11,7 +11,7 @@ export const PriceTabs = () => {
 	const theme = useTheme();
 	const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
-	const handleTabChange = (e, value) => {
+	const handleTabChange = (_, value) => {
 		setCurrentTab(value);
 	};
 

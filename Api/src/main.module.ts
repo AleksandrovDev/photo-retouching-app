@@ -9,6 +9,7 @@ import { EntityTypesModule } from './app-modules/entity-types/entity-types.modul
 import { configuration } from './configs/configuration';
 import { typeOrmAsyncConfig } from './configs/typeorm.config';
 import { ColumnsModule } from './app-modules/columns/columns.module';
+import { AuthenticationModule } from './app-modules/authentication/authentication/authentication.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { ColumnsModule } from './app-modules/columns/columns.module';
     PhotosModule,
     EntityTypesModule,
     ColumnsModule,
+    AuthenticationModule,
   ],
   controllers: [],
   providers: [],

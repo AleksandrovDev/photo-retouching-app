@@ -73,7 +73,7 @@ export function ImageComparisonSlider({ photo }) {
 							height={'100%'}
 							width={'100%'}
 							onLoad={() => setLoadingStateBefore(false)}
-							src={`${API_URL}${photo.linkBefore}`}
+							src={`${API_URL}/${photo.linkBefore}`}
 							loading={'lazy'}
 							style={{ objectFit: 'contain' }}
 						/>
@@ -94,7 +94,7 @@ export function ImageComparisonSlider({ photo }) {
 							width={'100%'}
 							loading={'lazy'}
 							onLoad={() => setLoadingStateAfter(false)}
-							src={`${API_URL}${photo.linkAfter}`}
+							src={`${API_URL}/${photo.linkAfter}`}
 							style={{ objectFit: 'contain' }}
 						/>
 						<figcaption style={{ ...sxStyles, right: '12px' }}>After</figcaption>

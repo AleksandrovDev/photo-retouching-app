@@ -176,14 +176,14 @@ let defaultTheme = createTheme({
 					}
 				},
 			}
+		},
+		MuiSvgIcon: {
+			styleOverrides: {
+				root: {
+					width: '0.5em'
+				}
+			}
 		}
-		// MuiOutlinedInput: {
-		// 	styleOverrides: {
-		// 		root: {
-		// 			color: 'red'
-		// 		}
-		// 	}
-		// }
 	},
 });
 
