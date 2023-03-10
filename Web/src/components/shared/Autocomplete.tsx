@@ -9,6 +9,8 @@ export interface AutocompleteProps {
 	selectedValue?: any;
 }
 
+// TODO: When click on arrow to select categories set focus on autocomplete
+
 function Autocomplete(props: AutocompleteProps) {
 	const { onChangeHandler, options, loading, label } = props;
 	console.log('Autocomplete rendering');
@@ -25,6 +27,7 @@ function Autocomplete(props: AutocompleteProps) {
 				e.stopPropagation();
 				onChangeHandler && onChangeHandler(e, value);
 			}}
+			// onBlur={(e) => console.log('abluuuur')}
 			onClose={(e) => e.stopPropagation()}
 			options={options}
 			getOptionLabel={(option: any) => option?.name}

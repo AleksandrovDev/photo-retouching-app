@@ -1,19 +1,23 @@
 import React from 'react';
+import { Category } from '../../../business/categories/category';
 import { API_URL } from '../../../constants';
 import Autocomplete from '../../shared/Autocomplete';
 
 export interface CategoryAutocompleteProps {
 	onChangeHandler: (e, value) => void;
-	setDefaultValue: boolean;
+	initialValue: Category;
 }
 
-export const CategoryAutocomplete = (props) => {
+export const CategoryAutocomplete = (props: CategoryAutocompleteProps) => {
+	console.log(props);
 	const { onChangeHandler, initialValue } = props;
 
 	console.log('categoryAutocomplete rendering');
 	const [loading, setLoading] = React.useState(true);
 	const [categories, setCategories] = React.useState([]);
-
+	
+	// TODO: Replace with react query
+	
 	React.useEffect(() => {
 		const fetchCategories = async () => {
 			const resCategories = await fetch(`${API_URL}/categories`);
