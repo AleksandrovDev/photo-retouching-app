@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Stack, useMediaQuery, useTheme } from '@mui/material';
-import Gallery from '../shared/gallery';
+import Gallery from '../shared/Gallery';
 
 import { API_URL } from '../../constants';
 import GalleryBackdrop from './gallery-backdrop';

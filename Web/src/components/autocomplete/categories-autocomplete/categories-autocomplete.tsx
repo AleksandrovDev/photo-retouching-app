@@ -1,6 +1,6 @@
 import React from 'react';
 import { API_URL } from '../../../constants';
-import Autocomplete from '../../shared/autocomplete';
+import Autocomplete from '../../shared/Autocomplete';
 
 export interface CategoryAutocompleteProps {
 	onChangeHandler: (e, value) => void;

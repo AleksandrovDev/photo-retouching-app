@@ -1,6 +1,6 @@
 import { AppBar, Toolbar } from '@mui/material';
 import React from 'react';
-import Logo from './logo';
+import Logo from './Logo';
 import { NavBar } from './nav-bar';
 
 interface TopMenuProps {
