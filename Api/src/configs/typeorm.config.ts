@@ -24,7 +24,9 @@ export const typeOrmAsyncConfig: TypeOrmModuleAsyncOptions = {
   inject: [ConfigService],
 };
 
-config({path: `${process.cwd()}/src/configs/envs/${process.env.NODE_ENV}.env`});
+config({
+  path: `${process.cwd()}/src/configs/envs/${process.env.NODE_ENV}.env`,
+});
 
 const configService = new ConfigService();
 
@@ -39,4 +41,3 @@ export const typeOrmConfig: DataSourceOptions = {
   migrations: ['dist/db/migrations/*.js'],
   logging: false,
 };
-
