@@ -1,4 +1,7 @@
-function photoRowsMapper(photo) {
+import { Category } from "../../business/categories/category";
+import { Photo } from "../../business/photos/photo";
+
+function photoRowsMapper(photo: Photo) {
 	return {
 		id: photo.id,
 		name: photo.name,
@@ -9,7 +12,7 @@ function photoRowsMapper(photo) {
 	};
 }
 
-function categoryRowsMapper(category) {
+function categoryRowsMapper(category: Category) {
 	return {
 		id: category.id,
 		name: category.name,

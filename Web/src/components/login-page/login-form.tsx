@@ -5,20 +5,28 @@ import PersonIcon from '@mui/icons-material/Person';
 import KeyIcon from '@mui/icons-material/Key';
 import axios from 'axios';
 import { API_URL } from '../../constants';
+import { useLocalStorage } from '../../hooks/useLocalStorage';
 
 // TODO: create component for input text field
 // TODO: encrypt password before sending
 // TODO: add user creation in admin panel
 
-export const LoginForm = () => {
+export const LoginForm = ({setUser}) => {
+	const [token, setToken] = useLocalStorage('token', null);
+
 	const formik = useFormik({
 		initialValues: { userName: '', password: '' },
 		onSubmit: async (values, { setSubmitting }) => {
       // send data
       const res = await axios.post(`${API_URL}/login`, values);
-      console.log(res.data);
-      setTimeout(() => setSubmitting(false), 1000);
+			const {login: returnedLogin, token} = res.data;
 
+			if (returnedLogin && token) {
+				setToken(token);
+				setUser(returnedLogin);
+			}
+
+      setTimeout(() => setSubmitting(false), 1000);
 		},
 	});
 
@@ -38,12 +46,16 @@ export const LoginForm = () => {
 					sx={{ fieldset: { borderColor: 'primary.main' } }}
 					value={formik.values.userName}
 					onChange={formik.handleChange}
+					id={'username'}
 				></TextField>
 				<TextField
 					label='Password'
+					id='password'
 					variant='outlined'
-					name='userName'
+					name='password'
 					margin='dense'
+					value={formik.values.password}
+					onChange={formik.handleChange}
 					InputLabelProps={{ sx: { color: 'primary.main' } }}
 					InputProps={{
 						startAdornment: <KeyIcon sx={{ marginRight: '5px' }} />,

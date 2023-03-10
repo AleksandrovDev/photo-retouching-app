@@ -9,7 +9,9 @@ import { EntityTypesModule } from './app-modules/entity-types/entity-types.modul
 import { configuration } from './configs/configuration';
 import { typeOrmAsyncConfig } from './configs/typeorm.config';
 import { ColumnsModule } from './app-modules/columns/columns.module';
-import { AuthenticationModule } from './app-modules/authentication/authentication/authentication.module';
+import { UsersModule } from './app-modules/users/users.module';
+import { JwtModule } from '@nestjs/jwt';
+import { jwtConfig } from './configs/jwt.config';
 
 @Module({
   imports: [
@@ -18,6 +20,7 @@ import { AuthenticationModule } from './app-modules/authentication/authenticatio
       isGlobal: true,
       load: [configuration]
     }),
+    JwtModule.register(jwtConfig),
     TypeOrmModule.forRootAsync(typeOrmAsyncConfig),
     ServeStaticModule.forRoot({
       rootPath: join(process.cwd(), 'client'),
@@ -26,7 +29,7 @@ import { AuthenticationModule } from './app-modules/authentication/authenticatio
     PhotosModule,
     EntityTypesModule,
     ColumnsModule,
-    AuthenticationModule,
+    UsersModule,
   ],
   controllers: [],
   providers: [],

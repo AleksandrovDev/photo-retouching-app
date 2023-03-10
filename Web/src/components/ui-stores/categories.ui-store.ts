@@ -1,16 +1,11 @@
 import {
-	action,
-	computed,
 	makeAutoObservable,
-	makeObservable,
-	observable,
 	toJS,
 	when,
 } from 'mobx';
 import { UiStoreState } from '.';
 import { Category } from '../../business/categories/category';
 import { CategoriesDataStore } from '../data-stores/categories.data-store';
-import { PhotosDataStore } from '../data-stores/photos.data-store';
 
 export class CategoriesUiStore {
 	protected state: UiStoreState = UiStoreState.LOADING;

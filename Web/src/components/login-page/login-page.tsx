@@ -4,11 +4,11 @@ import { ViewPortSlideShow } from '../shared/viewport-slideshow';
 
 import { LoginForm } from './login-form';
 
-export const LoginPage = () => {
+export const LoginPage = (props) => {
 	return (
 		<Stack height={'100vh'}>
 			<ViewPortSlideShow>
-				<LoginForm />
+				<LoginForm {...props}/>
 			</ViewPortSlideShow>
 		</Stack>
 	);

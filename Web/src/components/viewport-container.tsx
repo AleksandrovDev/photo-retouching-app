@@ -29,7 +29,7 @@ export function ViewPortContainer({
 				backgroundColor: backgroundColor || 'primary.main',
 			}}
 		>
-			{preloadedImages.map((preloadedImage) => (
+			{preloadedImages && preloadedImages.map((preloadedImage) => (
 				<div key={preloadedImage} style={{ backgroundImage: `url(${preloadedImage})` }}></div>
 			))}
 		</Box>

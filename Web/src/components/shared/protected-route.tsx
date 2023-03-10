@@ -7,7 +7,7 @@ export const ProtectedRoute = ({ children }) => {
 	if (!user) {
 		console.log(user);
 		console.log('Not authenticated');
-		return <LoginPage />;
+		return <LoginPage setUser={setUser} />;
 	} else {
 		console.log(user)
 		return children;

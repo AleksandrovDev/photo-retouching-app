@@ -9,12 +9,16 @@ export class BaseApi<T> {
 		return res.data;
 	}
 
-  async post(postDto): Promise<T> {
-    const res = await axios.post(`${API_URL}/${this.path}`, postDto);
+  async post(postDto: any): Promise<T> {
+    const res = await axios.post(`${API_URL}/${this.path}`, postDto, {
+			headers: {
+				'Authorization': `Bearer ${JSON.parse(window.localStorage.getItem('token') ?? '')}`,
+			}
+		});
     return res.data;
   }
 
-	async patch(patchDto, id): Promise<T> {
+	async patch(patchDto: any, id: string): Promise<T> {
 		const res = await axios.patch(`${API_URL}/${this.path}/${id}`, patchDto, {
 			headers: {
 				'content-type': 'application/x-www-form-urlencoded'

@@ -12,7 +12,7 @@ export class CategoriesService {
     @InjectRepository(Category)
     private readonly categoryRepository: Repository<Category>,
   ) {}
-
+  
   async create(createCategoryDto: CreateCategoryDto): Promise<CategoryResponseDto | void> {
     const existingCategory = await this.categoryRepository.find({
       where: [

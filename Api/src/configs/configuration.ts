@@ -1,6 +1,6 @@
 export const configuration = () => {
   return {
-  NODE_ENV: process.env.NODE_ENV,
-  port: parseInt(process.env.PORT!, 10) || 1111,
-}
-}
+    NODE_ENV: process.env.NODE_ENV,
+    port: parseInt(process.env.PORT!, 10) || 1111,
+  };
+};

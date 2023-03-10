@@ -3,13 +3,13 @@ import { IsNotEmpty, IsString } from "class-validator";
 export class CreatePhotoDto {
   @IsString()
   @IsNotEmpty()
-  name: string;
+  name: string = '';
 
   @IsString()
   @IsNotEmpty()
-  categoryId: string;
+  categoryId: string = '';
 
   @IsString()
   @IsNotEmpty()
-  description: string;
+  description: string = '';
 }

@@ -7,7 +7,6 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Photo } from './entities/photo.entity';
 import { Category } from 'src/app-modules/categories/entities/category.entity';
-import { BasePhotoDto } from './dto/base-photo.dto';
 import { PhotoModel } from './dto/photo-model';
 
 @Injectable()
