@@ -30,6 +30,7 @@ export const Footer = ({ darkBackground, isSticky = true }) => {
 						display={'flex'}
 						width={'40%'}
 						justifyContent='space-around'
+						fontSize={'1.2em'}
 						sx={
 							(theme) => ({
 								flexWrap : 'nowrap',
@@ -45,9 +46,9 @@ export const Footer = ({ darkBackground, isSticky = true }) => {
 						<Box
 							display={'flex'}
 							alignItems='center'
+							
 						>
 							<EmailIcon
-								fontSize='inherit'
 								sx={{ marginRight: 1 }}
 							/>
 
@@ -55,7 +56,6 @@ export const Footer = ({ darkBackground, isSticky = true }) => {
 								variant='body1'
 								align='center'
 								marginRight={4}
-								fontSize={'1em'}
 							>
 								{CONTACTS.email}
 							</Typography>
@@ -66,12 +66,10 @@ export const Footer = ({ darkBackground, isSticky = true }) => {
 							alignItems='center'
 						>
 							<InstagramIcon
-								fontSize='inherit'
 								sx={{ marginRight: 1 }}
 							/>
 							<Typography
 								variant='body1'
-								fontSize={'1em'}
 								align='center'
 							>
 								{CONTACTS.instagram}
