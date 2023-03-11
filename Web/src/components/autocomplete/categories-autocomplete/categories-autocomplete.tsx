@@ -9,10 +9,10 @@ export interface CategoryAutocompleteProps {
 }
 
 export const CategoryAutocomplete = (props: CategoryAutocompleteProps) => {
-	console.log(props);
+	console.debug(props);
 	const { onChangeHandler, initialValue } = props;
 
-	console.log('categoryAutocomplete rendering');
+	console.debug('categoryAutocomplete rendering');
 	const [loading, setLoading] = React.useState(true);
 	const [categories, setCategories] = React.useState([]);
 	

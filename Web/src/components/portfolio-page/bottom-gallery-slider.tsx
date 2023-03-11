@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { API_URL } from '../../constants';
 
 function BottomGallerySlider({ photos, onClickHandler, selectedPhoto }) {
-	console.log('Bottom gallery render');
+	console.debug('Bottom gallery render');
 	const ref = useRef(null);
 
 	useEffect(() => {

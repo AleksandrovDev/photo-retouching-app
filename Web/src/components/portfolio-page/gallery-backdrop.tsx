@@ -11,7 +11,7 @@ export interface GalleryBackdropProps extends BackdropProps {
 }
 
 function GalleryBackdrop({open, onClickHandler, clickedPhoto, categoryPhotos}: GalleryBackdropProps) {
-  console.log('renderbackdrop')
+  console.debug('renderbackdrop')
   const [selectedPhoto, setSelectedPhoto] = React.useState(null);
 
   const bottomGalleryClickHandler = (photo: Photo) => {

@@ -18,7 +18,7 @@ export class CategoriesUiStore {
       () => categoriesDataStore.isReady,
       () => this.init(),
     )
-		console.log('constructor in categories ui store');
+		console.debug('constructor in categories ui store');
 	}
 
 	public async createCategory(createCategoryDto) {

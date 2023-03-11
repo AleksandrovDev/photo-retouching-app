@@ -19,7 +19,7 @@ function Logo(props: LogoProps) {
 	const theme = useTheme();
 	const smallScreen = useMediaQuery(theme.breakpoints.down('md'));
 
-	console.log('Logo rendering');
+	console.debug('Logo rendering');
 
 	return (
 		<Button

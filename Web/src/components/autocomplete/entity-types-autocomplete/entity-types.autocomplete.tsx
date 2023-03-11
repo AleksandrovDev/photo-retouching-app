@@ -7,7 +7,7 @@ export interface EntityTypesAutocompleteProps {
 }
 
 export const EntityTypesAutocomplete = (props: EntityTypesAutocompleteProps) => {
-  console.log('Entity types autocomplete renedering');
+  console.debug('Entity types autocomplete renedering');
 
   const store = React.useContext(AdminUiStoresContext);
 

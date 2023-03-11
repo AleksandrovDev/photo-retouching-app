@@ -9,9 +9,11 @@ import { Photo } from '../../business/photos/photo';
 import { TopSection } from '../shared/top-section';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
+import con from '../../utils/console'
 
 export function PortfolioPage() {
-  console.log('Portfolio page rendering');
+	console.debug(con);
+  con.log('Portfolio page rendering');
 
   const { isLoading, error, data } = useQuery({
     queryKey: ['photos'],
@@ -30,24 +32,20 @@ export function PortfolioPage() {
   const [category, setCategory] = React.useState(
     data?.length ? data[0].category : null,
   );
-  // TODO: Set category in category autocomplete
   const [selectedPhoto, setSelectedPhoto] = React.useState(null);
-
-  console.log(data);
 
   const theme = useTheme();
   const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
   const categoryPhotos = React.useMemo(() => {
-    console.log('Calculate category photots');
-    return isLoading
-      ? null
-      : data.filter((photo) => {
+    console.debug('Calculate category photots');
+    return data
+      ? data.filter((photo) => {
           return photo.category?.id === category?.id;
-        });
-  }, [category]);
+        })
+      : [];
+  }, [category, data]);
 
-  console.log(categoryPhotos);
   // remove backdrop render on category changing
 
   const backdropHandler = React.useCallback(

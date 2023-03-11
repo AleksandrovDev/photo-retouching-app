@@ -4,7 +4,7 @@ import { Stack } from '@mui/material';
 import { Footer } from '../shared/footer';
 
 export function Homepage() {
-	console.log('rendering homepage');
+	console.debug('rendering homepage');
 	// TODO: Add button to homepage to quickly go to portfolio without clicking on menu
 	return (
 		<Stack height={'100vh'}>

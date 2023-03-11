@@ -4,7 +4,7 @@ import { ViewPortSlideShow } from '../shared/viewport-slideshow';
 
 export function MainImageSection() {
 	// TODO: Add logger for whoole app, to disable logs in PROD
-	console.log('rendering main image section');
+	console.debug('rendering main image section');
 	return (
 		<ViewPortSlideShow>
 			<HomepageButtons />

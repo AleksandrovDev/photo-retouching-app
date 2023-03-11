@@ -19,7 +19,7 @@ export class PhotosDataStore {
   private async loadPhotos(): Promise<void> {
     try {
 			this.data = await this.photosStorage.getAll();
-			console.log('categories loaded in dadastore')
+			console.debug('categories loaded in dadastore')
 			this.state = DataStoreState.LOADED;
 		} catch (error) {
 			console.error('Unexpected error occured while loading categories', error);

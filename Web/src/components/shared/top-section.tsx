@@ -8,7 +8,7 @@ interface TopMenuProps {
 }
 
 export const TopSection = (props: TopMenuProps) => {
-	console.log('rendering top menu');
+	console.debug('rendering top menu');
 	return (
 		<AppBar
 			position='relative'

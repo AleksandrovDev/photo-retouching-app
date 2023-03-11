@@ -13,7 +13,7 @@ export class AdminDataStores {
     public readonly columnsDataStore: ColumnsDataStore,
     public readonly rowsDataStore: RowsDataStore,
   ) {
-    console.log('Admin Data store constructor')
+    console.debug('Admin Data store constructor')
   }
 }
 

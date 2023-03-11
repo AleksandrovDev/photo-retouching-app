@@ -10,12 +10,12 @@ export abstract class BaseDataStore<T> {
 	}
 
 	public init() {
-		console.log('Init base data store');
+		console.debug('Init base data store');
 		this.loadData();
 	}
 
   public async loadData(): Promise<void> {
-		console.log('Load data');
+		console.debug('Load data');
 		try {
 			this.data = await this.storage.getAll();
 			this.state = DataStoreState.LOADED;

@@ -5,7 +5,7 @@ import { PhotoForm } from "./photo-form"
 export const UpdatePhotoForm = (props) => {
   const uiStorages = React.useContext(AdminUiStoresContext);
   async function updatePhoto(data) {
-    console.log(data, 'updateing')
+    console.debug(data, 'updateing')
     const formData = new FormData();
     if (data.photoBefore) {
       formData.append('photoBefore', data.photoBefore, `${data.photoName}_before.jpg`);

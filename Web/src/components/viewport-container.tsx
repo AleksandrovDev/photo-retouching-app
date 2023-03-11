@@ -15,7 +15,7 @@ export function ViewPortContainer({
 	backgroundPicture,
 	preloadedImages,
 }: ViewPortContainerProps) {
-	console.log('rendering Viewport');
+	console.debug('rendering Viewport');
 
 	const pictureDiv = (
 		<Box

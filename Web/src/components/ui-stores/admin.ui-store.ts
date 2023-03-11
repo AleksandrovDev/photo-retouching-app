@@ -52,7 +52,7 @@ export class AdminUiStores {
 	}
 
 	updateSelectedRows() {
-		console.log('updating selected rows')
+		console.debug('updating selected rows')
 		when(
 			() => this.rowsUiStore.isReady,
 			() => {

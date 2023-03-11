@@ -37,7 +37,7 @@ export const ViewPortSlideShow = ({ children }) => {
 	}
 
 	React.useEffect(() => {
-		console.log('use effect');
+		console.debug('use effect');
 		const timerId = setInterval(() => handleArrowClick(Direction.RIGHT), 5000);
 
 		return () => clearInterval(timerId);

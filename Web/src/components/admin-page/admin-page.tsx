@@ -13,7 +13,7 @@ import { UpdateCategoryForm } from './forms/update-category-form';
 import { API_URL } from '../../constants';
 
 export const AdminPage = observer(() => {
-	console.log('Rendering admin page');
+	console.debug('Rendering admin page');
 	const uiStorages = React.useContext(AdminUiStoresContext);
 	const currentEntityTypeId = uiStorages.entityTypesUiStore.selectedEntityType?.id;
 
@@ -25,10 +25,10 @@ export const AdminPage = observer(() => {
 		return currentMapper(row)
 	});
 
-	console.log(rows, 'rows')
+	console.debug(rows, 'rows')
 	
 	const columns = uiStorages.columns;
-	console.log(columns, 'columns');
+	console.debug(columns, 'columns');
 
 	const columnsWithRenderFunctions = columns.map((column) => {
 		if (column.field.includes('link')) {

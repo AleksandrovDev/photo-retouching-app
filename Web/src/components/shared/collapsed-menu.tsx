@@ -10,8 +10,8 @@ interface CollapsedMenuProps extends Pick<MenuProps, 'pages' | 'currentPage'> {}
 
 const CollapsedMenu = (props: CollapsedMenuProps) => {
 	const { currentPage, pages } = props;
-	console.log('render collapsed menu');
-	console.log(currentPage, pages);
+	console.debug('render collapsed menu');
+	console.debug(currentPage, pages);
 	const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(
 		null
 	);

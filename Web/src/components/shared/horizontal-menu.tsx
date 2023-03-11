@@ -22,7 +22,7 @@ export interface MenuProps {
 function HorizontalMenu(props: MenuProps) {
 	const { pages, buttonColor, currentPage } = props;
 
-	console.log('Horizontal menu rendering');
+	console.debug('Horizontal menu rendering');
 	return (
 		<Box
 			sx={{

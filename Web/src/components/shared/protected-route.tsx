@@ -5,11 +5,11 @@ import { LoginPage } from '../login-page/login-page';
 export const ProtectedRoute = ({ children }) => {
 	const [user, setUser] = useLocalStorage('userName', null);
 	if (!user) {
-		console.log(user);
-		console.log('Not authenticated');
+		console.debug(user);
+		console.debug('Not authenticated');
 		return <LoginPage setUser={setUser} />;
 	} else {
-		console.log(user)
+		console.debug(user)
 		return children;
 	}
 };

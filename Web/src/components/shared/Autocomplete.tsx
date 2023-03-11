@@ -13,7 +13,7 @@ export interface AutocompleteProps {
 
 function Autocomplete(props: AutocompleteProps) {
 	const { onChangeHandler, options, loading, label } = props;
-	console.log('Autocomplete rendering');
+	console.debug('Autocomplete rendering');
 
 	return loading ? (
 		<Skeleton
@@ -27,18 +27,15 @@ function Autocomplete(props: AutocompleteProps) {
 				e.stopPropagation();
 				onChangeHandler && onChangeHandler(e, value);
 			}}
-			// onBlur={(e) => console.log('abluuuur')}
 			onClose={(e) => e.stopPropagation()}
 			options={options}
 			getOptionLabel={(option: any) => option?.name}
 			isOptionEqualToValue={(option, value) => option?.id === value?.id}
-			// defaultValue={options[0]}
 			disableClearable
 			value={props.selectedValue}
 			renderInput={(params) => (
 				<TextField
 					onSelect={(e) => e.stopPropagation()}
-					onClick={(e) => e.stopPropagation()}
 					variant='outlined'
 					{...params}
 					label={label}

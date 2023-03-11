@@ -7,7 +7,7 @@ import { NavBar } from '../shared/nav-bar';
 import { Divider, useMediaQuery, useTheme } from '@mui/material';
 
 export function HomePageTopSection() {
-	console.log('rendering top menu section');
+	console.debug('rendering top menu section');
 
 	const theme = useTheme();
 	const smallScreen = useMediaQuery(theme.breakpoints.down('md'));

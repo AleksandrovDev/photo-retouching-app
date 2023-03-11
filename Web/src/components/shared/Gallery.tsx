@@ -4,7 +4,7 @@ import { Photo } from '../../business/photos/photo';
 import { GalleryImage } from './gallery-image';
 
 function Gallery({ pictures, backdropHandler }) {
-	console.log('Gallery rendering');
+	console.debug('Gallery rendering');
 	const matches = useMediaQuery('(min-width:800px)');
 
 	return (

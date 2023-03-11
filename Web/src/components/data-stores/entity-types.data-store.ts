@@ -13,7 +13,7 @@ export class EntityTypesDataStore {
 	}
 
 	public init() {
-		console.log('Init entityTypes data store');
+		console.debug('Init entityTypes data store');
 		void this.loadEntityTypes();
 	}
 	
