@@ -6,7 +6,7 @@ import { ImageComparisonSlider } from "./image-comparison-slider";
 
 export interface GalleryBackdropProps extends BackdropProps {
   clickedPhoto: Photo;
-  categoryPhotos?: Photo[] | string;
+  categoryPhotos: Photo[];
   onClickHandler: () => void;
 }
 
@@ -14,9 +14,9 @@ function GalleryBackdrop({open, onClickHandler, clickedPhoto, categoryPhotos}: G
   console.debug('renderbackdrop')
   const [selectedPhoto, setSelectedPhoto] = React.useState(null);
 
-  const bottomGalleryClickHandler = (photo: Photo) => {
+  const bottomGalleryClickHandler = React.useCallback((photo: Photo) => {
 		setSelectedPhoto(photo);
-	};
+	},[]);
 
   return (
     <Backdrop
@@ -49,6 +49,7 @@ function GalleryBackdrop({open, onClickHandler, clickedPhoto, categoryPhotos}: G
 								width='70%'
 								display={'flex'}
 								alignItems='center'
+								justifyContent={'center'}
 							>
 								<BottomGallerySlider
 									onClickHandler={bottomGalleryClickHandler}

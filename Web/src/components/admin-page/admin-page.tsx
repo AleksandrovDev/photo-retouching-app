@@ -13,95 +13,104 @@ import { UpdateCategoryForm } from './forms/update-category-form';
 import { API_URL } from '../../constants';
 
 export const AdminPage = observer(() => {
-	console.debug('Rendering admin page');
-	const uiStorages = React.useContext(AdminUiStoresContext);
-	const currentEntityTypeId = uiStorages.entityTypesUiStore.selectedEntityType?.id;
+  console.debug('Rendering admin page');
+  const uiStorages = React.useContext(AdminUiStoresContext);
+  const currentEntityTypeId =
+    uiStorages.entityTypesUiStore.selectedEntityType?.id;
 
-	const [createBackdrop, setCreateBackdrop] = React.useState(false);
-	const [updateBackdrop, setUpdateBackdrop] = React.useState(false);
+  const [createBackdrop, setCreateBackdrop] = React.useState(false);
+  const [updateBackdrop, setUpdateBackdrop] = React.useState(false);
 
-	const rows = uiStorages.rows.map((row) => {
-		const currentMapper = mapper[currentEntityTypeId];
-		return currentMapper(row)
-	});
+  const rows = uiStorages.rows.map((row) => {
+    const currentMapper = mapper[currentEntityTypeId];
+    return currentMapper(row);
+  });
 
-	console.debug(rows, 'rows')
-	
-	const columns = uiStorages.columns;
-	console.debug(columns, 'columns');
+  console.debug(rows, 'rows');
 
-	const columnsWithRenderFunctions = columns.map((column) => {
-		if (column.field.includes('link')) {
-			return {
-				...column,
-				renderCell: (params) => {
-								return (
-									<img
-										width={50}
-										height={50}
-										src={`${API_URL}/${params.value}`}
-										alt={'After'}
-									/>
-								);
-							},
-			}
-		}
+  const columns = uiStorages.columns;
+  console.debug(columns, 'columns');
 
-		return column;
-	})
+  const columnsWithRenderFunctions = columns.map((column) => {
+    if (column.field.includes('link')) {
+      return {
+        ...column,
+        renderCell: (params) => {
+          return (
+            <img
+              width={50}
+              height={50}
+              src={`${API_URL}/${params.value}`}
+              alt={'After'}
+            />
+          );
+        },
+      };
+    }
 
-	const actions = [
-		{
-			name: 'create',
-			handleAction: () => setCreateBackdrop(true),
-		},
-		{
-			name: 'update',
-			handleAction: () => {setUpdateBackdrop(true)},
-		},
-		{
-			name: 'delete',
-			handleAction: () => uiStorages.deleteSelectedRows(),
-		},
-	];
+    return column;
+  });
 
-	
+  const actions = [
+    {
+      name: 'create',
+      handleAction: () => setCreateBackdrop(true),
+    },
+    {
+      name: 'update',
+      handleAction: () => {
+        setUpdateBackdrop(true);
+      },
+    },
+    {
+      name: 'delete',
+      handleAction: () => uiStorages.deleteSelectedRows(),
+    },
+  ];
 
-	return (
-		<>
-			<AdminHeader actions={actions} />
-			<Box display={'flex'}>
-				{createBackdrop ? (
-					<Backdrop
-						open={createBackdrop}
-						onClickHandler={() => setCreateBackdrop(false)}
-					>
-						{currentEntityTypeId === 'photo' ? <CreatePhotoForm /> : <CreateCategoryForm />}
-					</Backdrop>
-				) : null}
+  return (
+    <>
+      <AdminHeader actions={actions} />
+      <Box display={'flex'}>
+        {createBackdrop ? (
+          <Backdrop
+            open={createBackdrop}
+            // onClickHandler={() => setCreateBackdrop(false)}
+          >
+            {currentEntityTypeId === 'photo' ? (
+              <CreatePhotoForm onClose={() => setCreateBackdrop(false)} />
+            ) : (
+              <CreateCategoryForm />
+            )}
+          </Backdrop>
+        ) : null}
 
-				{updateBackdrop ? (
-					<Backdrop
-						open={updateBackdrop}
-						onClickHandler={() => setUpdateBackdrop(false)}
-					>
-						{currentEntityTypeId === 'photo' ? <UpdatePhotoForm /> : <UpdateCategoryForm />}
-					</Backdrop>
-				) : null}
+        {updateBackdrop ? (
+          <Backdrop
+            open={updateBackdrop}
+            onClickHandler={() => setUpdateBackdrop(false)}
+          >
+            {currentEntityTypeId === 'photo' ? (
+              <UpdatePhotoForm />
+            ) : (
+              <UpdateCategoryForm />
+            )}
+          </Backdrop>
+        ) : null}
 
-				{!uiStorages.photosUiStore.isReady ? (
-					<Skeleton
-						variant='rounded'
-						width={'100%'}
-						height={250}
-					/>
-				) : (
-					<DataGrid
-						rows={rows}
-						columns={columnsWithRenderFunctions}
-					/>
-				)}
-			</Box>
-		</>
-	);
+        {!uiStorages.photosUiStore.isReady ? (
+          <Skeleton
+            variant='rounded'
+            width={'100%'}
+            height={250}
+          />
+        ) : (
+          <DataGrid
+            rows={rows}
+            columns={columnsWithRenderFunctions}
+          />
+        )}
+      </Box>
+    </>
+  );
 });

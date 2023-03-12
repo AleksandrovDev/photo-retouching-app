@@ -9,23 +9,25 @@ import { Photo } from '../../business/photos/photo';
 import { TopSection } from '../shared/top-section';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
-import con from '../../utils/console'
+import con from '../../utils/console';
 
+// TODO: Make this component simplier
 export function PortfolioPage() {
-	console.debug(con);
+  console.debug(con);
   con.log('Portfolio page rendering');
 
   const { isLoading, error, data } = useQuery({
     queryKey: ['photos'],
-    queryFn: async () =>
+    queryFn: () =>
       axios.get(`${API_URL}/photos`).then((res) => {
+        console.debug('Fetched photos');
         const allPhotos = res.data;
         if (allPhotos.length) {
           setCategory(allPhotos[0].category);
         }
         return allPhotos;
       }),
-    staleTime: 10000,
+    staleTime: Infinity,
   });
 
   const [backdrop, setBackdrop] = React.useState(false);
@@ -37,6 +39,7 @@ export function PortfolioPage() {
   const theme = useTheme();
   const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
+  // TODO: Add endpoint get photos by category
   const categoryPhotos = React.useMemo(() => {
     console.debug('Calculate category photots');
     return data
@@ -46,20 +49,15 @@ export function PortfolioPage() {
       : [];
   }, [category, data]);
 
-  // remove backdrop render on category changing
+  const backdropHandler = React.useCallback((photo: Photo) => {
+    setSelectedPhoto(photo);
+    setBackdrop((backdrop) => !backdrop);
+  }, []);
 
-  const backdropHandler = React.useCallback(
-    (photo: Photo) => {
-      setSelectedPhoto(photo);
-      setBackdrop(!backdrop);
-    },
-    [backdrop],
-  );
-
-  const GalleryBackdropClickHandler = () => {
+  const GalleryBackdropClickHandler = React.useCallback(() => {
     setBackdrop(false);
     setSelectedPhoto(null);
-  };
+  }, []);
 
   const AutocompleteOnchangeHandler = React.useCallback((_, value: any) => {
     setCategory(value);
@@ -71,7 +69,7 @@ export function PortfolioPage() {
       <GalleryBackdrop
         open={backdrop}
         clickedPhoto={selectedPhoto}
-        categoryPhotos={isLoading ? '' : categoryPhotos}
+        categoryPhotos={categoryPhotos}
         onClickHandler={GalleryBackdropClickHandler}
       />
       <Stack
@@ -90,7 +88,7 @@ export function PortfolioPage() {
         </Box>
         <Box width={'90%'}>
           <Gallery
-            pictures={isLoading ? '' : categoryPhotos}
+            pictures={categoryPhotos}
             backdropHandler={backdropHandler}
           />
         </Box>

@@ -7,7 +7,7 @@ interface TopMenuProps {
 	currentPage: string;
 }
 
-export const TopSection = (props: TopMenuProps) => {
+export const TopSection = React.memo((props: TopMenuProps) => {
 	console.debug('rendering top menu');
 	return (
 		<AppBar
@@ -33,4 +33,4 @@ export const TopSection = (props: TopMenuProps) => {
 			</Toolbar>
 		</AppBar>
 	);
-};
+});

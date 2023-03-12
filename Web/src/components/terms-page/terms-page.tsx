@@ -44,8 +44,8 @@ export const TermsPage = () => {
 				</TabPanel>
 				<TabPanel value='1' sx={{width: '100%'}}>
 					<Box
-						display={'flex'}
-						justifyContent={'center'}
+						// display={'flex'}
+						// justifyContent={'center'}
 					>
 						<PriceTabs />
 					</Box>

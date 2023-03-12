@@ -148,6 +148,13 @@ let defaultTheme = createTheme({
 				}
 			},
 		},
+		MuiTabs: {
+			styleOverrides: {
+				scroller: {
+					overflow: 'visible!important',
+				}
+			}
+		},
 		MuiTab: {
 			styleOverrides: {
 				root: {
