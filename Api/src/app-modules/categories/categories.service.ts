@@ -12,8 +12,10 @@ export class CategoriesService {
     @InjectRepository(Category)
     private readonly categoryRepository: Repository<Category>,
   ) {}
-  
-  async create(createCategoryDto: CreateCategoryDto): Promise<CategoryResponseDto | void> {
+
+  async create(
+    createCategoryDto: CreateCategoryDto,
+  ): Promise<CategoryResponseDto | void> {
     const existingCategory = await this.categoryRepository.find({
       where: [
         {
@@ -31,7 +33,10 @@ export class CategoriesService {
       );
     }
 
-    const newCategory = this.categoryRepository.create({...createCategoryDto, id: createCategoryDto.name}); // TODO: handle with id or without id creation
+    const newCategory = this.categoryRepository.create({
+      ...createCategoryDto,
+      id: createCategoryDto.name,
+    }); // TODO: handle with id or without id creation
     const savedCategory = await this.categoryRepository.save(newCategory);
 
     return new CategoryResponseDto(savedCategory);
@@ -39,7 +44,9 @@ export class CategoriesService {
 
   async findAll(): Promise<CategoryResponseDto[]> {
     const categoryEntities = await this.categoryRepository.find();
-    const categories = categoryEntities.map((category) => new CategoryResponseDto(category));
+    const categories = categoryEntities.map(
+      (category) => new CategoryResponseDto(category),
+    );
     return categories;
   }
 
@@ -63,7 +70,7 @@ export class CategoriesService {
     const category = await this.categoryRepository.findOne({
       where: {
         id,
-      }
+      },
     });
     const updatedCategory = { ...category, ...updateCategoryDto };
 
@@ -76,7 +83,7 @@ export class CategoriesService {
     const category = await this.categoryRepository.find({
       where: {
         id,
-      }
+      },
     });
 
     await this.categoryRepository.softRemove(category);

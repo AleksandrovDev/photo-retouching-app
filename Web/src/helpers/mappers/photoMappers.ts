@@ -16,7 +16,7 @@ function categoryRowsMapper(category: Category) {
 	return {
 		id: category.id,
 		name: category.name,
-		key: category.id + category.name,
+		key: category.id + category.name + Math.random(),
 	};
 }
 

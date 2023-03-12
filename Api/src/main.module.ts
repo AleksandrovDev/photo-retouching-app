@@ -15,10 +15,11 @@ import { jwtConfig } from './configs/jwt.config';
 
 @Module({
   imports: [
+    // JwtModule.register(jwtConfig),
     ConfigModule.forRoot({
       envFilePath: `${process.cwd()}/src/configs/envs/${process.env.NODE_ENV}.env`,
       isGlobal: true,
-      load: [configuration]
+      load: [configuration],
     }),
     JwtModule.register(jwtConfig),
     TypeOrmModule.forRootAsync(typeOrmAsyncConfig),

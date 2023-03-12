@@ -12,6 +12,8 @@ import { UpdatePhotoForm } from './forms/update-photo-form';
 import { UpdateCategoryForm } from './forms/update-category-form';
 import { API_URL } from '../../constants';
 
+// Optimize performance for admin page
+
 export const AdminPage = observer(() => {
   console.debug('Rendering admin page');
   const uiStorages = React.useContext(AdminUiStoresContext);
@@ -21,12 +23,13 @@ export const AdminPage = observer(() => {
   const [createBackdrop, setCreateBackdrop] = React.useState(false);
   const [updateBackdrop, setUpdateBackdrop] = React.useState(false);
 
+  console.log(uiStorages.rows);
   const rows = uiStorages.rows.map((row) => {
     const currentMapper = mapper[currentEntityTypeId];
     return currentMapper(row);
   });
 
-  console.debug(rows, 'rows');
+  console.debug(currentEntityTypeId, rows, 'rows');
 
   const columns = uiStorages.columns;
   console.debug(columns, 'columns');
@@ -66,7 +69,9 @@ export const AdminPage = observer(() => {
       name: 'delete',
       handleAction: () => uiStorages.deleteSelectedRows(),
     },
-  ];
+  ]
+  
+  console.log(uiStorages.rows)
 
   return (
     <>
@@ -80,7 +85,7 @@ export const AdminPage = observer(() => {
             {currentEntityTypeId === 'photo' ? (
               <CreatePhotoForm onClose={() => setCreateBackdrop(false)} />
             ) : (
-              <CreateCategoryForm />
+              <CreateCategoryForm onClose={() => setCreateBackdrop(false)} />
             )}
           </Backdrop>
         ) : null}
@@ -98,7 +103,7 @@ export const AdminPage = observer(() => {
           </Backdrop>
         ) : null}
 
-        {!uiStorages.photosUiStore.isReady ? (
+        {!uiStorages.rowsUiStore.isReady ? (
           <Skeleton
             variant='rounded'
             width={'100%'}

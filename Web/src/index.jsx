@@ -19,12 +19,11 @@ export const queryClient = new QueryClient({
   //   }
   // }
 });
-console.debug(queryClient);
+// console.debug(queryClient);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
-  <React.StrictMode>
     <ThemeProvider theme={theme}>
       <ScopedCssBaseline>
         <QueryClientProvider client={queryClient}>
@@ -32,7 +31,6 @@ root.render(
         </QueryClientProvider>
       </ScopedCssBaseline>
     </ThemeProvider>
-  </React.StrictMode>,
 );
 
 // If you want to start measuring performance in your app, pass a function

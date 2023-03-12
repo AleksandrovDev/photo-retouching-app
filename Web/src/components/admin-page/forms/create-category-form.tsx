@@ -2,7 +2,7 @@ import { Box, TextField, Button, Typography } from "@mui/material";
 import React from "react";
 import { AdminUiStoresContext } from "../../ui-stores/admin.ui-store";
 
-export const CreateCategoryForm = () => {
+export const CreateCategoryForm = (props) => {
   const uiStorages = React.useContext(AdminUiStoresContext);
 
   const [categoryName, setCategoryName] = React.useState('');
@@ -28,8 +28,10 @@ export const CreateCategoryForm = () => {
 				variant='contained'
 				onClick={() => sendCreateRequest()}
 			>
-				Create Photo
+				Create Category
 			</Button>
+			
+			<Button variant='contained' onClick={props.onClose}>Close</Button>
 		</Box>
 	);
 };

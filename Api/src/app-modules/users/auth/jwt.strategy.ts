@@ -1,17 +1,20 @@
-import { ConfigService } from "@nestjs/config";
-import { PassportStrategy } from "@nestjs/passport";
-import { ExtractJwt, Strategy } from "passport-jwt";
+import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { PassportStrategy } from '@nestjs/passport';
+import { ExtractJwt, Strategy } from 'passport-jwt';
 
+@Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor() {
+  constructor(private readonly configService: ConfigService) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      ignoreExpiration: false,
-      secretOrKey: '388df3e9-7b8a-4e41-a98f-2e342fcfd769'
-    })
+      ignoreExpiration: true,
+      secretOrKey: configService.get('SECRET_KEY'), // TODO: get secrete here automatically from .env
+    });
+    console.log('hi');
   }
 
   async validate(payload: any) {
-    return {}
+    return {};
   }
 }

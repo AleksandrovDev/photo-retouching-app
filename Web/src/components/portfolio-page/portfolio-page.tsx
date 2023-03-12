@@ -13,7 +13,7 @@ import con from '../../utils/console';
 
 // TODO: Make this component simplier
 export function PortfolioPage() {
-  console.debug(con);
+  // console.debug(con);
   con.log('Portfolio page rendering');
 
   const { isLoading, error, data } = useQuery({

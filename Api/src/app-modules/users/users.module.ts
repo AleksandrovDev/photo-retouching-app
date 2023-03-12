@@ -8,8 +8,8 @@ import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User]), JwtModule.register(jwtConfig),],
+  imports: [TypeOrmModule.forFeature([User]), JwtModule.register(jwtConfig)],
   controllers: [UsersController],
-  providers: [UsersService, JwtStrategy]
+  providers: [UsersService, JwtStrategy],
 })
 export class UsersModule {}

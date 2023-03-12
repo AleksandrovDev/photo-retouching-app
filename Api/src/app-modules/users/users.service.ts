@@ -30,7 +30,7 @@ export class UsersService {
     const isValidated = await this.validate(user?.password!, password);
 
     if (!isValidated) {
-      return 'wrong password';
+      return 'wrong password'; // TODO: Add normal response
     }
 
     const jwtToken = jwt.sign(loginDto);
@@ -48,11 +48,9 @@ export class UsersService {
   }
 
   private async validate(hash: string, password: string) {
-    return (
-      bcrypt
-        .compare(password, hash)
-        // .then((res) => res)
-        .catch((err) => console.log(err.message))
-    );
+    console.log('asdas');
+    return bcrypt
+      .compare(password, hash)
+      .catch((err) => console.log(err.message));
   }
 }

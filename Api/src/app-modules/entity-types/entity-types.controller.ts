@@ -1,9 +1,20 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseGuards,
+} from '@nestjs/common';
 import { EntityTypesService } from './entity-types.service';
 import { CreateEntityTypeDto } from './dto/create-entity-type.dto';
 import { UpdateEntityTypeDto } from './dto/update-entity-type.dto';
 import { EntityTypeResponseDto } from './dto/entity-type-response.dto';
+import { AuthGuard } from '@nestjs/passport';
 
+@UseGuards(AuthGuard('jwt'))
 @Controller('entity-types')
 export class EntityTypesController {
   constructor(private readonly entityTypesService: EntityTypesService) {}
@@ -24,7 +35,10 @@ export class EntityTypesController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateEntityTypeDto: UpdateEntityTypeDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updateEntityTypeDto: UpdateEntityTypeDto,
+  ) {
     return this.entityTypesService.update(+id, updateEntityTypeDto);
   }
 
