@@ -1,5 +1,6 @@
 import { AppBar, Toolbar } from '@mui/material';
 import React from 'react';
+import { colors } from '../../themes/default-colors';
 import Logo from './Logo';
 import { NavBar } from './nav-bar';
 
@@ -25,7 +26,7 @@ export const TopSection = React.memo((props: TopMenuProps) => {
 					width: '100%',
 				}}
 			>
-				<Logo />
+				<Logo color={colors.dark} />
 				<NavBar
 					currentPage={props.currentPage}
 					buttonColor={'secondary'}

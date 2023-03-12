@@ -5,6 +5,7 @@ import Logo from '../shared/Logo';
 import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-on-appear';
 import { NavBar } from '../shared/nav-bar';
 import { Divider, useMediaQuery, useTheme } from '@mui/material';
+import { colors } from '../../themes/default-colors';
 
 export function HomePageTopSection() {
 	console.debug('rendering top menu section');
@@ -28,7 +29,7 @@ export function HomePageTopSection() {
 						justifyContent: {md: 'space-between', xs: 'space-around'},
 					}}
 				>
-					<Logo />
+					<Logo color={colors.white}/>
 					{smallScreen ? null : (
 						<Divider
 							variant='fullWidth'
