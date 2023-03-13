@@ -3,12 +3,13 @@ import { Box, Tab, Typography, useMediaQuery, useTheme } from '@mui/material';
 import React from 'react';
 import { RETOUCH_TYPES } from '../../constants';
 
-// TODO: Center price tab on click
+// TODO: Redesign prices, add examples at the beginning
 export const PriceTabs = () => {
+  console.debug('Rendering price tabs')
   const [currentTab, setCurrentTab] = React.useState('0');
 
-  // const theme = useTheme();
-  // const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+  const theme = useTheme();
+  const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
   const handleTabChange = (e, value) => {
     e.target.scrollIntoView({
@@ -21,7 +22,6 @@ export const PriceTabs = () => {
   };
 
   const sortedRetouchTypes = RETOUCH_TYPES.sort((a, b) => a.order - b.order);
-  console.log(currentTab);
 
   const tabs = sortedRetouchTypes.map((retouch, index) => {
     return (
@@ -43,7 +43,7 @@ export const PriceTabs = () => {
         justifyContent='center'
       >
         <Box
-          width='90%'
+          width={smallScreen ? '100%' : '70%'}
           display={'flex'}
           textAlign={'left'}
           flexDirection='column'

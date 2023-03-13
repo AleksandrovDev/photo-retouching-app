@@ -3,7 +3,7 @@ import axios from 'axios';
 import React from 'react';
 import { Category } from '../../../business/categories/category';
 import { API_URL } from '../../../constants';
-import Autocomplete from '../../shared/Autocomplete';
+import Autocomplete from '../../shared/autocomplete';
 
 export interface CategoryAutocompleteProps {
   onChangeHandler: (e, value) => void;

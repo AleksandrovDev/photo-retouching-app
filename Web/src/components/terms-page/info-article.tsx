@@ -2,6 +2,7 @@ import { Typography, Box, useTheme, useMediaQuery } from '@mui/material';
 import React from 'react';
 
 export const InfoArticle = (props) => {
+	console.debug('Rendering info article');
 	const theme = useTheme();
 	const smallScreen = useMediaQuery(theme.breakpoints.down('md'));
 

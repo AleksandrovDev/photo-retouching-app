@@ -1,7 +1,7 @@
 import * as React from 'react';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
-import Logo from '../shared/Logo';
+import Logo from '../shared/logo';
 import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-on-appear';
 import { NavBar } from '../shared/nav-bar';
 import { Divider, useMediaQuery, useTheme } from '@mui/material';

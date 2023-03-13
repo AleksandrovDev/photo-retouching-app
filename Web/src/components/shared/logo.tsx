@@ -27,7 +27,7 @@ function Logo(props: LogoProps) {
 	const smallScreen = useMediaQuery(theme.breakpoints.down('md'));
 
 	console.debug('Logo rendering');
-	console.log(color);
+	// console.log(color);
 	// TODO: Fix logo color on white background
 	return (
 		<Button

@@ -31,6 +31,7 @@ export class UsersService {
 
     if (!isValidated) {
       return 'wrong password'; // TODO: Add normal response
+      // TODO: Implement toastify with notifications
     }
 
     const jwtToken = jwt.sign(loginDto);

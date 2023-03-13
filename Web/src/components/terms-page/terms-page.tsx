@@ -12,7 +12,8 @@ import { InfoArticle } from './info-article';
 import { PriceTabs } from './price-tabs';
 import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-on-appear';
 
-export const TermsPage = () => {
+export const TermsPage = React.memo(() => {
+  console.debug('Rendering terms page');
   const [currentTab, setCurrentTab] = React.useState('0');
 
   return (
@@ -25,6 +26,8 @@ export const TermsPage = () => {
           display={'flex'}
           alignItems='center'
           flexDirection={'column'}
+          // width={'70%'}
+          
         >
           <TabContext value={currentTab}>
             <TabList
@@ -62,4 +65,4 @@ export const TermsPage = () => {
       </WithFadeEffectOnAppearChildren>
     </>
   );
-};
+});

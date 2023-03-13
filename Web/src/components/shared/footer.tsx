@@ -7,6 +7,7 @@ import { CONTACTS } from '../../constants';
 import { WithFadeEffectOnAppearChildren } from './HOCs/with-fade-effect-on-appear';
 
 export const Footer = ({ darkBackground, isSticky = true }) => {
+	console.debug('Rendering footer');
 	const theme = useTheme();
 	const smallScreen = useMediaQuery(theme.breakpoints.down('md'));
 
