@@ -13,7 +13,7 @@ export const Footer = ({ darkBackground, isSticky = true }) => {
 
 	return (
 		<Box
-			position={isSticky && smallScreen ? 'sticky' : 'absolute'}
+			position={isSticky ? 'sticky' : 'absolute'}
 			width={'100%'}
 			justifyContent={'center'}
 			color={'white'}
