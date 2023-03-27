@@ -1,20 +1,27 @@
-import React from 'react';
+import React, { SyntheticEvent } from 'react';
 import { Box, Stack, useMediaQuery, useTheme } from '@mui/material';
-import Gallery from '../shared/gallery';
+import { Gallery } from '../shared/gallery';
 
 import { API_URL } from '../../constants';
-import GalleryBackdrop from './gallery-backdrop';
+import { GalleryBackdrop } from './gallery-backdrop';
 import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
 import { Photo } from '../../business/photos/photo';
 import { TopSection } from '../shared/top-section';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import con from '../../utils/console';
+import { Category } from '../../business/categories/category';
 
+// TODO: Create HOC for api calls 
+// TODO: Practice render props
 // TODO: Make this component simplier
 export function PortfolioPage() {
   // console.debug(con);
   con.log('Portfolio page rendering');
+
+  // TODO: Add loading animation for whole loadings
+  
+  // TODO:  Replace axious with axios client
 
   const { isLoading, error, data } = useQuery({
     queryKey: ['photos'],
@@ -41,7 +48,7 @@ export function PortfolioPage() {
 
   // TODO: Add endpoint get photos by category
   const categoryPhotos = React.useMemo(() => {
-    console.debug('Calculate category photots');
+    console.debug('Calculate category photos');
     return data
       ? data.filter((photo) => {
           return photo.category?.id === category?.id;
@@ -49,17 +56,20 @@ export function PortfolioPage() {
       : [];
   }, [category, data]);
 
-  const backdropHandler = React.useCallback((photo: Photo) => {
+  const imageClickHandler = React.useCallback((photo: Photo) => {
     setSelectedPhoto(photo);
-    setBackdrop((backdrop) => !backdrop);
+    setBackdrop(true);
   }, []);
 
-  const GalleryBackdropClickHandler = React.useCallback(() => {
+  const clickAwayBackdropHandler = React.useCallback(() => {
     setBackdrop(false);
-    setSelectedPhoto(null);
   }, []);
+  
+  // function isSyntheticEvent(object: unknown): object is SyntheticEvent {
+  //   return Object.prototype.hasOwnProperty.call(object, 'nativeEvent')
+  // }
 
-  const AutocompleteOnchangeHandler = React.useCallback((_, value: any) => {
+  const onChangeCategoryHandler = React.useCallback((_: SyntheticEvent, value: Category) => {
     setCategory(value);
   }, []);
 
@@ -70,7 +80,8 @@ export function PortfolioPage() {
         open={backdrop}
         clickedPhoto={selectedPhoto}
         categoryPhotos={categoryPhotos}
-        onClickHandler={GalleryBackdropClickHandler}
+        onClickAwayHandler={clickAwayBackdropHandler}
+        onImageClick={imageClickHandler}
       />
       <Stack
         sx={{
@@ -82,14 +93,14 @@ export function PortfolioPage() {
           margin={2}
         >
           <CategoryAutocomplete
-            onChangeHandler={AutocompleteOnchangeHandler}
+            onChangeHandler={onChangeCategoryHandler}
             initialValue={category}
           />
         </Box>
         <Box width={'90%'}>
           <Gallery
             pictures={categoryPhotos}
-            backdropHandler={backdropHandler}
+            onImageClick={imageClickHandler}
           />
         </Box>
       </Stack>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { CSSTransition } from 'react-transition-group';
 
-export const withFadeEffectOnAppear = (WrappedComponent) => {
+export const WithFadeEffectOnAppear = (WrappedComponent) => {
 	return (props) => (
 		<CSSTransition
 			appear={true}

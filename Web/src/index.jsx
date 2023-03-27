@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
@@ -19,11 +19,11 @@ export const queryClient = new QueryClient({
   //   }
   // }
 });
-// console.debug(queryClient);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
+  <StrictMode>
     <ThemeProvider theme={theme}>
       <ScopedCssBaseline>
         <QueryClientProvider client={queryClient}>
@@ -31,6 +31,7 @@ root.render(
         </QueryClientProvider>
       </ScopedCssBaseline>
     </ThemeProvider>
+  </StrictMode>
 );
 
 // If you want to start measuring performance in your app, pass a function

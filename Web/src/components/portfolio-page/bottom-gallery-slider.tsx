@@ -1,13 +1,23 @@
 import { Stack } from '@mui/material';
 import React, { useEffect, useRef } from 'react';
+import { Photo } from '../../business/photos/photo';
 import { API_URL } from '../../constants';
 
-function BottomGallerySlider({ photos, onClickHandler, selectedPhoto }) {
+interface BottomGallerySliderProps {
+  photos: Photo[];
+  onClickHandler: (photo: Photo) => void;
+  selectedPhoto: Photo;
+}
+
+export const BottomGallerySlider = React.memo(function ({
+  photos,
+  onClickHandler,
+  selectedPhoto,
+}: BottomGallerySliderProps) {
   console.debug('Bottom gallery render');
   const ref = useRef(null);
-	
-	
-	// TODO: replace it with event handler, this is adter user click
+
+  // TODO: replace it with event handler, this is after user click
   useEffect(() => {
     ref.current?.scrollIntoView({ behavior: 'smooth', inline: 'center' });
   }, [selectedPhoto]);
@@ -30,6 +40,7 @@ function BottomGallerySlider({ photos, onClickHandler, selectedPhoto }) {
         return (
           <img
             key={photo.id}
+            alt={photo.name}
             ref={isSelected ? ref : null}
             onClick={(e) => {
               e.stopPropagation();
@@ -50,6 +61,4 @@ function BottomGallerySlider({ photos, onClickHandler, selectedPhoto }) {
       })}
     </Stack>
   );
-}
-
-export default React.memo(BottomGallerySlider);
+});

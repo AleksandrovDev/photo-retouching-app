@@ -3,11 +3,14 @@ import { ImgComparisonSlider } from '@img-comparison-slider/react';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { API_URL } from '../../constants';
 
+// TODO: Refactor this mess
+// Make wrapper for photo which return iv with this foto with implemented comparison slider
+
 export function ImageComparisonSlider({ photo }) {
   const [isLoadingBefore, setLoadingStateBefore] = useState(false);
   const [isLoadingAfter, setLoadingStateAfter] = useState(false);
 
-  const sxStyles: React.CSSProperties = {
+  const labelStyles: React.CSSProperties = {
     background: '#fff',
     border: '1px solid #c0c0c0',
     borderRadius: '12px',
@@ -30,7 +33,7 @@ export function ImageComparisonSlider({ photo }) {
   }, [photo]);
 
   return (
-    <div
+    <Box
       style={{
         height: '70%',
         width: '100%',
@@ -39,7 +42,7 @@ export function ImageComparisonSlider({ photo }) {
         position: 'relative',
       }}
     >
-      <div style={{ height: '100%', position: 'absolute' }}>
+      <Box style={{ height: '100%', position: 'absolute' }}>
         <Box
           display={'flex'}
           height={'80%'}
@@ -98,7 +101,7 @@ export function ImageComparisonSlider({ photo }) {
               loading={'lazy'}
               style={{ objectFit: 'contain' }}
             />
-            <figcaption style={{ ...sxStyles, left: '12px' }}>
+            <figcaption style={{ ...labelStyles, left: '12px' }}>
               Before
             </figcaption>
           </figure>
@@ -126,7 +129,7 @@ export function ImageComparisonSlider({ photo }) {
               src={`${API_URL}/${photo.linkAfter}`}
               style={{ objectFit: 'contain' }}
             />
-            <figcaption style={{ ...sxStyles, right: '12px' }}>
+            <figcaption style={{ ...labelStyles, right: '12px' }}>
               After
             </figcaption>
           </figure>
@@ -139,7 +142,7 @@ export function ImageComparisonSlider({ photo }) {
           <br></br>
           {photo.description}
         </Typography>
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }

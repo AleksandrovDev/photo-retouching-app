@@ -152,6 +152,9 @@ let defaultTheme = createTheme({
 			styleOverrides: {
 				scroller: {
 					overflow: 'visible!important',
+				},
+				indicator: {
+					backgroundColor: colors.accentBlue,
 				}
 			}
 		},
@@ -187,7 +190,8 @@ let defaultTheme = createTheme({
 		MuiSvgIcon: {
 			styleOverrides: {
 				root: {
-					width: '0.5em'
+					width: '0.5em',
+					height: '0.5em'
 				}
 			}
 		}
