@@ -1,5 +1,4 @@
 import { Box } from '@mui/material';
-import { display } from '@mui/system';
 import React from 'react';
 
 interface ViewPortContainerProps {
@@ -22,7 +21,7 @@ export function ViewPortContainer({
       style={{
         filter: 'brightness(50%)',
         width: '100%',
-        backgroundSize: 'cover',
+        backgroundSize: '100% 100%',
         backgroundPosition: 'top',
         backgroundImage: `url(${backgroundPicture})`,
         transition: '3s',

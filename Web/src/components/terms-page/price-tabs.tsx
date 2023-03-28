@@ -5,7 +5,6 @@ import { RETOUCH_TYPES } from '../../constants';
 import { scrollIntoView } from 'seamless-scroll-polyfill';
 
 // TODO: Redesign prices, add examples at the beginning
-// TODO: Price tabs don't change on click on IPhone
 export const PriceTabs = () => {
 	console.debug('Rendering price tabs');
 	const [currentTab, setCurrentTab] = React.useState('0');
