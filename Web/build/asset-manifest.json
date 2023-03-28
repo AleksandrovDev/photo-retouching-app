@@ -1,16 +1,19 @@
 {
   "files": {
-    "main.css": "/static/css/main.6dfbd301.css",
-    "main.js": "/static/js/main.48fd6cb0.js",
-    "static/js/27.8f16dc06.chunk.js": "/static/js/27.8f16dc06.chunk.js",
-    "static/media/IMG_9042.JPG": "/static/media/IMG_9042.68527e5f958e87eb2877.JPG",
-    "static/media/IMG_9091.JPG": "/static/media/IMG_9091.d27be39a775f11dea664.JPG",
-    "static/media/anders-jilden-uwbajDCODj4-unsplash.jpg": "/static/media/anders-jilden-uwbajDCODj4-unsplash.66f4c4b6535a7ac08e81.jpg",
-    "static/media/IMG_0337.jpg": "/static/media/IMG_0337.6f9d216fc63a2f415fff.jpg",
-    "index.html": "/index.html"
+    "main.css": "/static/css/main.7f9e8f51.css",
+    "main.js": "/static/js/main.b22b3d89.js",
+    "static/js/787.b0e29ad6.chunk.js": "/static/js/787.b0e29ad6.chunk.js",
+    "static/media/IMG_9042.JPG": "/static/media/IMG_9042.JPG",
+    "static/media/IMG_9091.JPG": "/static/media/IMG_9091.JPG",
+    "static/media/anders-jilden-uwbajDCODj4-unsplash.jpg": "/static/media/anders-jilden-uwbajDCODj4-unsplash.jpg",
+    "static/media/IMG_0337.jpg": "/static/media/IMG_0337.jpg",
+    "index.html": "/index.html",
+    "main.7f9e8f51.css.map": "/static/css/main.7f9e8f51.css.map",
+    "main.b22b3d89.js.map": "/static/js/main.b22b3d89.js.map",
+    "787.b0e29ad6.chunk.js.map": "/static/js/787.b0e29ad6.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.6dfbd301.css",
-    "static/js/main.48fd6cb0.js"
+    "static/css/main.7f9e8f51.css",
+    "static/js/main.b22b3d89.js"
   ]
 }
