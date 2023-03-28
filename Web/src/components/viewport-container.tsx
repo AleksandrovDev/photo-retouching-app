@@ -21,11 +21,17 @@ export function ViewPortContainer({
       style={{
         filter: 'brightness(50%)',
         width: '100%',
-        backgroundSize: '100% 100%',
+        backgroundSize: 'cover',
+        // maxHeight: '300px',
         backgroundPosition: 'top',
         backgroundImage: `url(${backgroundPicture})`,
         transition: '3s',
         backgroundColor: backgroundColor || 'primary.main',
+        // top: '0',
+        // left: '0',
+        // backfaceVisibility: 'hidden',
+        // zIndex: '-1',
+        // position: 'absolute',
       }}
     >
       {preloadedImages &&
