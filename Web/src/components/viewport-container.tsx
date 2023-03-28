@@ -25,7 +25,7 @@ export function ViewPortContainer({
         // maxHeight: '300px',
         backgroundPosition: 'top',
         backgroundImage: `url(${backgroundPicture})`,
-        transition: '3s',
+        transition: '2.9s',
         backgroundColor: backgroundColor || 'primary.main',
         // top: '0',
         // left: '0',
