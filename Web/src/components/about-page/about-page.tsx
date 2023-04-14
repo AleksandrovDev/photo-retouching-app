@@ -7,7 +7,7 @@ import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-
 import { ABOUT_ME_TEXT_PARTS } from '../../constants';
 
 // Add typing text animation
-// TODO: Fix sticky footer
+// TODO: Show image after loading
 
 export const AboutPage = () => {
 	// const textRef = React.useRef(null);
