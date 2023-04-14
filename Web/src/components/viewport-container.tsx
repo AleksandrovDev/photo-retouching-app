@@ -25,6 +25,7 @@ export function ViewPortContainer({
         // maxHeight: '300px',
         backgroundPosition: 'top',
         backgroundImage: `url(${backgroundPicture})`,
+        willChange: 'transform', // safari slows down transition due to pooe performance with filters
         transition: '2.9s',
         backgroundColor: backgroundColor || 'primary.main',
         // top: '0',
