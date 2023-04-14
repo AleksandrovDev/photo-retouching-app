@@ -8,7 +8,7 @@ export class InitialCreation1638459127839 implements MigrationInterface {
       `CREATE TABLE "entity_type" ("identity" uuid NOT NULL DEFAULT uuid_generate_v4(), "id" character varying NOT NULL, "name" character varying NOT NULL, "namePlural" character varying NOT NULL, CONSTRAINT "PK_1c6fc7b4eb0a7055fab91d42048" PRIMARY KEY ("identity"))`,
     );
     await queryRunner.query(
-      `CREATE TABLE "photo" ("identity" uuid NOT NULL DEFAULT uuid_generate_v4(), "id" character varying NOT NULL, "name" character varying NOT NULL, "description" character varying NOT NULL, "linkBefore" character varying, "linkAfter" character varying, "categoryIdentity" uuid, CONSTRAINT "PK_9e60baeca8c05160dc6dc6f966a" PRIMARY KEY ("identity"))`,
+      `CREATE TABLE "photo" ("identity" uuid NOT NULL DEFAULT uuid_generate_v4(), "id" character varying NOT NULL, "name" character varying NOT NULL, "model" character varying, "photographer" character varying, "description" character varying NOT NULL, "linkBefore" character varying, "linkAfter" character varying, "categoryIdentity" uuid, CONSTRAINT "PK_9e60baeca8c05160dc6dc6f966a" PRIMARY KEY ("identity"))`,
     );
     await queryRunner.query(
       `CREATE TABLE "category" ("identity" uuid NOT NULL DEFAULT uuid_generate_v4(), "id" character varying NOT NULL, "name" character varying NOT NULL, "deletedDate" TIMESTAMP, CONSTRAINT "PK_3160ca86a6e088fd837b25f8f3d" PRIMARY KEY ("identity"))`,

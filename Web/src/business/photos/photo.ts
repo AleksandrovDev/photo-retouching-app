@@ -4,6 +4,8 @@ export class Photo {
   constructor(
     public readonly id: string,
     public readonly name: string,
+    public readonly model: string,
+    public readonly photographer: string,
     public readonly category: Category,
     public readonly description: string,
     public readonly linkBefore: string,

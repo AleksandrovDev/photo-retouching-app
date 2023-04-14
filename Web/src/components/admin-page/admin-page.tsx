@@ -12,7 +12,8 @@ import { UpdatePhotoForm } from './forms/update-photo-form';
 import { UpdateCategoryForm } from './forms/update-category-form';
 import { API_URL } from '../../constants';
 
-// Optimize performance for admin page
+// TODO: Optimize performance for admin page
+// TODO: Don't close create forms on click away
 
 export const AdminPage = observer(() => {
   console.debug('Rendering admin page');

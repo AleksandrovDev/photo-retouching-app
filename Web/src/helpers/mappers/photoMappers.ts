@@ -5,6 +5,8 @@ function photoRowsMapper(photo: Photo) {
 	return {
 		id: photo.id,
 		name: photo.name,
+		model: photo.model,
+		photographer: photo.photographer,
 		category: photo.category?.name,
 		description: photo.description,
 		linkBefore: photo.linkBefore,

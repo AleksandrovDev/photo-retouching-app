@@ -22,7 +22,10 @@ export const CreatePhotoForm = (props) => {
         `${data.photoName}_after.jpg`,
       );
     }
+    
     formData.append('name', data.photoName);
+    formData.append('model', data.photoModel);
+    formData.append('photographer', data.photographer);
     formData.append('description', data.photoDescription);
 
     if (data.category) {

@@ -4,6 +4,7 @@ import { CategoryAutocomplete } from '../../autocomplete/categories-autocomplete
 import { AdminUiStoresContext } from '../../ui-stores/admin.ui-store';
 
 // TODO: Add X button. Forbid close form on click away
+// TODO: Implement Formik here
 export const PhotoForm = (props) => {
   const uiStorages = React.useContext(AdminUiStoresContext);
 
@@ -13,7 +14,11 @@ export const PhotoForm = (props) => {
     uiStorages.selectedRows.length === 1;
   const [row] = uiStorages.selectedRows;
 
+  const [photoModel, setPhotoModel] = React.useState(isUpdate ? row.model : '');
   const [photoName, setPhotoName] = React.useState(isUpdate ? row.name : '');
+  const [photographer, setPhotographer] = React.useState(
+    isUpdate ? row.photographer : '',
+  );
   const [photoDescription, setPhotoDescription] = React.useState(
     isUpdate ? row.description : '',
   );
@@ -54,6 +59,8 @@ export const PhotoForm = (props) => {
 
   const data = {
     photoName,
+    photoModel,
+    photographer,
     photoDescription,
     photoBefore,
     photoAfter,
@@ -98,6 +105,22 @@ export const PhotoForm = (props) => {
         value={photoName}
         onClick={(e) => e.stopPropagation()}
         onChange={(e) => setPhotoName(e.target.value)}
+        margin='dense'
+      ></TextField>
+
+      <TextField
+        label={'Model'}
+        value={photoModel}
+        onClick={(e) => e.stopPropagation()}
+        onChange={(e) => setPhotoModel(e.target.value)}
+        margin='dense'
+      ></TextField>
+
+      <TextField
+        label={'Photographer'}
+        value={photographer}
+        onClick={(e) => e.stopPropagation()}
+        onChange={(e) => setPhotographer(e.target.value)}
         margin='dense'
       ></TextField>
 
@@ -169,9 +192,9 @@ export const PhotoForm = (props) => {
       <Button
         variant='contained'
         onClick={() => {
-					props.onSubmit(data)
-					props.onClose()
-				}}
+          props.onSubmit(data);
+          props.onClose();
+        }}
       >
         {props.submitButtonTitle}
       </Button>

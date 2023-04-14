@@ -85,12 +85,11 @@ export class PhotosService {
     photoBefore?: any,
     photoAfter?: any,
   ) {
-
     const category = await this.categoryRepository.findOne({
       where: {
         id: updatePhotoDto.categoryId!,
-      }
-    })
+      },
+    });
 
     delete updatePhotoDto.categoryId;
 

@@ -1,15 +1,21 @@
-import { IsNotEmpty, IsString } from "class-validator";
+import { IsNotEmpty, IsString } from 'class-validator';
 
+// TODO: Use validation method
+// TODO: Fix initial update after first added item
 export class CreatePhotoDto {
   @IsString()
   @IsNotEmpty()
-  name: string = '';
+  categoryId: string;
 
   @IsString()
-  @IsNotEmpty()
-  categoryId: string = '';
+  name: string;
 
   @IsString()
-  @IsNotEmpty()
-  description: string = '';
+  model: string;
+
+  @IsString()
+  photographer: string;
+
+  @IsString()
+  description: string;
 }

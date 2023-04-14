@@ -1,12 +1,5 @@
 import { Category } from 'src/app-modules/categories/entities/category.entity';
-import {
-  Column,
-  Entity,
-  IsNull,
-  JoinTable,
-  ManyToOne,
-  PrimaryGeneratedColumn,
-} from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Photo {
@@ -23,15 +16,19 @@ export class Photo {
   category: Category;
 
   @Column()
+  photographer: string;
+
+  @Column()
+  model: string;
+
+  @Column({
+    nullable: true,
+  })
   description: string;
 
-  @Column({
-    nullable: true,
-  })
+  @Column()
   linkBefore: string;
 
-  @Column({
-    nullable: true,
-  })
+  @Column()
   linkAfter: string;
 }
