@@ -50,13 +50,13 @@ export function GalleryImage({ image, onIconClick }: GalleryImageProps) {
   return (
     <Box
       position={'relative'}
-      padding={'1%'}
+      // padding={'1%'}
     >
       <Box
         zIndex={(theme) => theme.zIndex.drawer + 1}
         position={'absolute'}
         marginRight={'2%'}
-        marginTop={'1%'}
+        marginTop={'2%'}
         right={'0'}
         bgcolor='#00000011'
         borderRadius={'50%'}

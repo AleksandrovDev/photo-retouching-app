@@ -16,6 +16,8 @@ interface GalleryProps {
   onImageClick: (image: Photo) => void;
 }
 
+// TODO: Fix displaying gallery and image comparison in safari
+
 export const Gallery = React.memo(
   ({ pictures, onImageClick }: GalleryProps) => {
     console.debug('Gallery rendering');
