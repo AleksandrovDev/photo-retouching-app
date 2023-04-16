@@ -13,8 +13,10 @@ export class UsersService {
     private readonly userRepository: Repository<User>,
   ) {}
 
-  async login(loginDto: any, jwt: JwtService) {
+  async login(loginDto: LoginDto, jwt: JwtService) {
     const { login, password } = loginDto;
+    // TODO: Add validation here
+
     // const t = await this.createHash(password);
     // console.log(t);
     const user = await this.userRepository.findOne({
@@ -27,7 +29,7 @@ export class UsersService {
       return 'No such user';
     }
 
-    const isValidated = await this.validate(user?.password!, password);
+    const isValidated = await this.validate(user?.hashedPassword, password);
 
     if (!isValidated) {
       return 'wrong password'; // TODO: Add normal response
@@ -41,6 +43,8 @@ export class UsersService {
     return { login: user.login, token: jwtToken };
   }
 
+  async refreshTokens(refreshTokenDto: LoginDto) {}
+
   private async createHash(password: string) {
     const salt = await bcrypt.genSalt(10);
     const hash = await bcrypt.hash(password, salt);
@@ -49,7 +53,6 @@ export class UsersService {
   }
 
   private async validate(hash: string, password: string) {
-    console.log('asdas');
     return bcrypt
       .compare(password, hash)
       .catch((err) => console.log(err.message));

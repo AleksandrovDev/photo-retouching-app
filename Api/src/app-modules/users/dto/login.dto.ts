@@ -1,4 +1,4 @@
 export class LoginDto {
-  userName: string = '';
-  password: string = '';
+  login: string;
+  password: string;
 }

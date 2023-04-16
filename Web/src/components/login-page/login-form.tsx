@@ -11,6 +11,9 @@ import { useLocalStorage } from '../../hooks/useLocalStorage';
 // TODO: encrypt password before sending
 // TODO: add user creation in admin panel
 
+// TODO: move storage for token into cookies with httpOnly
+// TODO: implemented token refreshing
+
 export const LoginForm = ({setUser}) => {
 	const [token, setToken] = useLocalStorage('token', null);
 
@@ -18,7 +21,7 @@ export const LoginForm = ({setUser}) => {
 		initialValues: { userName: '', password: '' },
 		onSubmit: async (values, { setSubmitting }) => {
       // send data
-      const res = await axios.post(`${API_URL}/login`, values);
+      const res = await axios.post(`${API_URL}/auth/login`, values);
 			const {login: returnedLogin, token} = res.data;
 
 			if (returnedLogin && token) {
