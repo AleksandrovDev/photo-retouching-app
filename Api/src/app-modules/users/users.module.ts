@@ -1,15 +1,15 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { jwtConfig } from 'src/configs/jwt.config';
-import { JwtStrategy } from './auth/jwt.strategy';
+import { AccessTokenStrategy } from './strategies/access-token.strategy';
 import { User } from './entities/user.entity';
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
+import { RefreshTokenStrategy } from './strategies/refresh-token.strategy';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User]), JwtModule.register(jwtConfig)],
+  imports: [TypeOrmModule.forFeature([User]), JwtModule.register({})],
   controllers: [UsersController],
-  providers: [UsersService, JwtStrategy],
+  providers: [UsersService, AccessTokenStrategy, RefreshTokenStrategy],
 })
 export class UsersModule {}

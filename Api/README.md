@@ -3,6 +3,8 @@
 ## Migrations
 To create new migration run npm run migration:create --name=nameOfMigration
 
+To generate new migration run  npm run migration:generate --name=nameOfMigration
+
 ## Database set up
 Use docker
 docker pull postgres

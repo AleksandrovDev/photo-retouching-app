@@ -1,5 +1,13 @@
 import { Photo } from 'src/app-modules/photos/entities/photo.entity';
-import { Column, DeleteDateColumn, Entity, JoinTable, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  DeleteDateColumn,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
 @Entity()
 export class Category {
@@ -12,10 +20,16 @@ export class Category {
   @Column()
   name: string;
 
-  @DeleteDateColumn()
-  deletedDate?: Date
+  @CreateDateColumn()
+  createdAt: Date;
 
-  @OneToMany(() => Photo, photo => photo.category, {
+  @UpdateDateColumn()
+  updatedAt: Date;
+
+  @DeleteDateColumn()
+  deletedDate?: Date;
+
+  @OneToMany(() => Photo, (photo) => photo.category, {
     onDelete: 'SET NULL',
   })
   photos: Photo[];

@@ -31,6 +31,7 @@ function Autocomplete(props: AutocompleteProps) {
         e.stopPropagation();
         onChangeHandler && onChangeHandler(e, value);
       }}
+      fullWidth
       onClose={(e) => e.stopPropagation()}
       options={options}
       getOptionLabel={(option: any) => option?.name}

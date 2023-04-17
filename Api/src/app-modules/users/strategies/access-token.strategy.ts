@@ -4,16 +4,16 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
 @Injectable()
-export class JwtStrategy extends PassportStrategy(Strategy) {
+export class AccessTokenStrategy extends PassportStrategy(Strategy, 'jwt') {
   constructor(private readonly configService: ConfigService) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: configService.get('SECRET_KEY'), // TODO: get secrete here automatically from .env
+      secretOrKey: configService.get('ACCESS_SECRET_KEY'),
     });
   }
 
   async validate(payload: any) {
-    return {};
+    return payload;
   }
 }

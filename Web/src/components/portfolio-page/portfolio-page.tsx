@@ -8,11 +8,11 @@ import { CategoryAutocomplete } from '../autocomplete/categories-autocomplete';
 import { Photo } from '../../business/photos/photo';
 import { TopSection } from '../shared/top-section';
 import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
 import con from '../../utils/console';
 import { Category } from '../../business/categories/category';
+import { $api } from '../../api/axios';
 
-// TODO: Create HOC for api calls 
+// TODO: Create HOC for api calls
 // TODO: Practice render props
 // TODO: Make this component simplier
 export function PortfolioPage() {
@@ -20,13 +20,13 @@ export function PortfolioPage() {
   con.log('Portfolio page rendering');
 
   // TODO: Add loading animation for whole loadings
-  
-  // TODO:  Replace axious with axios client
+
+  // TODO:  Replace axios with axios client
 
   const { isLoading, error, data } = useQuery({
     queryKey: ['photos'],
     queryFn: () =>
-      axios.get(`${API_URL}/photos`).then((res) => {
+      $api.get(`${API_URL}/photos`).then((res) => {
         console.debug('Fetched photos');
         const allPhotos = res.data;
         if (allPhotos.length) {
@@ -64,14 +64,17 @@ export function PortfolioPage() {
   const clickAwayBackdropHandler = React.useCallback(() => {
     setBackdrop(false);
   }, []);
-  
+
   // function isSyntheticEvent(object: unknown): object is SyntheticEvent {
   //   return Object.prototype.hasOwnProperty.call(object, 'nativeEvent')
   // }
 
-  const onChangeCategoryHandler = React.useCallback((_: SyntheticEvent, value: Category) => {
-    setCategory(value);
-  }, []);
+  const onChangeCategoryHandler = React.useCallback(
+    (_: SyntheticEvent, value: Category) => {
+      setCategory(value);
+    },
+    [],
+  );
 
   return (
     <>

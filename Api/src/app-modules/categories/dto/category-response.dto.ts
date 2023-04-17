@@ -1,4 +1,4 @@
-import { Category as Category } from "../entities/category.entity";
+import { Category } from '../entities/category.entity';
 
 export class CategoryResponseDto {
   id: string;

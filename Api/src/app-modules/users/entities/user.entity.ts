@@ -1,16 +1,25 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  DeleteDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
-// TODO: Add createdAt, updatedAt to other tables
 @Entity()
 export class User {
   @PrimaryGeneratedColumn('uuid')
   identity: string;
 
-  // @Column()
-  // createdAt: string;
+  @CreateDateColumn()
+  createdAt: Date;
 
-  // @Column()
-  // updatedAt: string;
+  @UpdateDateColumn()
+  updatedAt: Date;
+
+  @DeleteDateColumn()
+  deletedDate?: Date;
 
   @Column()
   login: string;
@@ -21,5 +30,5 @@ export class User {
   @Column({
     nullable: true,
   })
-  hashedRefreshToken?: string;
+  hashedRefreshToken: string;
 }

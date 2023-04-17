@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
 import React from 'react';
 import { Category } from '../../../business/categories/category';
 import { API_URL } from '../../../constants';
 import Autocomplete from '../../shared/autocomplete';
+import { $api } from '../../../api/axios';
 
 export interface CategoryAutocompleteProps {
   onChangeHandler: (e, value) => void;
@@ -19,7 +19,7 @@ export const CategoryAutocomplete = React.memo(
       queryKey: ['categories'],
       queryFn: () => {
 				console.debug('Fetched categories')
-				return axios.get(`${API_URL}/categories`).then(({ data }) => data)
+				return $api.get(`${API_URL}/categories`).then(({ data }) => data)
 			}
         ,
       staleTime: Infinity,

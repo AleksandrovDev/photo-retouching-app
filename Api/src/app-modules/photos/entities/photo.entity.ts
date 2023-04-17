@@ -1,5 +1,13 @@
 import { Category } from 'src/app-modules/categories/entities/category.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  DeleteDateColumn,
+  Entity,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
 @Entity()
 export class Photo {
@@ -15,10 +23,14 @@ export class Photo {
   @ManyToOne(() => Category, (category) => category.photos)
   category: Category;
 
-  @Column()
+  @Column({
+    nullable: true,
+  })
   photographer: string;
 
-  @Column()
+  @Column({
+    nullable: true,
+  })
   model: string;
 
   @Column({
@@ -31,4 +43,13 @@ export class Photo {
 
   @Column()
   linkAfter: string;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
+
+  @DeleteDateColumn()
+  deletedDate?: Date;
 }

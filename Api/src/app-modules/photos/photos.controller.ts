@@ -6,27 +6,19 @@ import {
   Patch,
   Param,
   Delete,
-  UploadedFile,
   UseInterceptors,
   UploadedFiles,
-  Req,
-  UseGuards,
 } from '@nestjs/common';
 import { PhotosService } from './photos.service';
 import { CreatePhotoDto } from './dto/create-photo.dto';
 import { UpdatePhotoDto } from './dto/update-photo.dto';
-import {
-  FileFieldsInterceptor,
-  FileInterceptor,
-  FilesInterceptor,
-} from '@nestjs/platform-express';
-import { AuthGuard } from '@nestjs/passport';
+import { FileFieldsInterceptor } from '@nestjs/platform-express';
+import { Public } from '../../common/decorators';
 
 @Controller('photos')
 export class PhotosController {
   constructor(private readonly photosService: PhotosService) {}
 
-  @UseGuards(AuthGuard('jwt'))
   @Post()
   @UseInterceptors(
     FileFieldsInterceptor([
@@ -46,6 +38,7 @@ export class PhotosController {
     );
   }
 
+  @Public()
   @Get()
   findAll() {
     return this.photosService.findAll();
@@ -56,7 +49,6 @@ export class PhotosController {
     return this.photosService.findOne(id);
   }
 
-  @UseGuards(AuthGuard('jwt'))
   @Patch(':id')
   @UseInterceptors(
     FileFieldsInterceptor([
@@ -84,7 +76,6 @@ export class PhotosController {
     return this.photosService.update(id, updatePhotoDto);
   }
 
-  @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.photosService.remove(id);

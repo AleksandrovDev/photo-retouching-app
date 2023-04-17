@@ -10,18 +10,18 @@ import { configuration } from './configs/configuration';
 import { typeOrmAsyncConfig } from './configs/typeorm.config';
 import { ColumnsModule } from './app-modules/columns/columns.module';
 import { UsersModule } from './app-modules/users/users.module';
-import { JwtModule } from '@nestjs/jwt';
-import { jwtConfig } from './configs/jwt.config';
+import { APP_GUARD } from '@nestjs/core';
+import { AccessTokenGuard } from './common/guards';
 
 @Module({
   imports: [
-    // JwtModule.register(jwtConfig),
     ConfigModule.forRoot({
-      envFilePath: `${process.cwd()}/src/configs/envs/${process.env.NODE_ENV}.env`,
+      envFilePath: `${process.cwd()}/src/configs/envs/${
+        process.env.NODE_ENV
+      }.env`,
       isGlobal: true,
       load: [configuration],
     }),
-    JwtModule.register(jwtConfig),
     TypeOrmModule.forRootAsync(typeOrmAsyncConfig),
     ServeStaticModule.forRoot({
       rootPath: join(process.cwd(), 'client'),
@@ -33,6 +33,11 @@ import { jwtConfig } from './configs/jwt.config';
     UsersModule,
   ],
   controllers: [],
-  providers: [],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: AccessTokenGuard,
+    },
+  ],
 })
 export class AppModule {}

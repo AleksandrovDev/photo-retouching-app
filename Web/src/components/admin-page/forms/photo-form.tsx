@@ -5,6 +5,8 @@ import { AdminUiStoresContext } from '../../ui-stores/admin.ui-store';
 
 // TODO: Add X button. Forbid close form on click away
 // TODO: Implement Formik here
+// TODO: Fix description color color when field selected
+// TODO: Close form on successfull submit
 export const PhotoForm = (props) => {
   const uiStorages = React.useContext(AdminUiStoresContext);
 
