@@ -5,103 +5,108 @@ import { Photo } from '../../business/photos/photo';
 import { API_URL } from '../../constants';
 
 interface ImageComparisonSliderV2Props {
-  photo: Photo;
-  onImagesLoad: () => void;
-  labels?: boolean;
-  borderShineOnClick?: boolean;
-  topLeftIcon?: boolean; // Add icon component here instead of boolean
-  topLeftIconAction?: () => void;
+	photo: Photo;
+	onImagesLoad: () => void;
+	labels?: boolean;
+	borderShineOnClick?: boolean;
+	topLeftIcon?: boolean; // Add icon component here instead of boolean
+	topLeftIconAction?: () => void;
 }
 // TODO: Refactor this
 // TODO: Unblock already loaded sliders while others are loading
 // TODO: Show loading animation while images are loading
 
 export const ImageComparisonSliderV2 = ({
-  photo,
-  onImagesLoad,
-  topLeftIcon,
-  labels = false,
-  borderShineOnClick = true,
+	photo,
+	onImagesLoad,
+	topLeftIcon,
+	labels = false,
+	borderShineOnClick = true,
 }: ImageComparisonSliderV2Props) => {
-  const [isPending, startTransition] = useTransition();
+	const [isPending, startTransition] = useTransition();
 
-  console.debug('Rendering ImageComparisonSliderV2');
+	console.debug('Rendering ImageComparisonSliderV2');
 
-  const [isLoadingBefore, setLoadingStateBefore] = useState(true);
-  const [isLoadingAfter, setLoadingStateAfter] = useState(true);
-  const labelStyles: React.CSSProperties = {
-    background: '#fff',
-    border: '1px solid #c0c0c0',
-    borderRadius: '12px',
-    color: '#2e3452',
-    opacity: '0.7',
-    padding: '12px',
-    position: 'absolute',
-    top: '50%',
-    transform: 'translateY(-50%)',
-    lineHeight: '100%',
-  };
+	const [isLoadingBefore, setLoadingStateBefore] = useState(true);
+	const [isLoadingAfter, setLoadingStateAfter] = useState(true);
+	const labelStyles: React.CSSProperties = {
+		background: '#fff',
+		border: '1px solid #c0c0c0',
+		borderRadius: '12px',
+		color: '#2e3452',
+		opacity: '0.7',
+		padding: '12px',
+		position: 'absolute',
+		top: '50%',
+		transform: 'translateY(-50%)',
+		lineHeight: '100%',
+	};
 
-  const isLoaded = !isLoadingBefore && !isLoadingAfter;
+	const isLoaded = !isLoadingBefore && !isLoadingAfter;
 
-  // startTransition(() => {
-  if (isLoaded) {
-      onImagesLoad();
-    }
-  // });
+	// startTransition(() => {
+	if (isLoaded) {
+		onImagesLoad();
+	}
+	// });
 
-  const figureStyle = isLoaded
-    ? {
-        height: '100%',
-        margin: 0,
-        display: 'flex',
-        opacity: 1,
-        transition: 'opacity 4s',
-      }
-    : { opacity: 0 };
+	const figureStyle = isLoaded
+		? {
+				height: '100%',
+				margin: 0,
+				display: 'flex',
+				opacity: 1,
+				transition: 'opacity 4s',
+				// width: '100%',
+		  }
+		: { opacity: 0 };
 
-  return (
-    <Box>
-      <ImgComparisonSlider
-        className={borderShineOnClick ? 'slider-example-split-line' : null}
-      >
-        <figure
-          slot='first'
-          style={figureStyle}
-        >
-          <img
-            alt='before'
-            onLoad={() => setLoadingStateBefore(false)}
-            src={`${API_URL}/${photo.linkBefore}`}
-            loading={'lazy'}
-            style={{ objectFit: 'contain' }}
-          />
-          {labels ? (
-            <figcaption style={{ ...labelStyles, left: '12px' }}>
-              Before
-            </figcaption>
-          ) : null}
-        </figure>
-        <figure
-          slot='second'
-          style={figureStyle}
-        >
-          <img
-            alt='after'
-            height={'100%'}
-            width={'100%'}
-            loading={'lazy'}
-            onLoad={() => setLoadingStateAfter(false)}
-            src={`${API_URL}/${photo.linkAfter}`}
-            style={{ objectFit: 'contain' }}
-          />
-          {labels ? (
-            <figcaption style={{ ...labelStyles, right: '12px' }}>
-              After
-            </figcaption>
-          ) : null}
-        </figure>
-      </ImgComparisonSlider>
-    </Box>
-  );
+	return (
+		<Box>
+			<ImgComparisonSlider
+				// onClick={(e) => e.preventDefault()}
+				onMouseDown={(e) => e.preventDefault()} // try set className here
+				className={borderShineOnClick ? 'slider-example-split-line' : null} // TODO: Fix shining in safari, issue can be in overlapping
+				// tabIndex={0}
+			>
+				<figure
+					slot='first'
+					style={figureStyle}
+				>
+					<img
+						alt='before'
+						onLoad={() => setLoadingStateBefore(false)}
+						src={`${API_URL}/${photo.linkBefore}`}
+						loading={'lazy'}
+						style={{ objectFit: 'contain' }}
+					/>
+					{labels ? (
+						<figcaption style={{ ...labelStyles, left: '12px' }}>
+							Before
+						</figcaption>
+					) : null}
+				</figure>
+				<figure
+					slot='second'
+					style={figureStyle}
+				>
+					<img
+						alt='after'
+						height={'100%'}
+						width={'100%'}
+						loading={'lazy'}
+						onLoad={() => setLoadingStateAfter(false)}
+						src={`${API_URL}/${photo.linkAfter}`}
+						style={{ objectFit: 'contain' }}
+						// onClick={(e) => console.log('asda')}
+					/>
+					{labels ? (
+						<figcaption style={{ ...labelStyles, right: '12px' }}>
+							After
+						</figcaption>
+					) : null}
+				</figure>
+			</ImgComparisonSlider>
+		</Box>
+	);
 };

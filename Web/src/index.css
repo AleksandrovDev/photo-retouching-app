@@ -15,11 +15,13 @@ code {
 
 .slider-example-split-line {
   transition: box-shadow 200ms ease-in-out;
+  /* -webkit-transition: box-shadow 200ms ease-in-out; */
 }
 
 .slider-example-split-line:focus {
   outline: none;
-  box-shadow: 0px 0px 20px 0.3px rgb(81, 79, 79);
+  box-shadow: inline 0px 0px 20px 0.3px rgb(81, 79, 79);
+  /* -webkit-box-shadow: 0px 0px 20px 0.3px rgb(81, 79, 79); */
 }
 
 input {

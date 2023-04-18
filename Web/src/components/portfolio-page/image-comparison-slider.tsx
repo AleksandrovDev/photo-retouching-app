@@ -62,6 +62,7 @@ export function ImageComparisonSlider({ photo }) {
 					></CircularProgress>
 				</Box>
 				<ImgComparisonSlider
+					onMouseDown={(e) => e.preventDefault()}
 					onClick={(e) => {
 						e.stopPropagation();
 					}}
