@@ -23,7 +23,7 @@ export const ImageComparisonSliderV2 = ({
 	labels = false,
 	borderShineOnClick = true,
 }: ImageComparisonSliderV2Props) => {
-	const [isPending, startTransition] = useTransition();
+	// const [isPending, startTransition] = useTransition();
 
 	console.debug('Rendering ImageComparisonSliderV2');
 
@@ -57,17 +57,24 @@ export const ImageComparisonSliderV2 = ({
 				display: 'flex',
 				opacity: 1,
 				transition: 'opacity 4s',
-				// width: '100%',
 		  }
 		: { opacity: 0 };
 
 	return (
-		<Box>
+		<Box
+			display={'flex'}
+			// to handle case when we have 4 columns and 6 photos it renders 3 columns
+			marginTop={'-1px'}
+		>
 			<ImgComparisonSlider
 				// onClick={(e) => e.preventDefault()}
 				onMouseDown={(e) => e.preventDefault()} // try set className here
 				className={borderShineOnClick ? 'slider-example-split-line' : null} // TODO: Fix shining in safari, issue can be in overlapping
 				// tabIndex={0}
+				style={{
+					// to handle case when we have 4 columns and 6 photos it renders 3 columns
+					marginBottom: '1px',
+				}}
 			>
 				<figure
 					slot='first'
@@ -78,7 +85,7 @@ export const ImageComparisonSliderV2 = ({
 						onLoad={() => setLoadingStateBefore(false)}
 						src={`${API_URL}/${photo.linkBefore}`}
 						loading={'lazy'}
-						style={{ objectFit: 'contain' }}
+						style={{ objectFit: 'fill' }}
 					/>
 					{labels ? (
 						<figcaption style={{ ...labelStyles, left: '12px' }}>
@@ -97,8 +104,7 @@ export const ImageComparisonSliderV2 = ({
 						loading={'lazy'}
 						onLoad={() => setLoadingStateAfter(false)}
 						src={`${API_URL}/${photo.linkAfter}`}
-						style={{ objectFit: 'contain' }}
-						// onClick={(e) => console.log('asda')}
+						style={{ objectFit: 'fill' }}
 					/>
 					{labels ? (
 						<figcaption style={{ ...labelStyles, right: '12px' }}>

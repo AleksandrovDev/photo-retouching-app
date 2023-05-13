@@ -1,11 +1,11 @@
 import {
-  Box,
-  IconButton,
-  ImageListItem,
-  ImageListItemBar,
-  ImageListItemProps,
-  styled,
-  Typography,
+	Box,
+	IconButton,
+	ImageListItem,
+	ImageListItemBar,
+	ImageListItemProps,
+	styled,
+	Typography,
 } from '@mui/material';
 import React, { Suspense, useState, useTransition } from 'react';
 import { API_URL } from '../../constants';
@@ -35,51 +35,48 @@ import { ImageComparisonSliderV2 } from '../portfolio-page/image-comparison-slid
 // TODO: Add loading animation
 
 interface GalleryImageProps {
-  image: Photo;
-  onIconClick: (image: Photo) => void;
+	image: Photo;
+	onIconClick: (image: Photo) => void;
 }
 
 export function GalleryImage({ image, onIconClick }: GalleryImageProps) {
-  // const [isPending, startTransition] = useTransition();
-  const [isLoading, setLoading] = useState(true);
-  
-  function loadImage() {
-    setLoading(false)
-  }
+	// const [isPending, startTransition] = useTransition();
+	const [isLoading, setLoading] = useState(true);
 
-  return (
-    <Box
-      position={'relative'}
-      // padding={'1%'}
-    >
-      <Box
-        zIndex={(theme) => theme.zIndex.drawer + 1}
-        position={'absolute'}
-        marginRight={'2%'}
-        marginTop={'2%'}
-        right={'0'}
-        bgcolor='#00000011'
-        borderRadius={'50%'}
-        sx={{
-          backdropFilter: 'blur(3px)',
-        }}
-      >
-        {isLoading ? null : (
-          <IconButton onClick={() => onIconClick(image)}>
-            <FullscreenIcon
-              fontSize='large'
-              color='primary'
-            ></FullscreenIcon>
-          </IconButton>
-        )}
-      </Box>
-      {/* <Suspense fallback={<div>asdasdas</div>}> */}
-      <ImageComparisonSliderV2
-        key={image.linkAfter + image.linkBefore}
-        photo={image}
-        onImagesLoad={loadImage}
-      />
-      {/* </Suspense> */}
-    </Box>
-  );
+	function loadImage() {
+		setLoading(false);
+	}
+
+	return (
+		<Box position={'relative'}>
+			<Box
+				zIndex={(theme) => theme.zIndex.drawer + 1}
+				position={'absolute'}
+				marginRight={'2%'}
+				marginTop={'2%'}
+				right={'0'}
+				bgcolor='#00000011'
+				borderRadius={'50%'}
+				sx={{
+					backdropFilter: 'blur(3px)',
+				}}
+			>
+				{isLoading ? null : (
+					<IconButton onClick={() => onIconClick(image)}>
+						<FullscreenIcon
+							fontSize='large'
+							color='primary'
+						></FullscreenIcon>
+					</IconButton>
+				)}
+			</Box>
+			{/* <Suspense fallback={<div>asdasdas</div>}> */}
+			<ImageComparisonSliderV2
+				key={image.linkAfter + image.linkBefore}
+				photo={image}
+				onImagesLoad={loadImage}
+			/>
+			{/* </Suspense> */}
+		</Box>
+	);
 }
