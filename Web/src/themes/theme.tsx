@@ -62,7 +62,7 @@ let defaultTheme = createTheme({
     },
   },
   typography: {
-    fontFamily: 'LibreBaskerville-Regular',
+    fontFamily: 'Libre Baskerville, serif',
     fontSize: 20,
     h1: {
       fontSize: '3.3rem',

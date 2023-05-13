@@ -39,7 +39,7 @@ export function PortfolioPage() {
 
   const [backdrop, setBackdrop] = React.useState(false);
   const [category, setCategory] = React.useState(
-    data?.length ? data[0].category : null,
+    data?.length ? data[data.length - 1].category : null,
   );
   const [selectedPhoto, setSelectedPhoto] = React.useState(null);
 
