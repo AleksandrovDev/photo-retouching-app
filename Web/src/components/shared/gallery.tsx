@@ -2,6 +2,7 @@ import {
 	Box,
 	IconButton,
 	ImageList,
+	ImageListItem,
 	useMediaQuery,
 	useTheme,
 } from '@mui/material';
@@ -27,6 +28,7 @@ export const Gallery = React.memo(
 		const mdLess = useMediaQuery(theme.breakpoints.down('md'));
 		// const smLess = useMediaQuery(theme.breakpoints.down('sm'));
 		// TODO: Add loading by parts
+    // TODO: Investigate why the first image is a little bit on top
 		// Hide X buttons while there is no pictures
 
 		// console.log(pictures.length)

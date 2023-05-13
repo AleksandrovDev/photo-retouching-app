@@ -62,7 +62,9 @@ export const ImageComparisonSliderV2 = ({
 
 	return (
 		<Box
-			display={'flex'}
+			// display={'flex'} // we can't use flex, divider performance reduced
+			// display={'table-cell'}
+			// position={'relative'}
 			// to handle case when we have 4 columns and 6 photos it renders 3 columns
 			marginTop={'-1px'}
 		>
@@ -73,7 +75,8 @@ export const ImageComparisonSliderV2 = ({
 				// tabIndex={0}
 				style={{
 					// to handle case when we have 4 columns and 6 photos it renders 3 columns
-					marginBottom: '1px',
+					marginBottom: '-2%',
+					// height: '10px'
 				}}
 			>
 				<figure
