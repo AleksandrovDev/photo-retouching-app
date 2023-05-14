@@ -23,4 +23,9 @@ export class BaseApi<T> {
     const res = await $api.delete(`${API_URL}/${this.path}/${id}`);
     return res.data;
   }
+
+  async updateMany(entities: any[]) {
+    const res = await $api.patch(`${API_URL}/${this.path}/updateMany`, entities);
+    return res.data;
+  }
 }

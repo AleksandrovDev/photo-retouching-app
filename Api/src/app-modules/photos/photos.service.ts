@@ -2,7 +2,7 @@ import * as fs from 'fs/promises';
 
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { CreatePhotoDto } from './dto/create-photo.dto';
-import { UpdatePhotoDto } from './dto/update-photo.dto';
+import { UpdateManyPhotoDto, UpdatePhotoDto } from './dto/update-photo.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Photo } from './entities/photo.entity';
@@ -53,6 +53,7 @@ export class PhotosService {
       category: category!,
       linkBefore,
       linkAfter,
+      order: 0,
     });
 
     return this.photoRepository.save(newPhoto);
@@ -112,6 +113,10 @@ export class PhotosService {
           : undefined,
       },
     );
+  }
+
+  updateMany(updatePhotoDtos: UpdateManyPhotoDto[]) {
+    updatePhotoDtos.forEach(async (photo) => await this.update(photo.id, photo))
   }
 
   private async getNewLink(photo: any, id: string) {

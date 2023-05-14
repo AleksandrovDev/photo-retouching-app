@@ -18,4 +18,8 @@ export class BaseApiStorage<T> {
 	public delete(id: string) {
 		return this.api.delete(id);
 	}
+
+	public updateMany(entities: any[]) {
+		return this.api.updateMany(entities);
+	}
 }

@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import { PhotosService } from './photos.service';
 import { CreatePhotoDto } from './dto/create-photo.dto';
-import { UpdatePhotoDto } from './dto/update-photo.dto';
+import { UpdateManyPhotoDto, UpdatePhotoDto } from './dto/update-photo.dto';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { Public } from '../../common/decorators';
 
@@ -47,6 +47,13 @@ export class PhotosController {
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.photosService.findOne(id);
+  }
+
+  
+
+  @Patch('/updateMany')
+  updateMany(@Body() updatePhotoDtos: UpdateManyPhotoDto[]) {
+    return this.photosService.updateMany(updatePhotoDtos);
   }
 
   @Patch(':id')

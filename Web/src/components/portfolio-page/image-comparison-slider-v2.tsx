@@ -70,7 +70,7 @@ export const ImageComparisonSliderV2 = ({
 		>
 			<ImgComparisonSlider
 				// onClick={(e) => e.preventDefault()}
-				onMouseDown={(e) => e.preventDefault()} // try set className here
+				onMouseDown={(e) => e.stopPropagation()} // try set className here
 				className={borderShineOnClick ? 'slider-example-split-line' : null} // TODO: Fix shining in safari, issue can be in overlapping
 				// tabIndex={0}
 				style={{
