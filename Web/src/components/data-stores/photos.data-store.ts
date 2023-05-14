@@ -50,4 +50,8 @@ export class PhotosDataStore {
   get isReady(): boolean {
 		return this.state === DataStoreState.LOADED;
 	}
+
+	public updatePhotos(photos: Photo[]) {
+		this.photosStorage.updateMany(photos);
+	}
 }

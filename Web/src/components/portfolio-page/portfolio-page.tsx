@@ -16,97 +16,100 @@ import { $api } from '../../api/axios';
 // TODO: Practice render props
 // TODO: Make this component simplier
 export function PortfolioPage() {
-  // console.debug(con);
-  con.log('Portfolio page rendering');
+	con.log('Portfolio page rendering');
 
-  // TODO: Add loading animation for whole loadings
+	// TODO: Add loading animation for whole loadings
 
-  // TODO:  Replace axios with axios client
+	// TODO:  Replace axios with axios client
 
-  const { isLoading, error, data } = useQuery({
-    queryKey: ['photos'],
-    queryFn: () =>
-      $api.get(`${API_URL}/photos`).then((res) => {
-        console.debug('Fetched photos');
-        const allPhotos = res.data;
-        if (allPhotos.length) {
-          setCategory(allPhotos[0].category);
-        }
-        return allPhotos;
-      }),
-    staleTime: Infinity,
-  });
+	const { isLoading, error, data } = useQuery({
+		queryKey: ['photos'],
+		queryFn: () =>
+			$api.get(`${API_URL}/photos`).then((res) => {
+				console.debug('Fetched photos');
+				const allPhotos = res.data;
+				if (allPhotos.length) {
+					setCategory(allPhotos[0].category);
+				}
+				return allPhotos;
+			}),
+		staleTime: Infinity,
+	});
 
-  const [backdrop, setBackdrop] = React.useState(false);
-  const [category, setCategory] = React.useState(
-    data?.length ? data[data.length - 1].category : null,
-  );
-  const [selectedPhoto, setSelectedPhoto] = React.useState(null);
+	const [backdrop, setBackdrop] = React.useState(false);
 
-  const theme = useTheme();
-  const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+	const [categoryPhots, setCategoryPhotos] = React.useState([]);
 
-  // TODO: Add endpoint get photos by category
-  const categoryPhotos = React.useMemo(() => {
-    console.debug('Calculate category photos');
-    return data
-      ? data.filter((photo) => {
-          return photo.category?.id === category?.id;
-        })
-      : [];
-  }, [category, data]);
+	const [category, setCategory] = React.useState(
+		data?.length ? data[data.length - 1].category : null
+	);
+	const [selectedPhoto, setSelectedPhoto] = React.useState(null);
 
-  const imageClickHandler = React.useCallback((photo: Photo) => {
-    setSelectedPhoto(photo);
-    setBackdrop(true);
-  }, []);
+	const theme = useTheme();
+	const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const clickAwayBackdropHandler = React.useCallback(() => {
-    setBackdrop(false);
-  }, []);
+	// TODO: Add endpoint to get photos by category
+	const categoryPhotos = React.useMemo(() => {
+		console.debug('Calculate category photos');
+		const t =  data
+			? data.filter((photo) => {
+					return photo.category?.id === category?.id;
+			  })
+			: [];
+		setCategoryPhotos(t);
+	}, [category, data]);
 
-  // function isSyntheticEvent(object: unknown): object is SyntheticEvent {
-  //   return Object.prototype.hasOwnProperty.call(object, 'nativeEvent')
-  // }
+	const imageClickHandler = React.useCallback((photo: Photo) => {
+		setSelectedPhoto(photo);
+		setBackdrop(true);
+	}, []);
 
-  const onChangeCategoryHandler = React.useCallback(
-    (_: SyntheticEvent, value: Category) => {
-      setCategory(value);
-    },
-    [],
-  );
+	const clickAwayBackdropHandler = React.useCallback(() => {
+		setBackdrop(false);
+	}, []);
 
-  return (
-    <>
-      <TopSection currentPage={'Portfolio'} />
-      <GalleryBackdrop
-        open={backdrop}
-        clickedPhoto={selectedPhoto}
-        categoryPhotos={categoryPhotos}
-        onClickAwayHandler={clickAwayBackdropHandler}
-        onImageClick={imageClickHandler}
-      />
-      <Stack
-        sx={{
-          alignItems: 'center',
-        }}
-      >
-        <Box
-          width={smallScreen ? '60%' : '30%'}
-          margin={2}
-        >
-          <CategoryAutocomplete
-            onChangeHandler={onChangeCategoryHandler}
-            initialValue={category}
-          />
-        </Box>
-        <Box width={'90%'}>
-          <Gallery
-            pictures={categoryPhotos}
-            onImageClick={imageClickHandler}
-          />
-        </Box>
-      </Stack>
-    </>
-  );
+	// function isSyntheticEvent(object: unknown): object is SyntheticEvent {
+	//   return Object.prototype.hasOwnProperty.call(object, 'nativeEvent')
+	// }
+
+	const onChangeCategoryHandler = React.useCallback(
+		(_: SyntheticEvent, value: Category) => {
+			setCategory(value);
+		},
+		[]
+	);
+
+	return (
+		<>
+			<TopSection currentPage={'Portfolio'} />
+			<GalleryBackdrop
+				open={backdrop}
+				clickedPhoto={selectedPhoto}
+				categoryPhotos={categoryPhots}
+				onClickAwayHandler={clickAwayBackdropHandler}
+				onImageClick={imageClickHandler}
+			/>
+			<Stack
+				sx={{
+					alignItems: 'center',
+				}}
+			>
+				<Box
+					width={smallScreen ? '60%' : '30%'}
+					margin={2}
+				>
+					<CategoryAutocomplete
+						onChangeHandler={onChangeCategoryHandler}
+						initialValue={category}
+					/>
+				</Box>
+				<Box width={'90%'}>
+					<Gallery
+						pictures={categoryPhots}
+						onImageClick={imageClickHandler}
+					/>
+				</Box>
+			</Stack>
+		</>
+	);
 }

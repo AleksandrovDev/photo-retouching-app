@@ -9,6 +9,7 @@ export class PhotoModel extends Photo {
     this.model = photo.model;
     this.photographer = photo.photographer;
     this.description = photo.description;
+    this.order = photo.order;
     this.linkAfter = photo.linkAfter;
     this.linkBefore = photo.linkBefore;
   }

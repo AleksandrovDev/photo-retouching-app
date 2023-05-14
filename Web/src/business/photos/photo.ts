@@ -8,6 +8,7 @@ export class Photo {
     public readonly photographer: string,
     public readonly category: Category,
     public readonly description: string,
+    public order: number,
     public readonly linkBefore: string,
     public readonly linkAfter: string
   ) {}

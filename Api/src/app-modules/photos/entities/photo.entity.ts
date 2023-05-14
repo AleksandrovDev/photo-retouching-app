@@ -44,6 +44,9 @@ export class Photo {
   @Column()
   linkAfter: string;
 
+  @Column()
+  order: number = 0;
+
   @CreateDateColumn()
   createdAt: Date;
 

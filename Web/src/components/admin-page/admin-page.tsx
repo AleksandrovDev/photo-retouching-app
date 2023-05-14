@@ -11,7 +11,7 @@ import { CreatePhotoForm } from './forms/create-photo-form';
 import { UpdatePhotoForm } from './forms/update-photo-form';
 import { UpdateCategoryForm } from './forms/update-category-form';
 import { API_URL } from '../../constants';
-import { ToastContainer } from 'react-toastify';
+import { AdminGallery } from './admin-gallery';
 
 // TODO: Optimize performance for admin page
 // TODO: Don't close create forms on click away
@@ -116,6 +116,7 @@ export const AdminPage = observer(() => {
           />
         )}
       </Box>
+      <AdminGallery></AdminGallery>
     </>
   );
 });
