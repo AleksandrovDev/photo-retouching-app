@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
 import { Category } from '../../../business/categories/category';
-import { API_URL } from '../../../constants';
 import Autocomplete from '../../shared/autocomplete';
 import { $api } from '../../../api/axios';
 
@@ -31,7 +30,7 @@ export const CategoryAutocomplete = React.memo(
         onChangeHandler={onChangeHandler}
         loading={isLoading}
         label={'Categories'}
-        selectedValue={initialValue}
+        // selectedValue={initialValue}
       />
     );
   },

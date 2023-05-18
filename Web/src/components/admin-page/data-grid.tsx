@@ -14,7 +14,7 @@ export const DataGrid = observer((props: DataGridProps) => {
 	return (
 		<Box sx={{ height: 400, width: '100%' }}>
 			<DataGridMui
-				autoHeight
+				// autoHeight
 				checkboxSelection
 				disableSelectionOnClick
 				columns={props.columns}

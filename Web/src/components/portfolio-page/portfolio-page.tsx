@@ -1,4 +1,4 @@
-import React, { SyntheticEvent } from 'react';
+import React, { SyntheticEvent, useEffect } from 'react';
 import { Box, Stack, useMediaQuery, useTheme } from '@mui/material';
 import { Gallery } from '../shared/gallery';
 
@@ -38,26 +38,29 @@ export function PortfolioPage() {
 
 	const [backdrop, setBackdrop] = React.useState(false);
 
-	const [categoryPhots, setCategoryPhotos] = React.useState([]);
+	const [categoryPhotos, setCategoryPhotos] = React.useState([]);
 
-	const [category, setCategory] = React.useState(
-		data?.length ? data[data.length - 1].category : null
-	);
+	const [category, setCategory] = React.useState(null);
 	const [selectedPhoto, setSelectedPhoto] = React.useState(null);
 
 	const theme = useTheme();
 	const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
-	// TODO: Add endpoint to get photos by category
-	const categoryPhotos = React.useMemo(() => {
-		console.debug('Calculate category photos');
-		const t =  data
-			? data.filter((photo) => {
-					return photo.category?.id === category?.id;
-			  })
-			: [];
-		setCategoryPhotos(t);
+	useEffect(() => {
+		console.debug('Calculate category photos', category, data);
+		if (!category && data?.length) {
+			setCategoryPhotos(data);
+		} else {
+			const t = data
+				? data.filter((photo) => {
+						return photo.category?.id === category?.id;
+				  })
+				: [];
+			setCategoryPhotos(t);
+		}
 	}, [category, data]);
+
+	// TODO: Add endpoint to get photos by category
 
 	const imageClickHandler = React.useCallback((photo: Photo) => {
 		setSelectedPhoto(photo);
@@ -85,7 +88,7 @@ export function PortfolioPage() {
 			<GalleryBackdrop
 				open={backdrop}
 				clickedPhoto={selectedPhoto}
-				categoryPhotos={categoryPhots}
+				categoryPhotos={categoryPhotos}
 				onClickAwayHandler={clickAwayBackdropHandler}
 				onImageClick={imageClickHandler}
 			/>
@@ -105,7 +108,7 @@ export function PortfolioPage() {
 				</Box>
 				<Box width={'90%'}>
 					<Gallery
-						pictures={categoryPhots}
+						pictures={categoryPhotos}
 						onImageClick={imageClickHandler}
 					/>
 				</Box>
