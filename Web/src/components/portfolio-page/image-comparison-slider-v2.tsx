@@ -69,8 +69,9 @@ export const ImageComparisonSliderV2 = ({
 			marginTop={'-1px'}
 		>
 			<ImgComparisonSlider
-				// onClick={(e) => e.preventDefault()}
-				onMouseDown={(e) => e.stopPropagation()} // try set className here
+				onClick={(e) => e.preventDefault()}
+				// onMouseDown={(e) => e.stopPropagation()} // try set className here
+				onMouseDown={(e) => e.preventDefault()} // This fixes issue in safari with selecetion on drag
 				className={borderShineOnClick ? 'slider-example-split-line' : null} // TODO: Fix shining in safari, issue can be in overlapping
 				// tabIndex={0}
 				style={{
