@@ -90,6 +90,7 @@ export class PhotosService {
     photoBefore?: any,
     photoAfter?: any,
   ) {
+    // // TODO: Replace this. Think what to send from front in category
     const category = await this.categoryRepository.findOne({
       where: {
         id: updatePhotoDto.categoryId!,

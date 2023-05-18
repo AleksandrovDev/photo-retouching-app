@@ -2,7 +2,7 @@ import { Box, TextField, Button } from "@mui/material";
 import React from "react";
 import { AdminUiStoresContext } from "../../ui-stores/admin.ui-store";
 
-export const UpdateCategoryForm = () => {
+export const UpdateCategoryForm = ({onClose}) => {
   const uiStorages = React.useContext(AdminUiStoresContext);
   const [selectedRow] = uiStorages.selectedRows;
 
@@ -32,6 +32,11 @@ export const UpdateCategoryForm = () => {
 				onClick={() => sendUpdateRequest()}
 			>
 				Update Category
+			</Button>
+			<Button 
+			variant='contained'
+			onClick={onClose}>
+				Close
 			</Button>
 		</Box>
 	);

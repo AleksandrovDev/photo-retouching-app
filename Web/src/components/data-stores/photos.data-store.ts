@@ -52,6 +52,7 @@ export class PhotosDataStore {
 	}
 
 	public updatePhotos(photos: Photo[]) {
-		this.photosStorage.updateMany(photos);
+		const photosWithCorrectCategoryFormat = photos.map((photo) => {return {...photo, categoryId: photo.category.id}})
+		this.photosStorage.updateMany(photosWithCorrectCategoryFormat);
 	}
 }

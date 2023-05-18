@@ -2,6 +2,7 @@ import { Box, TextField, Button, Typography } from '@mui/material';
 import React from 'react';
 import { CategoryAutocomplete } from '../../autocomplete/categories-autocomplete';
 import { AdminUiStoresContext } from '../../ui-stores/admin.ui-store';
+import { API_URL } from '../../../constants';
 
 // TODO: Add X button. Forbid close form on click away
 // TODO: Implement Formik here
@@ -42,7 +43,7 @@ export const PhotoForm = (props) => {
   const [uploadedImageBefore, setUploadedImageBefore] = React.useState(
     isUpdate ? (
       <img
-        src={row?.linkBefore}
+        src={`${API_URL}/${row?.linkBefore}`}
         width={'50px'}
         style={{ display: 'block' }}
       />
@@ -52,7 +53,7 @@ export const PhotoForm = (props) => {
   const [uploadedImageAfter, setUploadedImageAfter] = React.useState(
     isUpdate ? (
       <img
-        src={row?.linkAfter}
+        src={`${API_URL}/${row?.linkAfter}`}
         width={'50px'}
         style={{ display: 'block' }}
       />

@@ -93,12 +93,12 @@ export const AdminPage = observer(() => {
         {updateBackdrop ? (
           <Backdrop
             open={updateBackdrop}
-            onClickHandler={() => setUpdateBackdrop(false)}
+            // onClickHandler={() => setUpdateBackdrop(false)}
           >
             {currentEntityTypeId === 'photo' ? (
-              <UpdatePhotoForm />
+              <UpdatePhotoForm onClose={() => setUpdateBackdrop(false)}/>
             ) : (
-              <UpdateCategoryForm />
+              <UpdateCategoryForm onClose={() => setUpdateBackdrop(false)}/>
             )}
           </Backdrop>
         ) : null}
