@@ -39,6 +39,12 @@ export const BottomGallerySlider = React.memo(function ({
 		}
 	}, [selectedPhoto, isLoaded]);
 
+	const onLoad = (index: number) => {
+		if (index === photos.length - 1) {
+			setIsLoaded(true);
+		}
+	};
+
 	return (
 		<Stack
 			height={'80%'}
@@ -49,7 +55,7 @@ export const BottomGallerySlider = React.memo(function ({
 				overflowY: 'hidden',
 			}}
 		>
-			{photos.map((photo) => {
+			{photos.map((photo, index) => {
 				const isSelected = selectedPhoto.id === photo.id;
 
 				return (
@@ -68,8 +74,7 @@ export const BottomGallerySlider = React.memo(function ({
 								onClickHandler(photo);
 							}}
 							onLoad={() => {
-								setIsLoaded(true); // We should check it, now the first laoded image set state for whole gallery
-								// but with this we fixed issue with scrollIntoview to the last value at start
+								onLoad(index);
 							}}
 							src={`${API_URL}/${photo.linkAfter}`}
 							height={'100%'}
