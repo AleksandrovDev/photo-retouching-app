@@ -4,7 +4,7 @@ import { AdminHeader } from './admin-header';
 import { AdminUiStoresContext } from '../ui-stores/admin.ui-store';
 import { Backdrop } from './backdrop';
 import { DataGrid } from './data-grid';
-import { observer } from 'mobx-react';
+import { observer } from 'mobx-react-lite';
 import { mapper } from '../../helpers/mappers/photoMappers';
 import { CreateCategoryForm } from './forms/create-category-form';
 import { CreatePhotoForm } from './forms/create-photo-form';

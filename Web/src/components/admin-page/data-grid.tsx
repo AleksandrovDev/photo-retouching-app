@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import React from 'react';
 import { DataGrid as DataGridMui } from '@mui/x-data-grid';
-import { observer } from 'mobx-react';
+import { observer } from 'mobx-react-lite';
 import { AdminUiStoresContext } from '../ui-stores/admin.ui-store';
 
 interface DataGridProps {
