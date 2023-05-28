@@ -1,7 +1,11 @@
 import { Box, Stack } from '@mui/material';
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Photo } from '../../business/photos/photo';
 import { API_URL } from '../../constants';
+import { scrollIntoView } from 'seamless-scroll-polyfill';
+
+// TODO: Add loading spinner for the images in the bottom gallery
+// And for all images, mayve create wrapper to reuse
 
 interface BottomGallerySliderProps {
 	photos: Photo[];
@@ -15,12 +19,25 @@ export const BottomGallerySlider = React.memo(function ({
 	selectedPhoto,
 }: BottomGallerySliderProps) {
 	console.debug('Bottom gallery render');
+
+	const [isLoaded, setIsLoaded] = useState(false);
 	const ref = useRef(null);
+
+	const scrollToImage = useCallback(() => {
+		scrollIntoView(ref.current, {
+			behavior: 'smooth',
+			inline: 'center',
+			block: 'center',
+		});
+	}, []);
 
 	// TODO: replace it with event handler, this is after user click
 	useEffect(() => {
-		ref.current?.scrollIntoView({ behavior: 'smooth', inline: 'center' });
-	}, [selectedPhoto]);
+		console.log('Scrolling into view', isLoaded);
+		if (isLoaded) {
+			scrollToImage();
+		}
+	}, [selectedPhoto, isLoaded]);
 
 	return (
 		<Stack
@@ -49,10 +66,10 @@ export const BottomGallerySlider = React.memo(function ({
 							onClick={(e) => {
 								e.stopPropagation();
 								onClickHandler(photo);
-								ref.current?.scrollIntoView({
-									behavior: 'smooth',
-									inline: 'center',
-								});
+							}}
+							onLoad={() => {
+								setIsLoaded(true); // We should check it, now the first laoded image set state for whole gallery
+								// but with this we fixed issue with scrollIntoview to the last value at start
 							}}
 							src={`${API_URL}/${photo.linkAfter}`}
 							height={'100%'}

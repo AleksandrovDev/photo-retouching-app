@@ -8,9 +8,6 @@ interface GalleryProps {
 	onImageClick: (image: Photo) => void;
 }
 
-// TODO: Fix displaying gallery and image comparison in safari
-// TODO: Add scroll into view in bottom gallery when open image in fullscreen mode
-
 export const Gallery = React.memo(
 	({ pictures, onImageClick }: GalleryProps) => {
 		console.debug('Gallery rendering');
