@@ -1,35 +1,9 @@
-import {
-	Box,
-	IconButton,
-	ImageListItem,
-	ImageListItemBar,
-	ImageListItemProps,
-	styled,
-	Typography,
-} from '@mui/material';
-import React, { Suspense, useState, useTransition } from 'react';
-import { API_URL } from '../../constants';
-// import './grow.css';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import { Box, IconButton } from '@mui/material';
+import React, { useCallback, useState } from 'react';
 import { Photo } from '../../business/photos/photo';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import { ImageComparisonSliderV2 } from '../portfolio-page/image-comparison-slider-v2';
 
-// interface SmoothImageListItemProp extends ImageListItemProps {
-//   isLoading: boolean;
-// }
-
-// export const SmoothImageListItem = styled(ImageListItem, {
-//   shouldForwardProp: (prop) => {
-//     return prop !== 'isLoading';
-//   },
-// })<SmoothImageListItemProp>(({ isLoading }) => ({
-//   transition: 'all 2s',
-//   ...{
-//     opacity: isLoading ? 0 : 1,
-//   },
-// }));
 // TODO: Think about image size and quality optimization
 // TODO: Implement likes
 // TODO: Add loading animation
@@ -40,12 +14,11 @@ interface GalleryImageProps {
 }
 
 export function GalleryImage({ image, onIconClick }: GalleryImageProps) {
-	// const [isPending, startTransition] = useTransition();
 	const [isLoading, setLoading] = useState(true);
 
-	function loadImage() {
+	const loadImage = useCallback(() => {
 		setLoading(false);
-	}
+	}, []);
 
 	return (
 		<Box position={'relative'}>
@@ -70,13 +43,11 @@ export function GalleryImage({ image, onIconClick }: GalleryImageProps) {
 					</IconButton>
 				)}
 			</Box>
-			{/* <Suspense fallback={<div>asdasdas</div>}> */}
 			<ImageComparisonSliderV2
 				key={image.linkAfter + image.linkBefore}
 				photo={image}
 				onImagesLoad={loadImage}
 			/>
-			{/* </Suspense> */}
 		</Box>
 	);
 }

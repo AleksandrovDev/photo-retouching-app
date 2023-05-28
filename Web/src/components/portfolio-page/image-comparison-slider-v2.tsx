@@ -1,6 +1,6 @@
 import { ImgComparisonSlider } from '@img-comparison-slider/react';
 import { Box } from '@mui/material';
-import React, { useState, useTransition } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Photo } from '../../business/photos/photo';
 import { API_URL } from '../../constants';
 
@@ -23,12 +23,11 @@ export const ImageComparisonSliderV2 = ({
 	labels = false,
 	borderShineOnClick = true,
 }: ImageComparisonSliderV2Props) => {
-	// const [isPending, startTransition] = useTransition();
-
 	console.debug('Rendering ImageComparisonSliderV2');
 
 	const [isLoadingBefore, setLoadingStateBefore] = useState(true);
 	const [isLoadingAfter, setLoadingStateAfter] = useState(true);
+
 	const labelStyles: React.CSSProperties = {
 		background: '#fff',
 		border: '1px solid #c0c0c0',
@@ -44,11 +43,11 @@ export const ImageComparisonSliderV2 = ({
 
 	const isLoaded = !isLoadingBefore && !isLoadingAfter;
 
-	// startTransition(() => {
-	if (isLoaded) {
-		onImagesLoad();
-	}
-	// });
+	useEffect(() => {
+		if (isLoaded) {
+			onImagesLoad();
+		}
+	}, [isLoaded]);
 
 	const figureStyle = isLoaded
 		? {
@@ -76,7 +75,7 @@ export const ImageComparisonSliderV2 = ({
 				// tabIndex={0}
 				style={{
 					// to handle case when we have 4 columns and 6 photos it renders 3 columns
-					marginBottom: '-2%',
+					marginBottom: '-3%',
 					// height: '10px'
 				}}
 			>

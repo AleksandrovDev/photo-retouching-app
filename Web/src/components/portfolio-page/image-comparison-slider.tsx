@@ -1,14 +1,30 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ImgComparisonSlider } from '@img-comparison-slider/react';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import {
+	Box,
+	CircularProgress,
+	Typography,
+	useMediaQuery,
+} from '@mui/material';
 import { API_URL } from '../../constants';
+import theme from '../../themes/theme';
 
 // TODO: Refactor this mess
 // Make wrapper for photo which return iv with this foto with implemented comparison slider
 
 export function ImageComparisonSlider({ photo }) {
-	const [isLoadingBefore, setLoadingStateBefore] = useState(false);
-	const [isLoadingAfter, setLoadingStateAfter] = useState(false);
+	console.debug('ImageComparisonSLider rendering');
+	const [isLoadingBefore, setLoadingStateBefore] = useState(true);
+	const [isLoadingAfter, setLoadingStateAfter] = useState(true);
+
+	const imageRef = useRef(null);
+
+	const [isHorizontal, setIsHorizontal] = useState(false);
+
+	const lessSM = useMediaQuery(theme.breakpoints.down('sm'));
+	const lessXS = useMediaQuery(theme.breakpoints.down('xs'));
+	const lessMD = useMediaQuery(theme.breakpoints.down('md'));
+	const lessLG = useMediaQuery(theme.breakpoints.down('lg'));
 
 	const labelStyles: React.CSSProperties = {
 		background: '#fff',
@@ -16,26 +32,44 @@ export function ImageComparisonSlider({ photo }) {
 		borderRadius: '12px',
 		color: '#2e3452',
 		opacity: '0.7',
-		padding: '12px',
+		padding: lessSM ? '2px' : '12px',
 		position: 'absolute',
 		top: '50%',
 		transform: 'translateY(-50%)',
 		lineHeight: '100%',
 	};
 
-	function isLoaded() {
-		return !isLoadingBefore && !isLoadingAfter;
-	}
+	const isLoaded = !isLoadingBefore && !isLoadingAfter;
 
 	useEffect(() => {
-		setLoadingStateBefore(true);
-		setLoadingStateAfter(true);
-	}, [photo]);
+		if (isLoaded) {
+			const isHorizontalImage =
+				imageRef.current?.naturalHeight < imageRef.current?.naturalWidth; // add state
+			setIsHorizontal(isHorizontalImage);
+		}
+	}, [isLoaded]);
+
+	const getImageHeight = () => {
+		if (isHorizontal) {
+			switch (true) {
+				case lessXS:
+					return '28%';
+				case lessSM:
+					return '40%';
+				case lessMD:
+					return '50%';
+				case lessLG:
+					return '60%';
+			}
+		}
+
+		return '70%';
+	};
 
 	return (
 		<Box
 			style={{
-				height: '70%',
+				height: getImageHeight(),
 				width: '100%',
 				display: 'flex',
 				justifyContent: 'center',
@@ -48,15 +82,15 @@ export function ImageComparisonSlider({ photo }) {
 					height={'80%'}
 					alignItems={'center'}
 					sx={
-						isLoaded()
+						isLoaded
 							? { display: 'none', transition: 'opacity 2s', opacity: 0 }
 							: { display: 'flex', justifyContent: 'center', opacity: 1 }
 					}
 				>
 					<CircularProgress
 						sx={
-							isLoaded()
-								? { display: 'none', transition: 'opacity 10s', opacity: 0 }
+							isLoaded
+								? { display: 'none', transition: 'opacity 2s', opacity: 0 }
 								: { display: 'flex', justifyContent: 'center', opacity: 1 }
 						}
 					></CircularProgress>
@@ -68,7 +102,7 @@ export function ImageComparisonSlider({ photo }) {
 					}}
 					className={'slider-example-split-line'}
 					style={
-						isLoaded()
+						isLoaded
 							? {
 									display: 'flex',
 									opacity: 1,
@@ -84,7 +118,7 @@ export function ImageComparisonSlider({ photo }) {
 						slot='first'
 						className='before'
 						style={
-							isLoaded()
+							isLoaded
 								? {
 										height: '100%',
 										margin: 0,
@@ -97,6 +131,7 @@ export function ImageComparisonSlider({ photo }) {
 						}
 					>
 						<img
+							ref={imageRef}
 							alt='before'
 							height={'100%'}
 							width={'100%'}
@@ -113,7 +148,7 @@ export function ImageComparisonSlider({ photo }) {
 						slot='second'
 						className='after'
 						style={
-							isLoaded()
+							isLoaded
 								? {
 										height: '100%',
 										margin: 0,

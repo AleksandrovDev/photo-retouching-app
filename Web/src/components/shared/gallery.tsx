@@ -1,5 +1,5 @@
 import { ImageList, useMediaQuery, useTheme } from '@mui/material';
-import React, { Suspense } from 'react';
+import React from 'react';
 import { Photo } from '../../business/photos/photo';
 import { GalleryImage } from './gallery-image';
 
@@ -9,6 +9,7 @@ interface GalleryProps {
 }
 
 // TODO: Fix displaying gallery and image comparison in safari
+// TODO: Add scroll into view in bottom gallery when open image in fullscreen mode
 
 export const Gallery = React.memo(
 	({ pictures, onImageClick }: GalleryProps) => {
