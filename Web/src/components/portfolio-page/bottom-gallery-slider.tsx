@@ -26,12 +26,10 @@ export const BottomGallerySlider = React.memo(function ({
 		<Stack
 			height={'80%'}
 			direction='row'
-			maxWidth={'100%'}
 			spacing={1}
 			style={{
-				justifyContent: 'flex-start',
 				overflowX: 'hidden',
-				overflowY: 'inherit',
+				overflowY: 'hidden',
 			}}
 		>
 			{photos.map((photo) => {
@@ -42,9 +40,10 @@ export const BottomGallerySlider = React.memo(function ({
 						border={isSelected ? '1px solid white' : 'none'}
 						height={'100%'}
 						overflow={'hidden'}
+						minWidth={'fit-content'}
+						key={photo.id}
 					>
 						<img
-							key={photo.id}
 							alt={photo.name}
 							ref={isSelected ? ref : null}
 							onClick={(e) => {
@@ -56,9 +55,6 @@ export const BottomGallerySlider = React.memo(function ({
 								});
 							}}
 							src={`${API_URL}/${photo.linkAfter}`}
-							style={{
-								objectFit: 'contain',
-							}}
 							height={'100%'}
 						></img>
 					</Box>
