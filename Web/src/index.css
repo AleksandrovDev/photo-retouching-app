@@ -27,7 +27,9 @@ code {
 input {
   color-scheme: dark;
 }
-/* 
-img-comparison-slider {
-  --divider-color: red
-} */
+
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('./fonts/LibreBaskerville-Regular.ttf');
+  font-display: 'swap';
+}
