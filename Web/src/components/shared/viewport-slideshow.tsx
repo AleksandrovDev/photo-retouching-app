@@ -11,6 +11,8 @@ enum Direction {
 	RIGHT = 'right',
 }
 // TODO: Change direction of the slideshow when clicking on corresponding button
+
+//TODO: Increase delay on first loading, because we got white screen when it is already changing but image not lodaded yet
 export const ViewPortSlideShow = ({ children }) => {
 	const [backgroundPictureIndex, setBackgroundPictureIndex] = useState(0);
 	const [direction, setDirection] = useState(Direction.RIGHT);
