@@ -15,6 +15,13 @@ import { UpdateManyPhotoDto, UpdatePhotoDto } from './dto/update-photo.dto';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { Public } from '../../common/decorators';
 
+interface UploadedPhotos {
+  photoAfter: Express.Multer.File[];
+  photoBefore: Express.Multer.File[];
+}
+
+interface UploadedPhotosForUpdate extends Partial<UploadedPhotos> {}
+
 @Controller('photos')
 export class PhotosController {
   constructor(private readonly photosService: PhotosService) {}
@@ -30,7 +37,10 @@ export class PhotosController {
       },
     ]),
   )
-  create(@UploadedFiles() files: any, @Body() createPhotoDto: CreatePhotoDto) {
+  create(
+    @UploadedFiles() files: UploadedPhotos,
+    @Body() createPhotoDto: CreatePhotoDto,
+  ) {
     return this.photosService.create(
       createPhotoDto,
       files.photoBefore[0],
@@ -48,8 +58,6 @@ export class PhotosController {
   findOne(@Param('id') id: string) {
     return this.photosService.findOne(id);
   }
-
-  
 
   @Patch('/updateMany')
   updateMany(@Body() updatePhotoDtos: UpdateManyPhotoDto[]) {
@@ -70,7 +78,8 @@ export class PhotosController {
   update(
     @Param('id') id: string,
     @Body() updatePhotoDto: UpdatePhotoDto,
-    @UploadedFiles() files: any,
+    @UploadedFiles()
+    files: UploadedPhotosForUpdate,
   ) {
     if (files) {
       return this.photosService.update(

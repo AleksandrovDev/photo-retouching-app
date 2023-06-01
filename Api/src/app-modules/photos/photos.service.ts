@@ -1,4 +1,5 @@
 import * as fs from 'fs/promises';
+import * as path from 'path';
 
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { CreatePhotoDto } from './dto/create-photo.dto';
@@ -18,10 +19,10 @@ export class PhotosService {
     private readonly categoryRepository: Repository<Category>,
   ) {}
 
-  async create(
+  public async create(
     createPhotoDto: CreatePhotoDto,
-    photoBefore: any,
-    photoAfter: any,
+    photoBefore: Express.Multer.File,
+    photoAfter: Express.Multer.File,
   ) {
     const photoId = createPhotoDto.name;
 
@@ -59,19 +60,18 @@ export class PhotosService {
     return this.photoRepository.save(newPhoto);
   }
 
-  async findAll() {
+  public async findAll() {
     const photos = await this.photoRepository.find({
       relations: ['category'],
       order: {
-        createdAt: "DESC",
-      }
-      
+        createdAt: 'DESC',
+      },
     });
 
     return photos.map((photo: Photo) => new PhotoModel(photo));
   }
 
-  async findOne(id: string): Promise<PhotoModel | void> {
+  public async findOne(id: string): Promise<PhotoModel | void> {
     try {
       const photo = await this.photoRepository.findOneOrFail({
         where: {
@@ -84,11 +84,11 @@ export class PhotosService {
     }
   }
 
-  async update(
+  public async update(
     id: string,
     updatePhotoDto: UpdatePhotoDto,
-    photoBefore?: any,
-    photoAfter?: any,
+    photoBefore?: Express.Multer.File,
+    photoAfter?: Express.Multer.File,
   ) {
     // // TODO: Replace this. Think what to send from front in category
     const category = await this.categoryRepository.findOne({
@@ -107,29 +107,64 @@ export class PhotosService {
         ...updatePhotoDto,
         category: category!,
         linkAfter: photoAfter
-          ? await this.getNewLink(photoAfter, id)
+          ? await this.writeFileAndGetNewLink(photoAfter, id)
           : undefined,
         linkBefore: photoBefore
-          ? await this.getNewLink(photoBefore, id)
+          ? await this.writeFileAndGetNewLink(photoBefore, id)
           : undefined,
       },
     );
   }
 
-  updateMany(updatePhotoDtos: UpdateManyPhotoDto[]) {
-    updatePhotoDtos.forEach(async (photo) => await this.update(photo.id, photo))
+  public updateMany(updatePhotoDtos: UpdateManyPhotoDto[]): void {
+    updatePhotoDtos.forEach(
+      async (photo) => await this.update(photo.id, photo),
+    );
   }
 
-  private async getNewLink(photo: any, id: string) {
-    const prefix = 'http://localhost:9000/' + id + '/';
+  private async writeFileAndGetNewLink(photo: Express.Multer.File, id: string) {
+    const prefix = id + '/';
     const path = `client/${id}/${photo.originalname}`;
-    await fs.writeFile(path, photo.buffer, 'binary');
+
+    try {
+      await fs.writeFile(path, photo.buffer, 'binary');
+
+      const currentDir = `client/${id}`;
+      await this.removeFileWithOldFormatIfExists(
+        currentDir,
+        photo.originalname,
+      );
+    } catch (e) {}
+
     const newLink = prefix + photo.originalname;
 
     return newLink;
   }
 
-  async remove(id: string) {
+  public async removeFileWithOldFormatIfExists(
+    directory: string,
+    newNameWithFormat: string,
+  ) {
+    const files = await fs.readdir(directory);
+    const fileNameWithoutFormat = newNameWithFormat
+      .split('.')
+      .slice(0, -1)
+      .join('');
+    const newFormat = newNameWithFormat.split('.').slice(-1).join('');
+
+    await Promise.all(
+      files.map(async (fileName) => {
+        const format = fileName.split('.').slice(-1).join('');
+        if (fileName.includes(fileNameWithoutFormat) && format !== newFormat) {
+          await fs.unlink(directory + '/' + fileName);
+        }
+      }),
+    );
+
+    return files;
+  }
+
+  public async remove(id: string) {
     const entity = await this.photoRepository.findOne({
       where: {
         id,
