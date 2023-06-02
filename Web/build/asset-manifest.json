@@ -1,8 +1,8 @@
 {
   "files": {
     "main.css": "/static/css/main.31186d69.css",
-    "main.js": "/static/js/main.d5875bb4.js",
-    "static/js/252.dce09056.chunk.js": "/static/js/252.dce09056.chunk.js",
+    "main.js": "/static/js/main.461c5c8f.js",
+    "static/js/252.0043527e.chunk.js": "/static/js/252.0043527e.chunk.js",
     "static/js/787.b0e29ad6.chunk.js": "/static/js/787.b0e29ad6.chunk.js",
     "static/js/115.252f7b10.chunk.js": "/static/js/115.252f7b10.chunk.js",
     "static/media/IMG_9042.JPG": "/static/media/IMG_9042.JPG",
@@ -16,13 +16,13 @@
     "static/media/LibreBaskerville-Regular.woff2": "/static/media/LibreBaskerville-Regular.woff2",
     "index.html": "/index.html",
     "main.31186d69.css.map": "/static/css/main.31186d69.css.map",
-    "main.d5875bb4.js.map": "/static/js/main.d5875bb4.js.map",
-    "252.dce09056.chunk.js.map": "/static/js/252.dce09056.chunk.js.map",
+    "main.461c5c8f.js.map": "/static/js/main.461c5c8f.js.map",
+    "252.0043527e.chunk.js.map": "/static/js/252.0043527e.chunk.js.map",
     "787.b0e29ad6.chunk.js.map": "/static/js/787.b0e29ad6.chunk.js.map",
     "115.252f7b10.chunk.js.map": "/static/js/115.252f7b10.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.31186d69.css",
-    "static/js/main.d5875bb4.js"
+    "static/js/main.461c5c8f.js"
   ]
 }

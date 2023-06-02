@@ -8,18 +8,20 @@ export const CreatePhotoForm = (props) => {
   async function sendCreateRequest(data) {
     const formData = new FormData();
     if (data.photoBefore) {
+      const format = data.photoBefore.name.split('.').slice(-1).join('');
       formData.append(
         'photoBefore',
         data.photoBefore,
-        `${data.photoName}_before.jpg`,
+        `${data.photoName}_before.${format}`,
       );
     }
 
     if (data.photoAfter) {
+      const format = data.photoAfter.name.split('.').slice(-1).join('');
       formData.append(
         'photoAfter',
         data.photoAfter,
-        `${data.photoName}_after.jpg`,
+        `${data.photoName}_after.${format}`,
       );
     }
     
