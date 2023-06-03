@@ -180,8 +180,9 @@ export function ImageComparisonSlider({ photo }) {
 					variant='body1'
 					sx={{ textAlign: 'center', color: 'primary.main', marginTop: '1%' }}
 				>
-					{photo.model ? `Model: ${photo.model}` : ''}{' '}
 					{photo.photographer ? `Photographer: ${photo.photographer}` : ''}
+					<br></br>
+					{photo.model ? `Model: ${photo.model}` : ''}{''}
 					<br></br>
 					{photo.description}
 				</Typography>
