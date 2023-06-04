@@ -15,6 +15,8 @@ import { $api } from '../../api/axios';
 // TODO: Create HOC for api calls
 // TODO: Practice render props
 // TODO: Make this component simplier
+// TODO: Maybe we need to replace autocomplete with drop down since we don't have many options
+// and to disable input on click on mobile
 
 export function PortfolioPage() {
 	con.log('Portfolio page rendering');

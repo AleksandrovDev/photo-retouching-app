@@ -10,6 +10,7 @@ import { API_URL } from '../../constants';
 import theme from '../../themes/theme';
 
 // TODO: Refactor this mess
+// TODO: Think about image thumbnail generation and auto resizing
 // Make wrapper for photo which return iv with this foto with implemented comparison slider
 
 export function ImageComparisonSlider({ photo }) {

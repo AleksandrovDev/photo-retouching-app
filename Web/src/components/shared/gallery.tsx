@@ -8,6 +8,8 @@ interface GalleryProps {
 	onImageClick: (image: Photo) => void;
 }
 
+// TODO: Implement infinite scrolling in gallery
+
 export const Gallery = React.memo(
 	({ pictures, onImageClick }: GalleryProps) => {
 		console.debug('Gallery rendering');
@@ -43,7 +45,7 @@ export const Gallery = React.memo(
 										/>
 									);
 								})
-						: 'No available pictures'}
+						: []}
 				</ImageList>
 			</>
 		);
