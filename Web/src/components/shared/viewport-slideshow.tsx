@@ -11,6 +11,8 @@ enum Direction {
 	RIGHT = 'right',
 }
 // TODO: Change direction of the slideshow when clicking on corresponding button
+// TODO: Wait for first image loading before starting transitions and check for other images loading
+// maybe to show spinner to not block the render
 
 //TODO: Increase delay on first loading, because we got white screen when it is already changing but image not lodaded yet
 export const ViewPortSlideShow = ({ children }) => {
@@ -29,7 +31,6 @@ export const ViewPortSlideShow = ({ children }) => {
 			: homepagePictures[backgroundPictureIndex - 1];
 
 	function changePhoto(direction: Direction) {
-		
 		if (direction === Direction.LEFT) {
 			setBackgroundPictureIndex((index) =>
 				index === 0 ? homepagePictures.length - 1 : index - 1
@@ -43,8 +44,8 @@ export const ViewPortSlideShow = ({ children }) => {
 
 	function handleArrowClick(direction: Direction) {
 		changePhoto(direction);
-    clearInterval(timerId.current);
-    setDirection(direction);
+		clearInterval(timerId.current);
+		setDirection(direction);
 	}
 
 	// TODO: Add debounce on arrow click
