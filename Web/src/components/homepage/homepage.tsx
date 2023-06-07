@@ -8,10 +8,16 @@ export function Homepage() {
 	// TODO: Fix behavior for arrows make changing smoothly
 	// TODO: Fix image transition lagging in safari
 	return (
-		<Stack height={'100vh'}>
+		<Stack
+			height={'100vh'}
+			bgcolor={'black'}
+		>
 			<HomePageTopSection />
 			<MainImageSection />
-			<Footer darkBackground isSticky={false}/>
+			<Footer
+				darkBackground
+				isSticky={false}
+			/>
 		</Stack>
 	);
 }

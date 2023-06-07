@@ -11,6 +11,7 @@ interface ImageComparisonSliderV2Props {
 	borderShineOnClick?: boolean;
 	topLeftIcon?: boolean; // Add icon component here instead of boolean
 	topLeftIconAction?: () => void;
+	hidden: boolean,
 }
 // TODO: Refactor this
 // TODO: Unblock already loaded sliders while others are loading
@@ -22,6 +23,7 @@ export const ImageComparisonSliderV2 = ({
 	topLeftIcon,
 	labels = false,
 	borderShineOnClick = true,
+	hidden,
 }: ImageComparisonSliderV2Props) => {
 	console.debug('Rendering ImageComparisonSliderV2');
 
@@ -66,6 +68,7 @@ export const ImageComparisonSliderV2 = ({
 			// position={'relative'}
 			// to handle case when we have 4 columns and 6 photos it renders 3 columns
 			marginTop={'-1px'}
+			visibility={hidden ? 'hidden' : 'visible' }
 		>
 			<ImgComparisonSlider
 				onClick={(e) => e.preventDefault()}

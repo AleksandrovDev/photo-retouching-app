@@ -1,6 +1,6 @@
 import { Box, Button } from '@mui/material';
 import React, { useRef, useState } from 'react';
-import { homepagePictures } from '../../media/homepage-pictures';
+import { homepageImages } from '../../media/homepage-images';
 import { ViewPortContainer } from '../viewport-container';
 import { WithFadeEffectOnAppearChildren } from './HOCs/with-fade-effect-on-appear';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
@@ -14,30 +14,37 @@ enum Direction {
 // TODO: Wait for first image loading before starting transitions and check for other images loading
 // maybe to show spinner to not block the render
 
+//TODO: Don't run transition before image is ready
+//TODO: Fix slideshow stopping stopping on left arrow click
+//TODO: Add loading spinner or something to show untill first image loading in case of redirecting from another page
+
+// Load first image and remove spinner, start loading other images but show loading wpinner if they are not ready yet
+
 //TODO: Increase delay on first loading, because we got white screen when it is already changing but image not lodaded yet
 export const ViewPortSlideShow = ({ children }) => {
-	const [backgroundPictureIndex, setBackgroundPictureIndex] = useState(0);
+	const [backgroundImageIndex, setBackgroundImageIndex] = useState(0);
 	const [direction, setDirection] = useState(Direction.RIGHT);
+	const [isMainImagePreloaded, setIsMainImagePreloaded] = useState(false);
 	const timerId = useRef(null);
 
 	const preloadedNextImage =
-		backgroundPictureIndex === homepagePictures.length - 1
+		backgroundImageIndex === homepageImages.length - 1
 			? ''
-			: homepagePictures[backgroundPictureIndex + 1];
+			: homepageImages[backgroundImageIndex + 1];
 
 	const preloadedPreviousImage =
-		backgroundPictureIndex === 0
-			? homepagePictures[homepagePictures.length - 1]
-			: homepagePictures[backgroundPictureIndex - 1];
+		backgroundImageIndex === 0
+			? homepageImages[homepageImages.length - 1]
+			: homepageImages[backgroundImageIndex - 1];
 
 	function changePhoto(direction: Direction) {
 		if (direction === Direction.LEFT) {
-			setBackgroundPictureIndex((index) =>
-				index === 0 ? homepagePictures.length - 1 : index - 1
+			setBackgroundImageIndex((index) =>
+				index === 0 ? homepageImages.length - 1 : index - 1
 			);
 		} else {
-			setBackgroundPictureIndex((index) =>
-				index === homepagePictures.length - 1 ? 0 : index + 1
+			setBackgroundImageIndex((index) =>
+				index === homepageImages.length - 1 ? 0 : index + 1
 			);
 		}
 	}
@@ -50,17 +57,19 @@ export const ViewPortSlideShow = ({ children }) => {
 
 	// TODO: Add debounce on arrow click
 	React.useEffect(() => {
-		console.debug('use effect');
-		timerId.current = setInterval(() => changePhoto(direction), 3500);
+		console.debug('Use effect for setting interval in slideshow');
+		if (isMainImagePreloaded) {
+			timerId.current = setInterval(() => changePhoto(direction), 3500);
+		}
 
 		return () => clearInterval(timerId.current);
-	}, [direction]);
-	// make sure that it starts loading after first image
+	}, [direction, isMainImagePreloaded]);
 
 	return (
 		<ViewPortContainer
-			backgroundPicture={homepagePictures[backgroundPictureIndex]}
-			preloadedImages={[preloadedNextImage, preloadedPreviousImage]}
+			backgroundImageUrl={homepageImages[backgroundImageIndex]}
+			preloadedImageUrls={[preloadedNextImage, preloadedPreviousImage]}
+			onMainImageLoaded={setIsMainImagePreloaded}
 		>
 			<WithFadeEffectOnAppearChildren>
 				<>

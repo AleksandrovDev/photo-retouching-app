@@ -31,9 +31,6 @@ export const Router = createBrowserRouter([
 		path: 'portfolio/',
 		element: (
 			<PortfolioPage />
-			// <Suspense fallback='LOADING'>
-				// <LazyPortfolio />
-			// </Suspense>
 		),
 	},
 	{

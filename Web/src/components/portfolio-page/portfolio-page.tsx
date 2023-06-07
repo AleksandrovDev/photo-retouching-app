@@ -17,13 +17,14 @@ import { $api } from '../../api/axios';
 // TODO: Make this component simplier
 // TODO: Maybe we need to replace autocomplete with drop down since we don't have many options
 // and to disable input on click on mobile
+//TODO: Show loading spinner until forst 6 photos not loaded
 
 export function PortfolioPage() {
 	con.log('Portfolio page rendering');
 
 	// TODO: Add loading animation for whole loadings
 
-	const { isLoading, error, data } = useQuery({
+	const { isLoading, error, data, isFetching } = useQuery({
 		queryKey: ['photos'],
 		queryFn: () =>
 			$api.get(`${API_URL}/photos`).then((res) => {
@@ -31,7 +32,8 @@ export function PortfolioPage() {
 				const allPhotos = res.data;
 				return allPhotos;
 			}),
-		staleTime: Infinity,
+		staleTime: 10 * (60 * 1000), // 10 mins
+		cacheTime: 15 * (60 * 1000), // 15 mins
 	});
 
 	const [backdrop, setBackdrop] = React.useState(false);
@@ -82,35 +84,37 @@ export function PortfolioPage() {
 
 	return (
 		<>
-			<TopSection currentPage={'Portfolio'} />
-			<GalleryBackdrop
-				open={backdrop}
-				clickedPhoto={selectedPhoto}
-				categoryPhotos={categoryPhotos}
-				onClickAwayHandler={clickAwayBackdropHandler}
-				onImageClick={imageClickHandler}
-			/>
-			<Stack
-				sx={{
-					alignItems: 'center',
-				}}
-			>
-				<Box
-					width={smallScreen ? '60%' : '30%'}
-					margin={2}
+			<Box minHeight={'100vh'}>
+				<TopSection currentPage={'Portfolio'} />
+				<GalleryBackdrop
+					open={backdrop}
+					clickedPhoto={selectedPhoto}
+					categoryPhotos={categoryPhotos}
+					onClickAwayHandler={clickAwayBackdropHandler}
+					onImageClick={imageClickHandler}
+				/>
+				<Stack
+					sx={{
+						alignItems: 'center',
+					}}
 				>
-					<CategoryAutocomplete
-						onChangeHandler={onChangeCategoryHandler}
-						initialValue={category}
-					/>
-				</Box>
-				<Box width={'90%'}>
-					<Gallery
-						pictures={categoryPhotos}
-						onImageClick={imageClickHandler}
-					/>
-				</Box>
-			</Stack>
+					<Box
+						width={smallScreen ? '60%' : '30%'}
+						margin={2}
+					>
+						<CategoryAutocomplete
+							onChangeHandler={onChangeCategoryHandler}
+							initialValue={category}
+						/>
+					</Box>
+					<Box width={'90%'}>
+						<Gallery
+							images={categoryPhotos}
+							onImageClick={imageClickHandler}
+						/>
+					</Box>
+				</Stack>
+			</Box>
 		</>
 	);
 }

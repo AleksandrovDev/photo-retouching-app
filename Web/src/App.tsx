@@ -7,6 +7,7 @@ import { Router } from './components/router';
 import { ToastContainer } from 'react-toastify';
 import theme from './themes/theme';
 import { UserUiStore } from './components/ui-stores/user.ui-store';
+import { removeLoadingDiv } from './components/shared/remove-loading-div';
 
 interface State {
   userUiStore: UserUiStore;
@@ -32,11 +33,15 @@ export const UserContext = createContext<State>({
 
 export const App = () => {
   const { userUiStore } = useContext(UserContext);
+  // const location = useLocation();
+  console.log(window.location.pathname);
 
   useEffect(() => {
     if (JSON.parse(localStorage.getItem('accessToken'))) {
       userUiStore.checkAuth();
     }
+
+    removeLoadingDiv(false);
   }, []);
 
   return (
