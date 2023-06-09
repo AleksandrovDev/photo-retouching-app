@@ -27,7 +27,7 @@ export function PortfolioPage() {
 	const { isLoading, error, data, isFetching } = useQuery({
 		queryKey: ['photos'],
 		queryFn: () =>
-			$api.get(`${API_URL}/photos`).then((res) => {
+			$api.get(`${API_URL}/photos?`).then((res) => {
 				console.debug('Fetched photos', res.data.length);
 				const allPhotos = res.data;
 				return allPhotos;

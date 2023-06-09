@@ -18,7 +18,7 @@ export const CategoryAutocomplete = React.memo(
 			queryKey: ['categories'],
 			queryFn: () => {
 				console.debug('Fetched categories');
-				return $api.get(`categories`).then(({ data }) => data);
+				return $api.get(`categories?`).then(({ data }) => data);
 			},
 			staleTime: 10 * (60 * 1000), // 10 mins
 			cacheTime: 15 * (60 * 1000), // 15 mins
