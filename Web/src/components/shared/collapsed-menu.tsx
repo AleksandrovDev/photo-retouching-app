@@ -4,8 +4,6 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { Link as RouterLink } from 'react-router-dom';
 import { MenuProps } from './horizontal-menu';
 
-// TODO: Add selection for the current page
-
 interface CollapsedMenuProps extends Pick<MenuProps, 'pages' | 'currentPage'> {}
 
 const CollapsedMenu = (props: CollapsedMenuProps) => {
@@ -23,7 +21,7 @@ const CollapsedMenu = (props: CollapsedMenuProps) => {
 		setAnchorElNav(null);
 	};
 	return (
-		<Box sx={{ display: { xs: 'flex', md: 'none' } }}>
+		<Box sx={{ display: { xs: 'flex', md: 'none' }, marginRight: '1%' }}>
 			<IconButton
 				size='large'
 				aria-label='account of current user'
