@@ -137,7 +137,7 @@ export function ImageComparisonSlider({ photo }) {
 							height={'100%'}
 							width={'100%'}
 							onLoad={() => setLoadingStateBefore(false)}
-							src={`${API_URL}/i/${photo.linkBefore}`}
+							src={`${API_URL}/images/${photo.linkBefore}`}
 							loading={'lazy'}
 							style={{ objectFit: 'contain' }}
 						/>
