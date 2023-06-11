@@ -2,7 +2,7 @@ import { Box, Container, Stack, Typography } from '@mui/material';
 import React, { Fragment } from 'react';
 import { Footer } from '../shared/footer';
 import { TopSection } from '../shared/top-section';
-import photo from '../../media/images/IMG_9042.JPG';
+import photo from '../../media/images/aleksandrova-retouch-about.webp';
 import { WithFadeEffectOnAppearChildren } from '../shared/HOCs/with-fade-effect-on-appear';
 import { ABOUT_ME_TEXT_PARTS } from '../../constants';
 
@@ -46,7 +46,7 @@ export const AboutPage = () => {
 						direction={{ xs: 'column', md: 'row' }}
 						color={'secondary.main'}
 						justifyContent={'space-between'}
-						alignItems={'flex-start'}
+						alignItems={{ md: 'flex-start', xs: 'center' }}
 						width={{ xs: '100%', md: '100%' }}
 						height={'80%'}
 						minHeight={'80vh'}
@@ -68,15 +68,14 @@ export const AboutPage = () => {
 									objectPosition: 'top',
 									overflow: 'hidden',
 									boxShadow: '3px 3px 10px grey',
-									// animation: ''
 								}}
 							></img>
 						</Box>
 						<Box
 							width={{ xs: '90%', md: '80%' }}
-							margin={'5% 0%'}
+							margin={{ md: '5% 5%', xs: '5% 0%' }}
+							textAlign={{ md: 'left', xs: 'center' }}
 							style={{
-								marginRight: '1%',
 								overflowWrap: 'break-word',
 								hyphens: 'auto',
 							}}
@@ -86,7 +85,7 @@ export const AboutPage = () => {
 									<Typography
 										variant='body1'
 										fontSize={'1rem'}
-										align='left'
+										// align={{md: 'left', xs: 'center'}}
 									>
 										{paragraph}
 									</Typography>

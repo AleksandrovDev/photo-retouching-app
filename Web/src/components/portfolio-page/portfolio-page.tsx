@@ -18,6 +18,7 @@ import { $api } from '../../api/axios';
 // TODO: Maybe we need to replace autocomplete with drop down since we don't have many options
 // and to disable input on click on mobile
 //TODO: Show loading spinner until forst 6 photos not loaded
+// TODO: Add backdrop loading it redirecting from another page attention to conflict with current loading screen if make page refresh
 
 export function PortfolioPage() {
 	con.log('Portfolio page rendering');

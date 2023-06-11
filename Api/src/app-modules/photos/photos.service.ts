@@ -10,6 +10,8 @@ import { Photo } from './entities/photo.entity';
 import { Category } from 'src/app-modules/categories/entities/category.entity';
 import { PhotoModel } from './dto/photo-model';
 
+
+// TODO: When update photo file save it with new hash, or it won't be updated due to caching inside nginx
 @Injectable()
 export class PhotosService {
   constructor(

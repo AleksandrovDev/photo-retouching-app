@@ -1,29 +1,29 @@
 {
   "files": {
     "main.css": "/static/css/main.31186d69.css",
-    "main.js": "/static/js/main.485b5ce2.js",
-    "static/js/252.7bd67af1.chunk.js": "/static/js/252.7bd67af1.chunk.js",
+    "main.js": "/static/js/main.6117d010.js",
+    "static/js/252.b21a5000.chunk.js": "/static/js/252.b21a5000.chunk.js",
     "static/js/787.b0e29ad6.chunk.js": "/static/js/787.b0e29ad6.chunk.js",
     "static/js/115.252f7b10.chunk.js": "/static/js/115.252f7b10.chunk.js",
-    "static/media/IMG_9042.JPG": "/static/media/IMG_9042.JPG",
     "static/media/IMG_0337_2.webp": "/static/media/IMG_0337_2.webp",
     "static/media/IMG_0331.webp": "/static/media/IMG_0331.webp",
     "static/media/LibreBaskerville-Regular.ttf": "/static/media/LibreBaskerville-Regular.ttf",
     "static/media/IMG_8417.webp": "/static/media/IMG_8417.webp",
     "static/media/IMG_8422.webp": "/static/media/IMG_8422.webp",
     "static/media/IMG_8096-1.webp": "/static/media/IMG_8096-1.webp",
+    "static/media/aleksandrova-retouch-about.webp": "/static/media/aleksandrova-retouch-about.webp",
     "static/media/LibreBaskerville-Regular.woff": "/static/media/LibreBaskerville-Regular.woff",
     "static/media/LibreBaskerville-Regular.woff2": "/static/media/LibreBaskerville-Regular.woff2",
     "index.html": "/index.html",
     "static/media/loading.svg": "/static/media/loading.svg",
     "main.31186d69.css.map": "/static/css/main.31186d69.css.map",
-    "main.485b5ce2.js.map": "/static/js/main.485b5ce2.js.map",
-    "252.7bd67af1.chunk.js.map": "/static/js/252.7bd67af1.chunk.js.map",
+    "main.6117d010.js.map": "/static/js/main.6117d010.js.map",
+    "252.b21a5000.chunk.js.map": "/static/js/252.b21a5000.chunk.js.map",
     "787.b0e29ad6.chunk.js.map": "/static/js/787.b0e29ad6.chunk.js.map",
     "115.252f7b10.chunk.js.map": "/static/js/115.252f7b10.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.31186d69.css",
-    "static/js/main.485b5ce2.js"
+    "static/js/main.6117d010.js"
   ]
 }
