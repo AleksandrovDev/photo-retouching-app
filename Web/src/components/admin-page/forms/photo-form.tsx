@@ -43,7 +43,7 @@ export const PhotoForm = (props) => {
   const [uploadedImageBefore, setUploadedImageBefore] = React.useState(
     isUpdate ? (
       <img
-        src={`${API_URL}/${row?.linkBefore}`}
+        src={`${API_URL}/images/${row?.linkBefore}`}
         width={'50px'}
         style={{ display: 'block' }}
       />
@@ -53,7 +53,7 @@ export const PhotoForm = (props) => {
   const [uploadedImageAfter, setUploadedImageAfter] = React.useState(
     isUpdate ? (
       <img
-        src={`${API_URL}/${row?.linkAfter}`}
+        src={`${API_URL}/images/${row?.linkAfter}`}
         width={'50px'}
         style={{ display: 'block' }}
       />

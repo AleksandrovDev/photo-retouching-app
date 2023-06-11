@@ -40,7 +40,7 @@ export const AdminGallery = observer(() => {
 						>
 							<ImageListItem>
 								<img
-									src={`${API_URL}/${photo.linkAfter}`}
+									src={`${API_URL}/images/${photo.linkAfter}`}
 									style={{
 										objectFit: 'contain',
 									}}

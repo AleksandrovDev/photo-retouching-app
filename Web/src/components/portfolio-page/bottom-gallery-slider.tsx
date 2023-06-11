@@ -76,7 +76,7 @@ export const BottomGallerySlider = React.memo(function ({
 							onLoad={() => {
 								onLoad(index);
 							}}
-							src={`${API_URL}/${photo.linkAfter}`}
+							src={`${API_URL}/images/${photo.linkAfter}`}
 							height={'100%'}
 						></img>
 					</Box>

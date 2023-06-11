@@ -89,7 +89,7 @@ export const ImageComparisonSliderV2 = ({
 					<img
 						alt='before'
 						onLoad={() => setLoadingStateBefore(false)}
-						src={`${API_URL}/${photo.linkBefore}`}
+						src={`${API_URL}/images/${photo.linkBefore}`}
 						loading={'lazy'}
 						style={{ objectFit: 'fill' }}
 					/>
@@ -109,7 +109,7 @@ export const ImageComparisonSliderV2 = ({
 						width={'100%'}
 						loading={'lazy'}
 						onLoad={() => setLoadingStateAfter(false)}
-						src={`${API_URL}/${photo.linkAfter}`}
+						src={`${API_URL}/images/${photo.linkAfter}`}
 						style={{ objectFit: 'fill' }}
 					/>
 					{labels ? (

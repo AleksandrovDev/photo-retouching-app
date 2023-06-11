@@ -2,6 +2,8 @@ import React from 'react';
 import { AdminUiStoresContext } from '../../ui-stores/admin.ui-store';
 import { PhotoForm } from './photo-form';
 
+// TODO: Add form validation
+
 export const CreatePhotoForm = (props) => {
   const uiStorages = React.useContext(AdminUiStoresContext);
 

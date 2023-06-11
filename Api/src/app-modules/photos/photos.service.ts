@@ -27,13 +27,13 @@ export class PhotosService {
     const photoId = createPhotoDto.name;
 
     try {
-      await fs.mkdir(`client/${photoId}`, { recursive: true });
+      await fs.mkdir(`client/images/${photoId}`, { recursive: true });
     } catch (err) {
       return err;
     }
 
-    const pathBefore = `client/${photoId}/${photoBefore.originalname}`;
-    const pathAfter = `client/${photoId}/${photoAfter.originalname}`;
+    const pathBefore = `client/images/${photoId}/${photoBefore.originalname}`;
+    const pathAfter = `client/images/${photoId}/${photoAfter.originalname}`;
 
     await fs.writeFile(pathBefore, photoBefore.buffer, 'binary');
     await fs.writeFile(pathAfter, photoAfter.buffer, 'binary');
@@ -124,12 +124,12 @@ export class PhotosService {
 
   private async writeFileAndGetNewLink(photo: Express.Multer.File, id: string) {
     const prefix = id + '/';
-    const path = `client/${id}/${photo.originalname}`;
+    const path = `client/images/${id}/${photo.originalname}`;
 
     try {
       await fs.writeFile(path, photo.buffer, 'binary');
 
-      const currentDir = `client/${id}`;
+      const currentDir = `client/images/${id}`;
       await this.removeFileWithOldFormatIfExists(
         currentDir,
         photo.originalname,
