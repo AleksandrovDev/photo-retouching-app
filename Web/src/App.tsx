@@ -37,7 +37,8 @@ export const App = () => {
   console.log(window.location.pathname);
 
   useEffect(() => {
-    if (JSON.parse(localStorage.getItem('accessToken'))) {
+    const accessToken = JSON.parse(localStorage.getItem('accessToken'));
+    if (accessToken && accessToken !== 'undefined') {
       userUiStore.checkAuth();
     }
 
